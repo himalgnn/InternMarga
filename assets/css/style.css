@@ -38,7 +38,7 @@ input[type]{
 .navbar{
     display: flex;
     justify-content: space-between;
-    padding: 10px 50px;
+    padding: 20px 50px;
     align-items: center;
     gap: 50px;
     border-bottom: 1px solid #0000001a;
@@ -58,7 +58,7 @@ input[type]{
     gap: 30px;
     flex-wrap: nowrap;
     width: 100%;
-    padding: 10px 0;
+    padding: 0;
 
 }
 
@@ -335,7 +335,6 @@ input[type]{
     color: #000;
     border-radius: 15px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-
 }
 
 fieldset {
@@ -503,20 +502,20 @@ input[type="checkbox"] {
     background-repeat: no-repeat;
 }
 .internshipsAttribs ul li:nth-child(1)::before{
-    background-image: url('assets/img/location.png');
+    background-image: url('/internmarga/assets/img/location.png');
 }
 .internshipsAttribs ul li:nth-child(2)::before{
-    background-image: url('assets/img/clock.png');
+    background-image: url('/internmarga/assets/img/clock.png');
 }
 .internshipsAttribs ul li:nth-child(3)::before{
-    background-image: url('assets/img/office.png');
+    background-image: url('/internmarga/assets/img/office.png');
 }
 
 .applyBtn{
     width: 100%;
     border-radius: 40px;
-
 }
+
 .displayInternships__bottom{
     padding: 15px 5px;
     background-color: #D7D7E4;
@@ -539,6 +538,7 @@ footer{
 .footer-top{
     display: flex;
     justify-content: space-between;
+    flex-wrap: wrap;
     padding: 30px 0;
     gap: 100px;
     border-bottom: 1px solid #ffffff2c;
@@ -586,9 +586,173 @@ footer{
 
 
 /* Responsive Design */
+
+@media (max-width: 1370px){
+    .navbar{
+        padding: 20px 30px;
+    }
+    .container{
+        padding: 20px;
+    }
+    .cards{
+        padding: 20px;
+        margin: 0;
+    }
+    .displayInternships{
+        padding: 20px;
+    }
+}
+@media (max-width: 1260px){
+    .navmenu{
+        display: none;
+    }
+    .navbar{
+        justify-content: space-between;
+    }
+    .navbar img{
+        width: 200px;
+        height: 40px;
+    }
+    .hero{
+        padding: 0 20px;
+        margin: 10px 20px;
+    }
+    .cards{
+        padding: 20px;
+        margin: 0;
+    }
+    .displayInternships{
+        padding: 0;
+    }
+    .footer-top{
+        justify-content: center;
+        gap: 50px;
+    }
+    .footer-content{
+        padding: 0;
+    }
+}
+
+
+@media (max-width: 1160px){
+    footer{
+        padding: 20px 20px;
+    }
+    #productDesignerCard{
+        top: 40px;
+        left: 40px;
+    }
+    #topInternshipsCard{
+        top: 20px;
+        right: 40px;
+    }
+    #customerSatisfactionCard{
+        bottom: 60px;
+        left: 40px;
+    }
+    #moreEfficientCard{
+        bottom: 40px;
+        right: 40px;
+    }
+}
+
+@media (max-width: 1024px){
+    .hero{
+        height: 400px;
+    }
+    .hero-content h1{
+        font-size: 30px;
+    }
+    .hero-content p{
+        font-size: 18px;
+    }
+    .container{
+        flex-direction: column;
+        padding: 20px;
+    }
+    .left-column{
+        padding: 20px;
+    }
+    .right-column{
+        padding: 20px;
+    }
+    .displayInternships__card{
+        width: 300px;
+    }
+    .footer-top{
+        gap: 50px;
+    }
+    .footer-about{
+        max-width: 250px;
+    }
+
+    #productDesignerCard{
+        top: 15px;
+        left: 15px;
+        width: 150px;
+        height: 60px;
+    }
+    #topInternshipsCard{
+        top: 15px;
+        right: 15px;
+        width: 150px;
+        height: 100px;
+    }
+    #customerSatisfactionCard{
+        bottom: 15px;
+        left: 15px;
+        width: 120px;
+        height: 60px;
+    }
+    #moreEfficientCard{
+        bottom: 15px;
+        right: 15px;
+        width: 120px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 800px){
+    #productDesignerCard{
+        display: none;
+    }
+    #topInternshipsCard{
+        display: none;
+    }
+    #customerSatisfactionCard{
+        display: none;
+    }
+    #moreEfficientCard{
+        display: none;
+    }
+    .hero{
+        height: 300px;
+    }
+}
+
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
         padding: 20px;
+    }
+}
+
+@media (max-width: 605px){
+    .hero{
+        margin: 0;
+        border-radius: 0;
+    }
+    .card{
+        width: 200px;
+    }
+    .card p{
+        font-size: 14px;
+    }
+    .card h4{
+        font-size: 14px;
+    }
+    .icon-marketing{
+        width: 2rem;
+        height: 2rem;
     }
 }
