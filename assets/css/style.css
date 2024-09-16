@@ -52,23 +52,30 @@ input[type]{
     width: 300px;
     height: 50px;
 }
+.navmenu{
+    display: flex;
+    gap: 10px;
+}
 
-.navmenu ul{
+.navmenu-ul{
     display: flex;
     gap: 30px;
     flex-wrap: nowrap;
     width: 100%;
     padding: 0;
-
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
 }
 
-.navmenu ul li{
+.navmenu-ul li{
     list-style: none;
 }
-.navmenu ul li a{
+.navmenu-ul li a{
     text-decoration: none;
     color: black;
     font-size: 18px;
+}
+#closeToggle{
+    display: none;
 }
 .btn{
     font-size: 16px;
@@ -95,7 +102,7 @@ input[type]{
     text-decoration: none;
 }
 
-.registerBtn{
+.registerBtn, .navtoggle{
     font-size: 18px;
     position: relative;
     z-index: 2;
@@ -107,6 +114,14 @@ input[type]{
 }
 .registerBtn:hover{
     background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%);
+}
+.navtoggle{
+    display: none;
+}
+.navtoggle .icon-menu{
+    font-size: 22px;
+    color: white;
+    cursor: pointer;
 }
 
 /* Register Button Dropdown */
@@ -291,13 +306,13 @@ input[type]{
 /* Company Registration Form */
 .container {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 20px;
     align-items: center;
     padding: 50px;
+    height: 100vh;
     background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%);
-    border-radius: 20px;
-    max-width: 1000px;
-    margin: 10px auto;
+    margin: 0;
     color: white;
 }
 
@@ -353,7 +368,7 @@ label input[type="radio"] {
 }
 
 .right-column {
-    flex: 1;
+    /* flex: 1;    */
     padding: 20px;
     margin-left: 20px;
     background-color: white;
@@ -370,6 +385,7 @@ label input[type="radio"] {
     display: flex;
     flex-direction: column;
     gap: 15px;
+    width: 500px;
 }
 
 label {
@@ -525,10 +541,13 @@ footer{
     display: flex;
     justify-content: center;
     background: linear-gradient(270.13deg, #27286F 0.11%, #6E287B 25.06%, #B92160 50%, #F5841F 99.89%);
+    /* background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%);; */
     color: white;
     padding: 20px 50px;
     padding-top: 30px;
     margin: 15px 0;
+    /* margin-top: 0; */
+    border-top: 1px solid white;
 }
 .footer-content{
     width: 100%;
@@ -603,9 +622,6 @@ footer{
     }
 }
 @media (max-width: 1260px){
-    .navmenu{
-        display: none;
-    }
     .navbar{
         justify-content: space-between;
     }
@@ -631,6 +647,8 @@ footer{
     .footer-content{
         padding: 0;
     }
+
+    
 }
 
 
@@ -671,10 +689,17 @@ footer{
         padding: 20px;
     }
     .left-column{
+        width: 100%;
         padding: 20px;
+        background-color: transparent;
+        box-shadow: none;
+        color: white;
     }
-    .right-column{
-        padding: 20px;
+    .submitBtn{
+        border: .5px solid white;
+    }
+    .login-right{
+        display: none;
     }
     .displayInternships__card{
         width: 300px;
@@ -710,8 +735,74 @@ footer{
         width: 120px;
         height: 60px;
     }
+
+    .container{
+        height: auto;
+        padding-bottom: 50px;
+        gap: 0;
+    }
+    .registerForm{
+        width: 100%;
+    }
+    .right-column{
+        margin: 0;
+    }
+    
 }
 
+.navmenu-ul.visible {
+    transform: translateX(0); /* Slide in */
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  }
+
+@media (max-width: 880px){
+    /* For navtoggle enable and hide navmenu */
+    .navbuttons{
+        display: flex;
+        gap: 5px;
+    }
+    .navtoggle{
+        display: block;
+    }
+   
+    .navmenu-ul{
+        z-index: 1;
+        visibility: hidden;
+        flex-direction: column;
+        position: absolute;
+        height: 100vh;
+        width: 40%;
+        top: 78px;
+        left: 0;
+        background-color: white;
+        padding: 30px;
+        border-radius: 0;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateX(-100%);
+        transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out, visibility 0s 0.4s;
+    }
+
+
+    
+    .navmenu-ul li{
+        padding: 15px 0;
+        border-bottom: 1px solid #d8d1d1;
+    }
+
+    #closeToggle{
+        display: block;
+        font-size: 24px;
+        text-align: right;
+        cursor: pointer;
+        border: none;
+        height: 5px;
+        padding: 0;
+    }
+    
+}
 @media (max-width: 800px){
     #productDesignerCard{
         display: none;
@@ -735,6 +826,12 @@ footer{
         flex-direction: column;
         padding: 20px;
     }
+    .searchAndDiscover h1{
+        font-size: 24px;
+    }
+    .registerForm{
+        width: 100%;
+    }
 }
 
 @media (max-width: 605px){
@@ -754,5 +851,115 @@ footer{
     .icon-marketing{
         width: 2rem;
         height: 2rem;
+    }
+}
+
+@media (max-width: 680px){
+    .loginBtn {
+        display: none;
+        position: absolute;
+        top: 410px;
+        left: 20px;
+        z-index: 1;
+        
+    }
+    
+    .registerDropdown {
+        display: none;
+        position: absolute;
+        top: 470px; 
+        left: 20px;
+        z-index: 1;
+    }
+    
+}
+
+@media (max-width: 500px){
+    .hero{
+        height: 250px;
+    }
+    .hero-content h1{
+        font-size: 24px;
+    }
+    .hero-content p{
+        font-size: 16px;
+    }
+    .searchForm input{
+        width: 200px;
+    }
+    .searchBtn{
+        padding: 10px 20px;
+    }
+    .cards{
+        padding: 20px;
+    }
+    .card{
+        width: 150px;
+    }
+    .card p{
+        font-size: 12px;
+    }
+    .card h4{
+        font-size: 12px;
+    }
+    .icon-marketing{
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    .footer-top{
+        justify-content: flex-start;
+        gap: 10px;
+    }
+    .footer-about{
+        max-width: 500px;
+    }
+    .searchAndDiscover h1{
+        font-size: 20px;
+    }
+    
+
+}
+
+@media (max-width: 400px){
+    .hero{
+        height: 200px;
+    }
+    .hero-content h1{
+        font-size: 20px;
+    }
+    .hero-content p{
+        font-size: 14px;
+    }
+    .searchForm input{
+        width: 150px;
+    }
+    .searchBtn{
+        padding: 8px 15px;
+    }
+    .cards{
+        padding: 20px;
+    }
+    .card{
+        width: 120px;
+    }
+    .card p{
+        font-size: 10px;
+    }
+    .card h4{
+        font-size: 10px;
+    }
+    .icon-marketing{
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+    .footer-top{
+        justify-content: flex-start;
+        gap: 10px;
+    }
+    .footer-about{
+        max-width: 400px;
+    }
+    .searchAndDiscover h1{
+        font-size: 18px;
     }
 }

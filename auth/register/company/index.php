@@ -20,7 +20,7 @@
         <div class="right-column">
             <form action="#" method="post" class="registerForm" onsubmit="return checkForm()">
                 <label for="email">Email:</label>
-                <input type="email" id="email" name="email" placeholder="Enter your email">
+                <input type="email" id="email" name="email" placeholder="Enter your email" autofocus>
                 <span id="emailError" class="error"></span>
                 <label for="password">Password:</label>
                 <input type="password" id="password" name="password" placeholder="Enter your password">

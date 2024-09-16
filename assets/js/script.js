@@ -118,3 +118,50 @@ function checkLoginForm(){
 
     return isValid;
 }
+
+// Navbar toggle
+// Navbar toggle
+const navmenu_ul = document.getElementsByClassName("navmenu-ul")[0];
+const loginBtn = document.getElementsByClassName("loginBtn")[0];
+const registerDropdown = document.getElementsByClassName("registerDropdown")[0];
+const navtoggle = document.getElementsByClassName("navtoggle")[0];
+const navtoggle2 = document.getElementById("closeToggle");
+
+// Function to update UI based on screen size
+function toggleMenu() {
+    const isSmallScreen = window.matchMedia("(max-width: 680px)").matches;
+    const isLargeScreen = window.matchMedia("(min-width: 880px)").matches;
+
+    if (isLargeScreen) {
+        // Always visible on screens larger than 880px
+        navmenu_ul.classList.remove("visible");
+        navmenu_ul.style.opacity = "1";
+        navmenu_ul.style.visibility = "visible";
+        loginBtn.style.display = "inline-block";
+        registerDropdown.style.display = "inline-block";
+    } else if (isSmallScreen) {
+        // On screens smaller than 680px, toggle elements
+        if (navmenu_ul.classList.contains("visible")) {
+            navmenu_ul.classList.remove("visible");
+            loginBtn.style.display = "none";
+            registerDropdown.style.display = "none";
+        } else {
+            navmenu_ul.classList.add("visible");
+            loginBtn.style.display = "inline-block";
+            registerDropdown.style.display = "inline-block";
+        }
+    } else {
+        // Screens between 680px and 880px, toggle menu based on current state
+        if (navmenu_ul.classList.contains("visible")) {
+            navmenu_ul.classList.remove("visible");
+        } else {
+            navmenu_ul.classList.add("visible");
+        }
+        loginBtn.style.display = "inline-block";
+        registerDropdown.style.display = "inline-block";
+    }
+}
+
+// Add event listeners for toggle buttons
+navtoggle.addEventListener("click", toggleMenu);
+navtoggle2.addEventListener("click", toggleMenu);

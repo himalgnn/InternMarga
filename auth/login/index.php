@@ -14,7 +14,7 @@
         <div class="login left-column">
             <form action="#" method="post" onsubmit="return checkLoginForm()">
                 <label for="loginEmail">Email:</label>
-                <input type="email" id="email" name="loginEmail">
+                <input type="email" id="email" name="loginEmail" autofocus>
                 <span id="emailError" class="error"></span>
                 <label for="loginPassword">Password:</label>
                 <input type="password" id="password" name="loginPassword">
@@ -35,7 +35,7 @@
                 <button type="submit" class="btn submitBtn">Login</button>
             </form>
         </div>
-        <div class="right-column">
+        <div class="login-right right-column">
             <h2>Welcome Back!</h2>
             <p>Access your company dashboard or intern dashboard</p>
         </div>

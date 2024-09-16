@@ -27,6 +27,7 @@
     <div class="cards">
         <h1>Browse by Category</h1>
         <p>Find the internships perfect for you.</p>
+        
         <div class="card">
             <span class="card-left">
                 <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
@@ -40,7 +41,8 @@
         </div>
         <div class="card">
             <span class="card-left">
-                <img src="assets/img/marketing.svg" alt="Web Development">
+                <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
+                <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
             </span>
             <span class="card-right">
                 <h4>Web Development</h4>
@@ -50,7 +52,8 @@
         </div>
         <div class="card">
             <span class="card-left">
-                <img src="assets/img/marketing.svg" alt="Web Development">
+                <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
+                <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
             </span>
             <span class="card-right">
                 <h4>Web Development</h4>
@@ -60,7 +63,8 @@
         </div>
         <div class="card">
             <span class="card-left">
-                <img src="assets/img/marketing.svg" alt="Web Development">
+                <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
+                <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
             </span>
             <span class="card-right">
                 <h4>Web Development</h4>
@@ -68,46 +72,7 @@
                 <p>10 internships available.</p>
             </span>
         </div>
-        <div class="card">
-            <span class="card-left">
-                <img src="assets/img/marketing.svg" alt="Web Development">
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
-        <div class="card">
-            <span class="card-left">
-                <img src="assets/img/marketing.svg" alt="Web Development">
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
-        <div class="card">
-            <span class="card-left">
-                <img src="assets/img/marketing.svg" alt="Web Development">
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
-        <div class="card">
-            <span class="card-left">
-                <img src="assets/img/marketing.svg" alt="Web Development">
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
+
     </div>
 
     <div class="searchAndDiscover">
