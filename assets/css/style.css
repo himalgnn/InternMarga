@@ -1,6 +1,6 @@
 /* Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
 /* CSS Reset */
 html, body, div, span, applet, object, iframe,a{
     padding: 0;
@@ -9,15 +9,30 @@ html, body, div, span, applet, object, iframe,a{
     margin: 0;
     font: inherit;
     vertical-align: baseline;
-    font-family: 'Source Serif 4', sans-serif;
+    /* font-family: 'Source Serif 4', sans-serif; */
+    font-family: "Jost", sans-serif;
 }
 
 h1,h2,h3,h4,h5,h6{
-    font-family: 'Source Sans 3', sans-serif;
+    /* font-family: 'Source Sans 3', sans-serif; */
+    font-family: "Jost", sans-serif;
     margin: 0;
 }
 .error{
-    color: red;
+    color: #dc2626;
+    font-size: 14px; 
+    display: none;
+}
+.success{
+    color: #16a085;
+    font-size: 16px; 
+    display: none;
+}
+#isEmptyError{
+    margin-top: 10px;
+}
+.text-center{
+    text-align: center;
 }
 input[type]{
     font-family: 'Source Sans 3', sans-serif;
@@ -41,7 +56,7 @@ input[type]{
     padding: 20px 50px;
     align-items: center;
     gap: 50px;
-    border-bottom: 1px solid #0000001a;
+    border-bottom: 1px solid #0000003a;
 }
 .navbar a{
     text-decoration: none;
@@ -93,39 +108,105 @@ input[type]{
     border: 1px solid #000;
     transition: 0.4s;
     border-radius: 15px;
+    font-weight: 500;
 }
 .loginBtn:hover{
-    background-color: #6a38a7;
+    background-color: #4B2875;
 }
 .loginBtn a{
     color: white;
     text-decoration: none;
 }
+.noaccount{
+    border-top: 1px solid #0000003a;
+    margin-top: 25px;
+    padding-top: 15px;
+}
+.noaccount p{
+    color: #9ca3af;
+    margin: 0;
+}
+.noaccount a{
+    color: #ee2f2f;
+    text-decoration: none;
+}
+.noaccount a:hover{
+    text-decoration: underline;
+}
+.loginTypeLabels{
+    display: flex;
+    gap: 20px;
+}
+.loginTypeLabels label{
+    display: flex;
+    gap: 5px;
+    font-size: 18px;
+    cursor: pointer;
+}
+.login{
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+    color: #000;
+    border-radius: 10px;
+    box-shadow: rgba(9, 30, 66, 0.25) 0px 1px 1px, rgba(9, 30, 66, 0.13) 0px 0px 1px 1px;
+}
+.login h3{
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
 
-.registerBtn, .navtoggle{
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+legend {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+label input[type="radio"] {
+    accent-color: #ee2f2f;
+    margin-right: 5px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+
+.registerBtn, .navtoggle, .logoutBtn{
     font-size: 18px;
     position: relative;
     z-index: 2;
     color: white;
-    background: linear-gradient(270deg, #27286F 0%, #4B2875 30%, #B92160 63%);
+    /* background: linear-gradient(270deg, #27286F 0%, #4B2875 30%, #B92160 63%); */
+    background-color: #e82e2e;
     transition: 0.4s;
     border: 2px solid white;
     border-radius: 15px;
+    font-weight: 500;
+}
+.navtoggle{
+    background: linear-gradient(270deg, #27286F 0%, #4B2875 30%, #B92160 63%);
 }
 .registerBtn:hover{
-    background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%);
+    /* background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%); */
+    background-color: #af2222;
 }
 .navtoggle{
     display: none;
 }
 .navtoggle .icon-menu{
-    font-size: 22px;
+    font-size: 25px;
     color: white;
     cursor: pointer;
 }
 
 /* Register Button Dropdown */
-.registerDropdown {
+.registerDropdown, .logoutBtn {
     position: relative;
     display: inline-block;
 }
@@ -133,18 +214,21 @@ input[type]{
 .dropdown-content {
     visibility: hidden;
     position: absolute;
-    background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%);
+    /* background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%);
+     */
+    background-color: white;
     min-width: 160px;
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
     z-index: 1;
     border-radius: 15px;
     overflow: hidden;
     opacity: 0;
-    transition: visibility 0s, opacity 0.2s linear;
+    transition: visibility 0s, opacity 0.1s linear;
 }
 
 .dropdown-content a {
-    color: rgb(255, 255, 255);
+    /* color: rgb(255, 255, 255); */
+    color: black;
     padding: 12px 16px;
     text-decoration: none;
     display: block;
@@ -152,16 +236,16 @@ input[type]{
 }
 
 .dropdown-content a:hover {
-    background-color: #000000;
+    background-color: #00000020;
 }
 
-.registerDropdown:hover .dropdown-content {
+
+.visible{
     visibility: visible;
     opacity: 1;
 }
-
 .icon-menu{
-    margin: 0 10px;
+    margin-left: 8px;
 }
 
 /* Hero Styling */
@@ -304,16 +388,16 @@ input[type]{
 }
 
 /* Company Registration Form */
-.container {
+.custom-container {
     display: flex;
     justify-content: center;
     gap: 20px;
     align-items: center;
     padding: 50px;
-    height: 100vh;
-    background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%);
+    /* height: 100vh; */
+    /* background: linear-gradient(270deg, #B92160 0%, #4B2875 30%, #27286F 63%); */
     margin: 0;
-    color: white;
+    /* color: white; */
 }
 
 .left-column {
@@ -343,33 +427,10 @@ input[type]{
     font-size: 18px;
 }
 
-.login{
-    flex: 1;
-    padding: 20px;
-    background-color: white;
-    color: #000;
-    border-radius: 15px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-fieldset {
-    border: none;
-    padding: 0;
-    margin: 0;
-}
-
-legend {
-    font-size: 18px;
-    margin-bottom: 10px;
-}
-
-label input[type="radio"] {
-    margin-right: 10px;
-}
 
 .right-column {
     /* flex: 1;    */
-    padding: 20px;
+    padding: 30px;
     margin-left: 20px;
     background-color: white;
     color: #000;
@@ -384,24 +445,36 @@ label input[type="radio"] {
 .registerForm {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    /* gap: 15px; */
     width: 500px;
 }
 
 label {
     font-size: 18px;
+    margin-top: 10px;
 }
 
 input[type="email"],
-input[type="password"] {
-    padding: 10px;
+input[type="password"],
+input[type="text"] {
+    padding: 10px 15px;
     font-size: 16px;
     border-radius: 8px;
     border: 1px solid #ccc;
 }
 
 input[type="checkbox"] {
-    margin-right: 10px;
+    accent-color: #ee2f2f;
+    width: 25px;
+    height: 25px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+.checkbox{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
 }
 
 .checkbox a {
@@ -414,6 +487,7 @@ input[type="checkbox"] {
 }
 
 .submitBtn {
+    margin-top: 15px;
     padding: 12px 20px;
     background-color: #27286F;
     color: white;
@@ -569,7 +643,8 @@ footer{
 }
 .footer-top h2::after{
     content: "";
-    background-color: #1f2058;
+    background-color: #4d4faf;
+    border: 1px solid rgba(255, 255, 255, 0.569);
     display: block;
     height: 5px;
     width: 40px;
@@ -599,10 +674,10 @@ footer{
 }
 
 .footer-bottom{
-    padding: 10px 0;
+    padding: 12px 0;
     font-size: 18px;
+    text-align: center;
 }
-
 
 /* Responsive Design */
 
@@ -610,7 +685,7 @@ footer{
     .navbar{
         padding: 20px 30px;
     }
-    .container{
+    .custom-container{
         padding: 20px;
     }
     .cards{
@@ -684,7 +759,7 @@ footer{
     .hero-content p{
         font-size: 18px;
     }
-    .container{
+    .custom-container{
         flex-direction: column;
         padding: 20px;
     }
@@ -693,7 +768,7 @@ footer{
         padding: 20px;
         background-color: transparent;
         box-shadow: none;
-        color: white;
+        /* color: white; */
     }
     .submitBtn{
         border: .5px solid white;
@@ -736,7 +811,7 @@ footer{
         height: 60px;
     }
 
-    .container{
+    .custom-container{
         height: auto;
         padding-bottom: 50px;
         gap: 0;
@@ -754,10 +829,17 @@ footer{
     transform: translateX(0); /* Slide in */
     opacity: 1;
     visibility: visible;
-    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
   }
 
-@media (max-width: 880px){
+  .loginBtn.visible, .registerDropdown.visible, .logoutBtn.visible {
+    transform: translateX(0); /* Slide in */
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+  }
+
+@media (max-width: 890px){
     /* For navtoggle enable and hide navmenu */
     .navbuttons{
         display: flex;
@@ -777,7 +859,7 @@ footer{
         top: 78px;
         left: 0;
         background-color: white;
-        padding: 30px;
+        padding: 30px 40px;
         border-radius: 0;
         box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
         opacity: 0;
@@ -822,7 +904,7 @@ footer{
 }
 
 @media (max-width: 768px) {
-    .container {
+    .custom-container {
         flex-direction: column;
         padding: 20px;
     }
@@ -854,22 +936,30 @@ footer{
     }
 }
 
-@media (max-width: 680px){
+@media (max-width: 690px){
     .loginBtn {
-        display: none;
+        /* display: none; */
+        visibility: hidden;
         position: absolute;
         top: 410px;
-        left: 20px;
+        left: 30px;
         z-index: 1;
+        opacity: 0;
+        transform: translateX(-100%);
+        transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out, visibility 0s 0.4s;
         
     }
     
-    .registerDropdown {
-        display: none;
+    .registerDropdown, .logoutBtn {
+        /* display: none; */
+        visibility: hidden;
         position: absolute;
         top: 470px; 
-        left: 20px;
+        left: 30px;
         z-index: 1;
+        opacity: 0;
+        transform: translateX(-100%);
+        transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out, visibility 0s 0.4s;
     }
     
 }

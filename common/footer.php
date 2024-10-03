@@ -1,3 +1,4 @@
+
 <footer>
         <div class="footer-content">
             <div class="footer-top">
@@ -42,10 +43,16 @@
      <!-- Icomoon SVG -->
      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" style="opacity:0;height: 0 !important;position:absolute;display:none">
         <defs>
-            <symbol id="icon-menu" viewBox="0 0 32 32">
-                <path fill="currentColor" d="M2 6h28v6h-28zM2 14h28v6h-28zM2 22h28v6h-28z"></path>
+            <symbol id="icon-menu" viewBox="0 0 18 18" width="18" height="18">
+                <!-- <path fill="currentColor" d="M2 6h28v6h-28zM2 14h28v6h-28zM2 22h28v6h-28z"></path> -->
+                <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
             </symbol>
 
+            <symbol id="icon-toggle" viewBox="0 0 32 32">
+                <path fill="currentColor" d="M2 6h28v6h-28zM2 14h28v6h-28zM2 22h28v6h-28z"></path>
+                
+            </symbol>
+     
             <symbol id="icon-star-full" viewBox="0 0 32 32">
                 <path fill="currentColor" d="M32 12.408l-11.056-1.607-4.944-10.018-4.944 10.018-11.056 1.607 8 7.798-1.889 11.011 9.889-5.199 9.889 5.199-1.889-11.011 8-7.798z"></path>
             </symbol>
@@ -69,7 +76,15 @@
                 <path d="M24.5625 29.8438V33.7812C24.562 33.9551 24.4927 34.1218 24.3697 34.2447C24.2468 34.3677 24.0801 34.437 23.9062 34.4375H12.0938C11.9199 34.437 11.7532 34.3677 11.6303 34.2447C11.5073 34.1218 11.438 33.9551 11.4375 33.7812V29.8438H24.5625Z" fill="#4294FF"/>
                 <path d="M24.5625 29.8438V33.7812C24.562 33.9551 24.4927 34.1218 24.3698 34.2447C24.2468 34.3677 24.0802 34.437 23.9063 34.4375H23.4994C21.0548 33.2431 18.7993 31.6953 16.8057 29.8438H24.5625Z" fill="#4294FF"/>
             </symbol>
+
+            <symbol id="icon-passwordHide" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3.53 2.47a.75.75 0 00-1.06 1.06l18 18a.75.75 0 101.06-1.06l-18-18zM22.676 12.553a11.249 11.249 0 01-2.631 4.31l-3.099-3.099a5.25 5.25 0 00-6.71-6.71L7.759 4.577a11.217 11.217 0 014.242-.827c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113z"></path><path d="M15.75 12c0 .18-.013.357-.037.53l-4.244-4.243A3.75 3.75 0 0115.75 12zM12.53 15.713l-4.243-4.244a3.75 3.75 0 004.243 4.243z"></path><path d="M6.75 12c0-.619.107-1.213.304-1.764l-3.1-3.1a11.25 11.25 0 00-2.63 4.31c-.12.362-.12.752 0 1.114 1.489 4.467 5.704 7.69 10.675 7.69 1.5 0 2.933-.294 4.242-.827l-2.477-2.477A5.25 5.25 0 016.75 12z"></path>
+            </symbol>
+            <symbol id="icon-passwordShow" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path><path fill-rule="evenodd" d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 010-1.113zM17.25 12a5.25 5.25 0 11-10.5 0 5.25 5.25 0 0110.5 0z" clip-rule="evenodd"></path>
+            </symbol>
         </defs>
     </svg>
 
     <script src="/internmarga/assets/js/script.js"></script>
+

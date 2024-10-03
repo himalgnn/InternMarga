@@ -1,3 +1,9 @@
+<?php 
+include 'conn.php';
+session_start();
+
+?>
+
 <nav class="navbar">
         <a href="/internmarga/"><img src="/internmarga/assets/img/logo.png" alt="InternMarga"></a>
         <div class="navmenu">
@@ -9,14 +15,22 @@
             </ul>
         </div>
         <div class="navbuttons">
-            <a class="btn loginBtn" href="/internmarga/auth/login">Login</a>
-            <div class="registerDropdown">
-                <button class="btn registerBtn">Register<svg class="icon icon-menu"><use xlink:href="#icon-menu"></use></svg></button>
-                <div class="dropdown-content">
-                    <a href="/internmarga/auth/register/intern">Intern</a>
-                    <a href="/internmarga/auth/register/company">Company</a>
-                </div>
-            </div>
-            <button class="btn navtoggle"><svg class="icon icon-menu"><use xlink:href="#icon-menu"></use></svg></button>
+            <?php
+                if(isset($_SESSION['email'])){
+                    echo '<a class="btn loginBtn" href="/internmarga/dashboard/'.$_SESSION['role'].'">Dashboard</a>';
+                    echo '<a class="btn logoutBtn" href="/internmarga/auth/logout">Logout</a>';
+                }else{
+                    echo '<a class="btn loginBtn" href="/internmarga/auth/login">Login</a>';
+                    echo '<div class="registerDropdown">
+                            <button class="btn registerBtn" onclick="javascript:toggleRegister()">Register<svg class="icon icon-menu"><use xlink:href="#icon-menu"></use></svg></button>
+                            <div class="dropdown-content">
+                                <a href="/internmarga/auth/register/intern">Intern</a>
+                                <a href="/internmarga/auth/register/company">Company</a>
+                            </div>
+                        </div>';
+                }
+            ?>
+            
+            <button class="btn navtoggle"><svg class="icon icon-toggle"><use xlink:href="#icon-toggle"></use></svg></button>
         </div>
  </nav>
