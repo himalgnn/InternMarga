@@ -84,7 +84,7 @@
         <div class="displayInternships__card">
             <div class="displayInternships__top">
                  <span>
-                     <img src="assets/img/internsathi.png" alt="Company logo">
+                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
                      <h4>E-commerce Product Management Intern-ID266</h4>
                  </span>
                  <h2>Product Manager</h2>
@@ -104,7 +104,7 @@
         <div class="displayInternships__card">
             <div class="displayInternships__top">
                  <span>
-                     <img src="assets/img/internsathi.png" alt="Company logo">
+                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
                      <h4>E-commerce Product Management Intern-ID266</h4>
                  </span>
                  <h2>Product Manager</h2>
@@ -124,7 +124,7 @@
         <div class="displayInternships__card">
             <div class="displayInternships__top">
                  <span>
-                     <img src="assets/img/internsathi.png" alt="Company logo">
+                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
                      <h4>E-commerce Product Management Intern-ID266</h4>
                  </span>
                  <h2>Product Manager</h2>
@@ -144,7 +144,7 @@
         <div class="displayInternships__card">
             <div class="displayInternships__top">
                  <span>
-                     <img src="assets/img/internsathi.png" alt="Company logo">
+                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
                      <h4>E-commerce Product Management Intern-ID266</h4>
                  </span>
                  <h2>Product Manager</h2>
@@ -164,7 +164,7 @@
         <div class="displayInternships__card">
             <div class="displayInternships__top">
                  <span>
-                     <img src="assets/img/internsathi.png" alt="Company logo">
+                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
                      <h4>E-commerce Product Management Intern-ID266</h4>
                  </span>
                  <h2>Product Manager</h2>
@@ -184,7 +184,7 @@
         <div class="displayInternships__card">
             <div class="displayInternships__top">
                  <span>
-                     <img src="assets/img/internsathi.png" alt="Company logo">
+                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
                      <h4>E-commerce Product Management Intern-ID266</h4>
                  </span>
                  <h2>Product Manager</h2>
@@ -201,6 +201,7 @@
                  <span>Posted Yesterday</span>
             </div>
          </div>
+       
     </div>
 
     <?php require 'common/footer.php' ?>

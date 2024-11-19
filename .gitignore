@@ -39,3 +39,5 @@ package-lock.json
 package.json
 tailwind.config.js
 input.css
+assets/.DS_Store
+

@@ -1,9 +1,10 @@
 <?php
-    error_reporting(E_ALL);
-    ini_set('display_errors', 1);
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,12 +13,13 @@
     <link rel="stylesheet" href="/internmarga/assets/css/output.css">
 
 </head>
+
 <body>
     <!-- Navbar -->
-   
+
     <?php require '../../../common/navbar.php' ?>
 
-     <div class="custom-container">
+    <div class="custom-container">
         <div class="left-column">
             <h2>Register Your <span style="color: rgb(238 47 47)">Company</span></h2>
             <p>Join InternMarga and connect with talented interns. Complete the form to get started and enjoy our
@@ -33,7 +35,9 @@
                 <div class="relative">
                     <input id="password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-none  border-gray-200 rounded-lg " placeholder="Enter your password" type="password" name="password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
                     <button onclick="javascript:togglePassword(1)" type="button" class="absolute right-1 top-2.5 flex h-7 w-10 items-center justify-center rounded-md border-gray-300 hover:border-gray-400 passwordToggle">
-                    <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon1"><use xlink:href="#icon-passwordHide"></use></svg>
+                        <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon1">
+                            <use xlink:href="#icon-passwordHide"></use>
+                        </svg>
                     </button>
                 </div>
                 <span id="passwordError" class="mt-2 error"></span>
@@ -41,61 +45,62 @@
                 <div class="relative">
                     <input id="confirm-password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-none  border-gray-200 rounded-lg " placeholder="Confirm your password" type="password" name="confirm-password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
                     <button onclick="javascript:togglePassword(2)" type="button" class="absolute right-1 top-2.5 flex h-7 w-10 items-center justify-center rounded-md border-gray-300 hover:border-gray-400 passwordToggle">
-                    <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon2"><use xlink:href="#icon-passwordHide"></use></svg>
+                        <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon2">
+                            <use xlink:href="#icon-passwordHide"></use>
+                        </svg>
                     </button>
                 </div>
                 <!-- <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password"> -->
                 <span id="confirmPasswordError" class="mt-2 error"></span>
                 <label class="checkbox mt-6">
                     <input type="checkbox" id="termsAndConditions" name="termsAndConditions">
-                   <span> I agree with your <a href="#">terms and conditions</a></span>
+                    <span> I agree with your <a href="#">terms and conditions</a></span>
                 </label>
                 <span id="termsAndConditionsError" class="mt-2 error"></span>
                 <button type="submit" class="btn submitBtn mt-6">Sign Up</button>
                 <span id="isEmptyError" class="mt-2 error"></span>
                 <span id="successMsg" class="success"></span>
             </form>
-        
+
             <div class="noaccount">
                 <p>Already have an account? <a href="/internmarga/auth/login">Login</a></p>
             </div>
-            
+
         </div>
     </div>
 
 
     <?php
     //Submit form
-    if(isset($_POST['email']) && isset($_POST['password']) && isset($_POST['confirm-password']) && isset($_POST['termsAndConditions'])){
+    if (isset($_POST['email']) && isset($_POST['password']) && isset($_POST['confirm-password']) && isset($_POST['termsAndConditions'])) {
         $email = $_POST['email'];
         $password = $_POST['password'];
         $confirmPassword = $_POST['confirm-password'];
-        if(isset($_POST['termsAndConditions'])){
+        if (isset($_POST['termsAndConditions'])) {
             $termsAndConditions = $_POST['termsAndConditions'];
         }
         // echo $termsAndConditions;
 
-        if(empty($email) || empty($password) || empty($confirmPassword) || empty($termsAndConditions)){
+        if (empty($email) || empty($password) || empty($confirmPassword) || empty($termsAndConditions)) {
             echo "<script>document.getElementById('isEmptyError').innerHTML = 'All fields are required serverside'</script>";
-
-        }else{
-            if($password != $confirmPassword){
+        } else {
+            if ($password != $confirmPassword) {
                 echo "<script>document.getElementById('confirmPasswordError').innerHTML = 'Passwords do not match serverside'</script>";
-            }else{
-                if($termsAndConditions != 'on'){
+            } else {
+                if ($termsAndConditions != 'on') {
                     echo "<script>document.getElementById('termsAndConditionsError').innerHTML = 'Please agree to our terms and conditions'</script>";
-                }else{
+                } else {
                     //Hash password
                     $password = password_hash($password, PASSWORD_DEFAULT);
                     //Save to database
                     $sql1 = "INSERT INTO users (id, email, password,role,status) VALUES (NULL, '$email', '$password','company','pending')";
                     $sql2 = "INSERT INTO company_details (company_id) VALUES (LAST_INSERT_ID())";
-                    if(($conn->query($sql1) && $conn->query($sql2)) === TRUE){
-                    //     echo "<script>
-                    //     let successMsg = document.getElementById('successMsg');
-                    //     successMsg.innerHTML = 'Company registered successfully. Please proceed to login';
-                    //     successMsg.style.display = 'block';
-                    //    </script>";
+                    if (($conn->query($sql1) && $conn->query($sql2)) === TRUE) {
+                        //     echo "<script>
+                        //     let successMsg = document.getElementById('successMsg');
+                        //     successMsg.innerHTML = 'Company registered successfully. Please proceed to login';
+                        //     successMsg.style.display = 'block';
+                        //    </script>";
                         echo "<script>
                         let successMsg = document.getElementById('successMsg');
                         successMsg.innerHTML = `
@@ -126,8 +131,7 @@
                             </div>`;
                         successMsg.style.display = 'block';
                        </script>";
-                       
-                    }else{
+                    } else {
                         // Handle duplicate email error
                         if ($conn->errno == 1062) {
                             // Error code 1062 means a duplicate entry
@@ -151,4 +155,5 @@
     <?php require '../../../common/footer.php' ?>
 
 </body>
+
 </html>

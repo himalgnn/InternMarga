@@ -1,46 +1,47 @@
 <?php
-    include '../../common/conn.php';
-    include_once '../../common/navbar.php';
-        // Ensure no output before headers
-        if (isset($_SESSION['email'])) {
-            header("Location: /internmarga/dashboard/".$_SESSION['role']);
-            exit(); // Ensure the script stops here
-        } else {
-            if (isset($_POST['email']) && isset($_POST['password'])) {
-                $email = $_POST['email'];
-                $password = $_POST['password'];
+include '../../common/conn.php';
+include_once '../../common/navbar.php';
+include_once '../../common/navbar.php';
+// Ensure no output before headers
+if (isset($_SESSION['email'])) {
+    header("Location: /internmarga/dashboard/" . $_SESSION['role']);
+    exit(); // Ensure the script stops here
+} else {
+    if (isset($_POST['email']) && isset($_POST['password'])) {
+        $email = $_POST['email'];
+        $password = $_POST['password'];
 
-                // Assuming $conn is initialized correctly
-                $sql = "SELECT * FROM users WHERE email='$email'";
-                $result = $conn->query($sql);
+        // Assuming $conn is initialized correctly
+        $sql = "SELECT * FROM users WHERE email='$email'";
+        $result = $conn->query($sql);
 
-                if ($result->num_rows > 0) {
-                    $row = $result->fetch_assoc();
+        if ($result->num_rows > 0) {
+            $row = $result->fetch_assoc();
 
-                    // Verify the password
-                    if (password_verify($password, $row['password'])) {
-                        $_SESSION['id'] = $row['id'];
-                        $_SESSION['role'] = $row['role'];
-                        $_SESSION['email'] = $row['email'];
+            // Verify the password
+            if (password_verify($password, $row['password'])) {
+                $_SESSION['id'] = $row['id'];
+                $_SESSION['role'] = $row['role'];
+                $_SESSION['email'] = $row['email'];
 
-                        // Redirect based on user role
-                        if ($row['role'] == 'intern') {
-                            header("Location: /internmarga/dashboard/intern");
-                            exit();
-                        } else if ($row['role'] == 'company') {
-                            header("Location: /internmarga/dashboard/company");
-                            exit();
-                        } else if ($row['role'] == 'admin') {
-                            header("Location: /internmarga/dashboard/admin");
-                            exit();
-                        } else {
-                            header("Location: /internmarga/404.php");
-                            session_unset();
-                            session_destroy();
-                            exit();
-                        }
-                    } else {
-                        echo "<script>
+                // Redirect based on user role
+                if ($row['role'] == 'intern') {
+                    header("Location: /internmarga/dashboard/intern");
+                    exit();
+                } else if ($row['role'] == 'company') {
+                    header("Location: /internmarga/dashboard/company");
+                    exit();
+                } else if ($row['role'] == 'admin') {
+                    header("Location: /internmarga/dashboard/admin");
+                    exit();
+                } else {
+                    header("Location: /internmarga/404.php");
+                    session_unset();
+                    session_destroy();
+                    exit();
+                }
+            } else {
+                echo "<script>
                         window.onload = function(){
                             let failedError = document.getElementById('failedError');
                             failedError.innerHTML = `
@@ -55,9 +56,9 @@
                                 </div>`;
                         }
                     </script>";
-                    }
-                } else {
-                    echo "<script>
+            }
+        } else {
+            echo "<script>
                     window.onload = function(){
                         let failedError = document.getElementById('failedError');
                         failedError.innerHTML = `
@@ -72,14 +73,14 @@
                             </div>`;
                     }
                     </script>";
-
-                }
-            }
         }
+    }
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -87,6 +88,7 @@
     <link rel="stylesheet" href="/internmarga/assets/css/style.css">
     <link rel="stylesheet" href="/internmarga/assets/css/output.css">
 </head>
+
 <body>
     <!-- Navbar -->
 
@@ -102,7 +104,9 @@
                 <div class="relative">
                     <input id="password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-none  border-gray-200 rounded-lg " placeholder="Enter your password" type="password" name="password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
                     <button onclick="javascript:togglePassword(1)" type="button" class="absolute right-1 top-2.5 flex h-7 w-10 items-center justify-center rounded-md border-gray-300 hover:border-gray-400 passwordToggle">
-                    <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon1"><use xlink:href="#icon-passwordHide"></use></svg>
+                        <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon1">
+                            <use xlink:href="#icon-passwordHide"></use>
+                        </svg>
                     </button>
                 </div>
                 <span id="passwordError" class="error"></span>
@@ -138,9 +142,10 @@
         </div> -->
     </div>
 
-       
+
 
 
     <?php require '../../common/footer.php' ?>
 </body>
+
 </html>

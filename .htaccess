@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /internmarga/
+
+# Remove trailing slash if present
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+# Allow files without .php extension
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]

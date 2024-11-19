@@ -1,13 +1,13 @@
 <?php
-    $server = "127.0.0.1";
-    $username = "root";
-    $password = "";
-    $dbname = "internmarga";
+$server = "127.0.0.1";
+$username = "root";
+$password = "";
+$dbname = "internmarga";
 
-    // Create connection
-    $conn = new mysqli($server, $username, $password, $dbname);
+// Create connection
+$conn = new mysqli($server, $username, $password, $dbname);
 
-    // Check connection
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}

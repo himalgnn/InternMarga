@@ -1,8 +1,7 @@
 <?php
 session_start();
-if(isset($_SESSION['email'])){
-    echo "Hi ".$_SESSION['email'];
-}else{
+if (!isset($_SESSION['email']) || $_SESSION['role'] != 'company') {
     header("Location: /internmarga/auth/login");
 }
+
 ?>

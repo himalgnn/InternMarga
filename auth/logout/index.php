@@ -1,11 +1,9 @@
 <?php
 session_start();
-if(isset($_SESSION['email'])){
+if (isset($_SESSION['email'])) {
     session_unset();
     session_destroy();
     header("Location: /internmarga/");
-}else{
+} else {
     header("Location: /internmarga/404.php");
 }
-
-?>

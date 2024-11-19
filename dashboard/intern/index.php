@@ -1,8 +1,16 @@
 <?php
-session_start();
-if(isset($_SESSION['email'])){
-    echo "Hi ".$_SESSION['email'];
-}else{
-    header("Location: /internmarga/auth/login");
-}
+// Define a constant or flag before including the common files to prevent direct url access
+define('ACCESS_ALLOWED', true);
+require './validation.php';
+$pageTitle = "Intern Dashboard";
+require '../common/dashnav.php';
+require '../common/sidebar.php';
 ?>
+
+<div class="content-body" style="min-height: 75vh;">
+    <div class="container-fluid">
+        <?php echo '<h4 class="my-5 text-center">Welcome intern to your dashboard</h4>'; ?>
+    </div>
+</div>
+
+<?php require '../common/footer.php' ?>

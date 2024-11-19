@@ -64,7 +64,6 @@ input[type]{
 }
 
 .navbar img{
-    width: 300px;
     height: 50px;
 }
 .navmenu{
@@ -281,7 +280,7 @@ label input[type="radio"] {
 .searchForm input{
     padding: 12px 20px;
     border: none;
-    border-radius: 30px;
+    border-radius: 30px !important;
     width: 300px;
     margin: 10px 0;
     font-size: 16px;
@@ -825,18 +824,20 @@ footer{
     
 }
 
-.navmenu-ul.visible {
+.navmenu-ul.visible, .visible {
     transform: translateX(0); /* Slide in */
     opacity: 1;
     visibility: visible;
-    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
   }
+
+  
 
   .loginBtn.visible, .registerDropdown.visible, .logoutBtn.visible {
     transform: translateX(0); /* Slide in */
     opacity: 1;
     visibility: visible;
-    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
   }
 
 @media (max-width: 890px){
