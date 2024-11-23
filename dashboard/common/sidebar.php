@@ -128,11 +128,55 @@ if (!defined('ACCESS_ALLOWED')) {
                             <span class="nav-text">Vacancies</span>
                         </a>
                     </li>
-                    
-
                     ';
 
-            }
+            }else if($_SESSION['role']==='company'){
+                echo '
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/") ? "mm-active" : "") . '">
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company" aria-expanded="false">
+                        <svg class="h-5 w-5 inline-block icon-dashboard">
+                            <use xlink:href="#icon-dashboard"></use>
+                        </svg>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/profile") ? "mm-active" : "") . '">
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/profile" aria-expanded="false">
+                        <svg class="h-5 w-5 inline-block icon-user">
+                            <use xlink:href="#icon-user"></use>
+                        </svg>
+                        <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/notifications") ? "mm-active" : "") . '"> 
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/intern/notifications" aria-expanded="false">
+                        <svg class="h-5 w-5 inline-block icon-notification">
+                            <use xlink:href="#icon-notification"></use>
+                        </svg>
+                        <span class="nav-text">Notifications</span>
+                    </a>
+                </li>
+
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/vacancies") ? "mm-active" : "") . '"> 
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/vacancies" aria-expanded="false">
+                        <svg class="h-5 w-5 inline-block icon-flag">
+                            <use xlink:href="#icon-flag"></use>
+                        </svg>
+                        <span class="nav-text">Vacancies</span>
+                    </a>
+                </li>
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/internship-applications") ? "mm-active" : "") . '">
+                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/internship-applications" aria-expanded="false">
+                            <svg class="h-5 w-5 inline-block icon-users">
+                                <use xlink:href="#icon-users"></use>
+                            </svg>
+                            <span class="nav-text">Internship Applications</span>
+                        </a>
+                    </li>
+                ';
+            }   
             ?>
 
         </ul>
