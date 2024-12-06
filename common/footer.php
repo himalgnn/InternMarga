@@ -37,6 +37,7 @@
         <div class="footer-bottom">
             <span>© 2024 InternMarga. All Rights Reserved HJ.</span>
         </div>
+    </div>
 </footer>
 
 <!-- Icomoon SVG -->

@@ -69,7 +69,7 @@ function isEmpty() {
     let confirmPassword = document.getElementById("confirm-password").value;
     let termsAndConditions = document.getElementById("termsAndConditions");
     let isEmptyError = document.getElementById("isEmptyError");
-    if (email === "" || password === "" || confirmPassword === "" || !termsAndConditions.checked) {
+    if (email === "" || password === "" || confirmPassword === "") {
         isEmptyError.style.display = "block";
         isEmptyError.innerHTML = "All fields are required";
 
@@ -94,9 +94,9 @@ function checkForm() {
     if (!confirmPasswordValid()) {
         isValid = false;
     }
-    if (!termsAndConditionsValid()) {
-        isValid = false;
-    }
+    // if (!termsAndConditionsValid()) {
+    //     isValid = false;
+    // }
     if (!isEmpty()) {
         isValid = false;
     }
@@ -318,3 +318,206 @@ if(document.getElementsByClassName("dlabnav")[0]){
     });
 
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const buttons = document.querySelectorAll('.update-status');
+    if (!buttons) {
+        return;
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const userId = this.getAttribute('data-id');
+            const status = this.getAttribute('data-status');
+
+            // Perform AJAX request
+            fetch('/internmarga/api/update_status.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ id: userId, status: status }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // alert('Status updated successfully!');
+
+                        // Update the status in the DOM
+                        const statusElement = document.getElementById(`status-${userId}`);
+                        if (statusElement) {
+                            const colorClass =
+                                status === 'pending'
+                                    ? 'bg-gray-500'
+                                    : status === 'active'
+                                    ? 'bg-green-500'
+                                    : 'bg-red-500';
+                            const newHTML = `
+                                <div class="h-2.5 w-2.5 rounded-full ${colorClass} me-2"></div>
+                                <span class="capitalize">${status}</span>
+                            `;
+                            statusElement.innerHTML = newHTML;
+                        }
+
+                        // Show or hide "Approve" button dynamically
+                        const approveButton = document.getElementById(`approve-btn-${userId}`);
+                        if (approveButton) {
+                            if (status === 'active') {
+                                approveButton.style.display = 'none';
+                            } else {
+                                approveButton.style.display = 'inline-block';
+                            }
+                        }
+                        // Show or hide "Reject" button dynamically
+                        const rejectButton = document.getElementById(`reject-btn-${userId}`);
+                        if (rejectButton) {
+                            if (status === 'suspended') {
+                                rejectButton.style.display = 'none';
+                            } else {
+                                rejectButton.style.display = 'inline-block';
+                            }
+                        }
+                    } else {
+                        alert('Failed to update status: ' + data.error);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    });
+
+
+
+    // For modal
+    // const modal = document.getElementById('company-modal');
+    // if(!modal){
+    //     return;
+    // }
+    const viewButtons = document.querySelectorAll('.view-details');
+    if(!viewButtons){
+        return;
+    }
+    // const modalContent = document.getElementById('modal-content');
+    const closeModal = document.getElementById('close-modal');
+
+    // Show modal with animation
+    const showModal = () => {
+        const modal = document.getElementById('company-modal');
+        
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            modal.classList.add('scale-100', 'opacity-100');
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            
+        }, 10);
+    };
+
+    // Hide modal with animation
+    const hideModal = () => {
+        const modal = document.getElementById('company-modal');
+        modal.classList.remove('opacity-100');
+        modal.firstElementChild.classList.remove('scale-100', 'opacity-100');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+        }, 300);
+    };
+
+    // Fetch and display company details
+    viewButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const companyId = this.getAttribute('data-id');
+
+            // AJAX request to fetch company details
+            fetch('/internmarga/api/fetch_company_details.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ company_id: companyId }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log("Modal data", data);
+                        
+                        let companyModal = document.createElement('div');
+                        companyModal.setAttribute('id', 'company-modal');
+                        companyModal.classList.add(
+                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center', 
+                            'bg-black', 'bg-opacity-50', 'transition-opacity', 'opacity-0'
+                        );
+                    
+                        // Append modal content
+                        companyModal.innerHTML = `
+                            <div class="relative bg-white rounded-lg shadow-lg max-w-md w-full transform transition-transform scale-95">
+                                <button class="absolute top-3 right-3 text-2xl text-gray-500 hover:text-gray-700" id="close-modal">
+                                    &times;
+                                </button>
+                                <div class="p-6">
+                                    <img src="${data.company.logo}" alt="Company Logo" class="w-16 h-16 mx-auto rounded-lg shadow-lg mb-4">
+                                    <h2 class="text-center text-2xl font-semibold leading-none text-black tracking-tighter">${data.company.name}</h2>
+                                    <p class="text-gray-600 text-center mt-2">Phone: ${data.company.phone}</p>
+                                    <p class="text-gray-600 text-center">Address: ${data.company.address}</p>
+                                    <p class="text-gray-600 text-center">CRN: ${data.company.crn}</p>
+                                    <p class="text-gray-600 text-center">Status: ${data.company.status}</p>
+                                    <p class="text-gray-600 text-center mt-4">Description: ${data.company.description}</p>
+                                    <a href="${data.company.website}" target="_blank" 
+                                        class="block mt-6 text-center bg-indigo-600 text-white py-2 rounded-md shadow hover:bg-indigo-700">
+                                        View Website
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                    
+                        document.body.appendChild(companyModal);
+                    
+                        // Show modal with animation
+                        setTimeout(() => {
+                            companyModal.classList.replace('opacity-0', 'opacity-100');
+                            companyModal.classList.replace('scale-95', 'scale-100');
+                        }, 50);
+                    
+                        // Close modal
+                        const closeModal = () => {
+                            companyModal.classList.replace('opacity-100', 'opacity-0');
+                            companyModal.classList.replace('scale-100', 'scale-95');
+                            setTimeout(() => {
+                                companyModal.remove();
+                                document.removeEventListener('keydown', handleKeydown);
+
+                            }, 300);
+                        };
+                        
+                          // Close modal when Esc is pressed
+                            const handleKeydown = (event) => {
+                                if (event.key === 'Escape') {
+                                    closeModal();
+                                }
+                            };
+                            document.addEventListener('keydown', handleKeydown);
+
+                        document.getElementById('close-modal').addEventListener('click', closeModal);
+                        companyModal.addEventListener('click', (e) => {
+                            if (e.target === companyModal) closeModal();
+                        });
+                    } else {
+                        alert('Error fetching company details: ' + data.error);
+                    }
+                    
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    });
+
+    // Close modal
+    // closeModal.addEventListener('click', hideModal);
+    // modal.addEventListener('click', function (e) {
+    //     if (e.target === modal) hideModal();
+    // });
+});
+
+

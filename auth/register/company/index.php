@@ -52,11 +52,39 @@ ini_set('display_errors', 1);
                 </div>
                 <!-- <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password"> -->
                 <span id="confirmPasswordError" class="mt-2 error"></span>
-                <label class="checkbox mt-6">
+                <!-- <label class="checkbox mt-6">
                     <input type="checkbox" id="termsAndConditions" name="termsAndConditions">
                     <span> I agree with your <a href="#">terms and conditions</a></span>
-                </label>
-                <span id="termsAndConditionsError" class="mt-2 error"></span>
+                </label> -->
+                <!-- <span id="termsAndConditionsError" class="mt-2 error"></span> -->
+
+                <label for="security_questions" class="mt-6 mb-3">Security Questions*</label>
+                <label for="security_qn1" class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Question 1</label>
+                <!-- Keep security question and answer in one div -->
+                <div class="flex gap-2">
+                        <select id="security_qn1" name="security_qn1" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                            <option selected>Choose a Security Question</option>
+                            <option value="What was the name of your first pet?">What was the name of your first pet?</option>
+                            <option value="In what city were you born?">In what city were you born?</option>
+                            <option value="What is your childhood nickname?">What is your childhood nickname?</option>
+                        </select>
+                        <input type="text" id="security_ans1" name="security_ans1" placeholder="Answer" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                </div>
+                <span id="security_qn1_error" class="mt-2 error"></span>
+                <label for="security_qn2" class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Question 2</label>
+                <!-- Keep security question and answer in one div -->
+                <div class="flex gap-2">
+                        <select id="security_qn2" name="security_qn2" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                            <option selected>Choose a Security Question</option>
+                            <option value="What is your favorite place for vacation?">What is your favorite place for vacation?</option>
+                            <option value="What was your favorite childhood game?">What was your favorite childhood game?</option>
+                            <option value="What was your favorite subject in school?">What was your favorite subject in school?</option>
+                        </select>
+                        <input type="text" id="security_ans2" name="security_ans2" placeholder="Answer" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                </div>
+                <span id="security_qn2_error" class="mt-2 error"></span>
+                
+
                 <button type="submit" class="btn submitBtn mt-6">Sign Up</button>
                 <span id="isEmptyError" class="mt-2 error"></span>
                 <span id="successMsg" class="success"></span>
@@ -72,28 +100,57 @@ ini_set('display_errors', 1);
 
     <?php
     //Submit form
-    if (isset($_POST['email']) && isset($_POST['password']) && isset($_POST['confirm-password']) && isset($_POST['termsAndConditions'])) {
+    if (isset($_POST['email']) && isset($_POST['password']) && isset($_POST['confirm-password']) && isset($_POST['security_qn1']) && isset($_POST['security_qn2'])) {
         $email = $_POST['email'];
         $password = $_POST['password'];
         $confirmPassword = $_POST['confirm-password'];
-        if (isset($_POST['termsAndConditions'])) {
-            $termsAndConditions = $_POST['termsAndConditions'];
+        $security_qn1 = $_POST['security_qn1'];
+        $security_qn2 = $_POST['security_qn2'];
+        $security_ans1 = $_POST['security_ans1'];
+        $security_ans2 = $_POST['security_ans2'];
+
+        $sq = [
+            $security_qn1=> $security_ans1,
+            $security_qn2=> $security_ans2,
+        ];
+
+        $security_flag = 1;
+        foreach ($sq as $key => $value) {
+            if ($key == 'Choose a Security Question' && $value == '') {
+                $security_flag = 0;
+                echo "<script>console.log('Flag status false: ',$security_flag+' key: ',$key+' value :', $value)</script>";
+            }else{
+                $security_flag = 1;
+                echo "<script>console.log('Flag status true: ',$security_flag+' key: ',$key+' value :', $value)</script>";
+            }
         }
+        
+
+        $sq = json_encode($sq);
+
+
+        // if (isset($_POST['termsAndConditions'])) {
+        //     $termsAndConditions = $_POST['termsAndConditions'];
+        // }
         // echo $termsAndConditions;
 
-        if (empty($email) || empty($password) || empty($confirmPassword) || empty($termsAndConditions)) {
+        if (empty($email) || empty($password) || empty($confirmPassword)) {
             echo "<script>document.getElementById('isEmptyError').innerHTML = 'All fields are required serverside'</script>";
         } else {
             if ($password != $confirmPassword) {
                 echo "<script>document.getElementById('confirmPasswordError').innerHTML = 'Passwords do not match serverside'</script>";
-            } else {
-                if ($termsAndConditions != 'on') {
-                    echo "<script>document.getElementById('termsAndConditionsError').innerHTML = 'Please agree to our terms and conditions'</script>";
-                } else {
+            }else if($security_flag === 0){
+                echo "<script>
+                const errormsg = document.getElementById('security_qn2_error');
+                errormsg.style.display = 'block';
+                errormsg.innerHTML = 'Security Questions not properly set!';
+                </script>";
+
+            }else {
                     //Hash password
                     $password = password_hash($password, PASSWORD_DEFAULT);
                     //Save to database
-                    $sql1 = "INSERT INTO users (id, email, password,role,status) VALUES (NULL, '$email', '$password','company','pending')";
+                    $sql1 = "INSERT INTO users (id, email, password,role,status,security_qna) VALUES (NULL, '$email', '$password','company','inactive', '$sq')";
                     $sql2 = "INSERT INTO company_details (company_id) VALUES (LAST_INSERT_ID())";
                     if (($conn->query($sql1) && $conn->query($sql2)) === TRUE) {
                         //     echo "<script>
@@ -145,14 +202,14 @@ ini_set('display_errors', 1);
                             echo "Company Registration failed: " . $conn->error;
                         }
                     }
-                }
+                
             }
         }
     }
     ?>
 
 
-    <?php require '../../../common/footer.php' ?>
+    <?php require '../../../common/footer_bottom.php' ?>
 
 </body>
 

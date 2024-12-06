@@ -1,7 +1,37 @@
 <?php
+// display error
+ini_set('display_errors', 1);
 // Check if the constant is defined meaning the page is accesed via the right path
 if (!defined('ACCESS_ALLOWED')) {
     header("Location: /internmarga/auth/login");
+}
+include '../../common/conn.php';
+if (isset($_SESSION['role'])) {
+	$id = $_SESSION['id'];
+
+	if(isset($_SESSION['role']) && $_SESSION['role'] == 'intern'){
+		$sql = "SELECT profileImage FROM intern_details WHERE intern_id='$id'";
+	}
+	if(isset($_SESSION['role']) && $_SESSION['role'] == 'company'){
+		$sql = "SELECT logo FROM company_details WHERE company_id='$id'";
+	}
+	if(isset($_SESSION['role']) && $_SESSION['role'] === 'admin'){
+		$logo = '/internmarga/assets/img/internmarga-logo-small.png';
+	}
+	if(isset($_SESSION['role']) && $_SESSION['role'] !== 'admin'){
+		$result = $conn->query($sql);   
+		if($result->num_rows > 0){
+			$row = $result->fetch_assoc();
+			
+			$logo = $_SESSION['role'] == 'intern' ? $row['profileImage'] : $row['logo'];
+			if($_SESSION['role'] == 'intern' && $logo == null){
+				$logo = '/internmarga/assets/img/internsvg.svg';
+			}
+			if($_SESSION['role'] == 'company' && $logo == null){
+				$logo = '/internmarga/assets/img/companysvg.svg';
+			}
+		}
+	}
 }
 ?>
 
@@ -407,6 +437,7 @@ if (!defined('ACCESS_ALLOWED')) {
 
 	<div class="nav-header">
 		<a href="/internmarga/dashboard" class="brand-logo">
+
 			<img src="/internmarga/assets/img/logo.png" alt="Logo" class="image-brand">
 		</a>
 		<div class="nav-control" onclick="javascript:toggleDashNav()" style="right:-4rem">
@@ -430,7 +461,7 @@ if (!defined('ACCESS_ALLOWED')) {
 							}
 							?>
 						</div>
-						<div class="nav-item flex items-center">
+						<!-- <div class="nav-item flex items-center">
 							<form action="index.html">
 								<div class="input-group ml-8 search-area input-group search-area flex flex-wrap items-stretch relative max-xl:hidden ltr:ml-28 rtl:mr-28">
 									<input type="text" class="bg-gray-100 form-control py-1.5 px-5 h-[2.813rem] text-sm placeholder-ph text-ph outline-none w-[1%] flex-auto rounded-s-lg rounded-e-none" placeholder="Search">
@@ -445,7 +476,7 @@ if (!defined('ACCESS_ALLOWED')) {
 										<use xlink:href="#icon-plus"></use>
 									</svg></a>
 							</div>
-						</div>
+						</div> -->
 					</div>
 					<ul class="navbar-nav header-right flex h-full gap-4">
 
@@ -498,7 +529,7 @@ if (!defined('ACCESS_ALLOWED')) {
 						</li>
 						<li class="nav-item flex items-center h-full relative ltr:sm:pl-4 ltr:pl-[.4rem] rtl:sm:pr-4 rtl:pr-[.4rem] header-profile">
 							<a id="nav-profile" class="cursor-pointer nav-link flex items-center ltr:2xxl:ml-4 rtl:2xxl:mr-4" onclick="javascript:toggleProfile()">
-								<img src="/internmarga/assets/img/internmarga-logo-small.png" class="rounded-lg size-12 max-md:size-10" width="20" alt="">
+								<img src="<?php echo $logo?>" class="rounded-lg size-12 max-md:size-10" width="20" alt="">
 							</a>
 							<div class="nav-profile-dropdown right-0 absolute z-[9] bg-white shadow-[0_0_37px_rgba(8,21,66,0.05)] min-w-[12.5rem] py-[0] mt-0.5 top-full ltr:right-0 rtl:left-0 rounded-lg bg-card translate-y-[-20%]" x-transition.duration.100ms="" x-show.transition.origin.top.right="open">
 								<a href="profile" class="dropdown-item block text-left w-full py-4 px-6 text-body-text duration-300 hover:bg-bs-dropdown-color hover:text-primary">

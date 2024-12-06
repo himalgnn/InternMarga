@@ -1,8 +1,11 @@
 <?php
+//display errors
+ini_set('display_errors', 1);
 // Check if the constant is defined meaning the page is accesed via the right path
 if (!defined('ACCESS_ALLOWED')) {
     header("Location: /internmarga/auth/login");
 }
+include '../../common/conn.php';
 ?>
 
 <div class="dlabnav">
@@ -10,11 +13,40 @@ if (!defined('ACCESS_ALLOWED')) {
         <div class="dropdown header-profile2" x-data="{ open: false }">
             <a class="nav-link " href="javascript:void(0);" @click="open = true">
                 <div class="header-info2 flex items-center p-2 bg-[#f5f5f5] m-2 mt-5">
-                    <img src="/internmarga/assets/img/internmarga-logo-small.png" alt="" class="mr-2 size-[2.8rem] rounded-lg ltr:mr-[.8rem] rtl:ml-[.8rem]">
+                <?php if (isset($_SESSION['role'])) {
+                    $id = $_SESSION['id'];
+                    // echo "<script>console.log('Session id : $id')</script>";
+                    if(isset($_SESSION['role']) && $_SESSION['role'] == 'intern'){
+                        $sql = "SELECT profileImage FROM intern_details WHERE intern_id='$id'";
+                    }
+                    if(isset($_SESSION['role']) && $_SESSION['role'] == 'company'){
+                        $sql = "SELECT logo FROM company_details WHERE company_id='$id'";
+                    }
+                    if(isset($_SESSION['role']) && $_SESSION['role'] !== 'admin'){
+                        $result = $conn->query($sql);   
+                        // echo "<script>console.log('Result : $result->num_rows')</script>";
+                        if($result->num_rows > 0){
+                            $row = $result->fetch_assoc();
+                            
+                            $logo = $_SESSION['role'] == 'intern' ? $row['profileImage'] : $row['logo'];
+                            // echo "<script>console.log('$logo')</script>";
+                        }
+                    }
+                    if(isset($_SESSION['role']) && $_SESSION['role'] == 'intern'){
+                        echo $logo ? "<img src='$logo' alt='' class='mr-2 size-[2.8rem] rounded-lg ltr:mr-[.8rem] rtl:ml-[.8rem]'>" : '<img src="/internmarga/assets/img/internsvg.svg" alt="" class="mr-2 size-[2.8rem] rounded-lg ltr:mr-[.8rem] rtl:ml-[.8rem]">';
+                    }else if(isset($_SESSION['role']) && $_SESSION['role'] == 'company'){
+                        echo $logo ? "<img src='$logo' alt='' class='mr-2 size-[2.8rem] rounded-lg ltr:mr-[.8rem] rtl:ml-[.8rem]'>" : '<img src="/internmarga/assets/img/companysvg.svg" alt="" class="mr-2 size-[2.8rem] rounded-lg ltr:mr-[.8rem] rtl:ml-[.8rem]">';
+                    }else{
+                        echo '<img src="/internmarga/assets/img/internmarga-logo-small.png" alt="" class="mr-2 size-[2.8rem] rounded-lg ltr:mr-[.8rem] rtl:ml-[.8rem]">';
+                    }
+                        
+                }
+                ?>
+                    
                     <div class="flex items-center sidebar-info flex-1">
                         <div>
                             <span class="block font-medium text-[15px]"><?php echo $_SESSION['email'] ?></span>
-                            <small class="text-xs"><?php echo $_SESSION['role'] ?></small>
+                            <small class="text-xs capitalize"><?php echo $_SESSION['role'] ?></small>
                         </div>
 
                     </div>
@@ -151,7 +183,7 @@ if (!defined('ACCESS_ALLOWED')) {
                 </li>
 
                 <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/notifications") ? "mm-active" : "") . '"> 
-                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/intern/notifications" aria-expanded="false">
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/notifications" aria-expanded="false">
                         <svg class="h-5 w-5 inline-block icon-notification">
                             <use xlink:href="#icon-notification"></use>
                         </svg>
