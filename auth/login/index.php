@@ -128,7 +128,7 @@ if (isset($_SESSION['email'])) {
                 <button type="submit" class="btn submitBtn">Login</button>
             </form>
             <span id="failedError"></span>
-            <a href="forgot_password.php" class="text-gray-700">Forgot Password?</a>
+            <a href="forgot_password" class="text-gray-700">Forgot Password?</a>
             <div class="noaccount mt-4">
                 <p>Don't have an account? Register as</p>
                 <p class="text-center">

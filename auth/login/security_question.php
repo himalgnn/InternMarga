@@ -3,7 +3,7 @@ session_start();
 include '../../common/conn.php';  
 
 if (!isset($_SESSION['reset_email'])) {
-    header("Location: forgot_password.php");
+    header("Location: forgot_password");
     exit();
 }
 
@@ -32,7 +32,7 @@ if ($result->num_rows === 1) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Question</title>
+    <title>Security Questions</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -93,12 +93,13 @@ if ($result->num_rows === 1) {
     </style>
 </head>
 <body>
-    <form action="verify_security.php" method="POST">
-        <h2>Security Question</h2>
+    <form action="verify_security" method="POST">
+        <h2>Security Questions</h2>
+        <p>Please answer the following security questions to reset your password.</p>
         <label for="security_answer"><?php echo htmlspecialchars($question); ?></label>
-        <input type="text" name="security_answer" id="security_answer" required>
+        <input type="text" name="security_answer" id="security_answer" required placeholder="Enter your answer">
         <label for="security_answer"><?php echo htmlspecialchars($question2); ?></label>
-        <input type="text" name="security_answer2" id="security_answer2" required>
+        <input type="text" name="security_answer2" id="security_answer2" required placeholder="Enter your answer">
         <button type="submit">Verify Answer</button>
     </form>
 </body>

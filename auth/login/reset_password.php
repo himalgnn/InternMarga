@@ -3,7 +3,7 @@ include '../../common/conn.php';
 session_start();
 
 if (!isset($_SESSION['reset_email'])) {
-    header("Location: forgot_password.php");
+    header("Location: forgot_password");
     exit();
 }
 
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['new_password']) && is
         // Redirect to the login page with a success message
         echo "<script>
                 alert('$message');
-                window.location.href = 'index.php'; // Update this path as necessary
+                window.location.href = '/internmarga/auth/login'; // Update this path as necessary
               </script>";
         exit();
     } else {

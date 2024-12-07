@@ -65,7 +65,7 @@ echo "<script>console.log($str)</script>";
                             <?php echo $index + 1; ?>
                         </td>
                         <th scope="row" class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap light:text-white">
-                            <img class="w-10 h-10 rounded-full" src="<?php echo  $company['logo'] ? $company['logo']: '/internmarga/assets/img/companysvg.svg'?>" alt="Company Logo">
+                            <img class="w-14 h-14 rounded-lg" src="<?php echo  $company['logo'] ? $company['logo']: '/internmarga/assets/img/companysvg.svg'?>" alt="Company Logo">
                             <div class="ps-3">
                                 <div class="text-base font-semibold"><?php echo  $company['name']?></div>
                                 <div class="font-normal text-gray-500"><?php echo  $company['email']?></div>
@@ -83,26 +83,35 @@ echo "<script>console.log($str)</script>";
 
                             </div>
                         </td>
-                        <td class="px-6 py-4">
-                        <a href="#" class="px-3 mr-2 py-2 leading-5 text-white transition-colors duration-200 transform bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none view-details" data-id="<?= $company['company_id'] ?>">
-                            View
-                        </a>
+                        <td class="px-6 py-4 flex align-center gap-2">
+                        
+                        
+                        <button title="View Company" data-id="<?= $company['company_id'] ?>" class="view-details rounded-full bg-blue-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-blue-700 focus:shadow-none active:bg-blue-700 hover:bg-blue-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
+                            <svg fill="#fff" enable-background="new 0 0 32 32" height="24px" width="20px" id="svg2" version="1.1" viewBox="0 0 32 32" width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg"><g id="background"><rect fill="none" height="32" width="32"/></g><g id="view"><circle cx="16" cy="16" r="6"/><path d="M16,6C6,6,0,15.938,0,15.938S6,26,16,26s16-10,16-10S26,6,16,6z M16,24c-8.75,0-13.5-8-13.5-8S7.25,8,16,8s13.5,8,13.5,8   S24.75,24,16,24z"/></g></svg>
+                        </button>
+                        
+                        <button title="Approve Company" data-id="<?= $company['company_id'] ?>" id="approve-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'active' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full bg-green-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none " type="button" data-status="active">
+                        
+                        <svg height="24px" width="18px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+	 viewBox="0 0 344.963 344.963" xml:space="preserve">
+<g>
+	<path style="fill:#fff;" d="M321.847,86.242l-40.026-23.11l-23.104-40.02h-46.213l-40.026-23.11l-40.026,23.11H86.239
+		l-23.11,40.026L23.11,86.242v46.213L0,172.481l23.11,40.026v46.213l40.026,23.11l23.11,40.026h46.213l40.02,23.104l40.026-23.11
+		h46.213l23.11-40.026l40.026-23.11v-46.213l23.11-40.026l-23.11-40.026V86.242H321.847z M156.911,243.075
+		c-3.216,3.216-7.453,4.779-11.671,4.72c-4.219,0.06-8.455-1.504-11.671-4.72l-50.444-50.444c-6.319-6.319-6.319-16.57,0-22.889
+		l13.354-13.354c6.319-6.319,16.57-6.319,22.889,0l25.872,25.872l80.344-80.35c6.319-6.319,16.57-6.319,22.889,0l13.354,13.354
+		c6.319,6.319,6.319,16.57,0,22.889L156.911,243.075z"/>
+</g>
+</svg>
+                        </button>
 
 
-                        <span id="approve-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'active' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?>>
-                            <a href="#"
-                                class="px-3 mr-2 py-2 leading-5 text-white transition-colors duration-200 transform bg-green-600 rounded-md hover:bg-green-700 focus:outline-none update-status"
-                                data-id="<?= $company['company_id'] ?>" data-status="active">
-                                Approve
-                            </a>
-                        </span>
-                        <span id="reject-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'suspended' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?>>
-                            <a href="#"
-                                class="px-3 mr-2 py-2 leading-5 text-white transition-colors duration-200 transform bg-red-600 rounded-md hover:bg-red-700 focus:outline-none update-status"
-                                data-id="<?= $company['company_id'] ?>" data-status="suspended">
-                                Reject
-                            </a>
-                        </span>
+                        <button title="Reject Company" data-id="<?= $company['company_id'] ?>" id="reject-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'suspended' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full bg-red-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-red-700 focus:shadow-none active:bg-red-700 hover:bg-red-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-status="suspended">
+                        <svg fill="#fff" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" height="24px" width="18px" viewBox="0 0 50 50">
+    <path d="M25,2C12.317,2,2,12.318,2,25s10.317,23,23,23s23-10.318,23-23S37.683,2,25,2z M7,25c0-4.062,1.371-7.8,3.65-10.815 L35.815,39.35C32.8,41.629,29.062,43,25,43C15.075,43,7,34.925,7,25z M39.35,35.815L14.185,10.65C17.2,8.371,20.938,7,25,7 c9.925,0,18,8.075,18,18C43,29.062,41.629,32.8,39.35,35.815z"></path>
+</svg>
+                        </button>
+
                         
                         
 

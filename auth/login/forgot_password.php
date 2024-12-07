@@ -66,7 +66,7 @@ include '../../common/conn.php';
 <body>
     <div class="container">
         <form method="POST">
-            <label for="email">Enter your email:</label>
+            <label for="email">Enter your email address:</label>
             <input type="email" name="email" id="email" required>
             <button type="submit">Submit</button>
         </form>
@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'])) {
         $question = key($security_qna);
         
         // Redirect to the security question page
-        header("Location: security_question.php?question=" . urlencode($question));
+        header("Location: security_question");
         exit();
     } else {
         echo "<script>

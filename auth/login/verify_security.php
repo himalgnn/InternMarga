@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['security_answer']) &&
 
             if ($security_answer === $correct_answer && $security_answer2 === $correct_answer2) {
             
-                 header("Location: reset_password.php");
+                 header("Location: reset_password");
             } else {
                 echo "Incorrect answer.";
             }
