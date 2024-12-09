@@ -83,7 +83,7 @@ echo "<script>console.log($str)</script>";
 
                             </div>
                         </td>
-                        <td class="px-6 py-4 flex align-center gap-2">
+                        <td class="px-6 py-4">
                         
                         
                         <button title="View Company" data-id="<?= $company['company_id'] ?>" class="view-details rounded-full bg-blue-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-blue-700 focus:shadow-none active:bg-blue-700 hover:bg-blue-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">

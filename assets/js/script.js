@@ -447,8 +447,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         let companyModal = document.createElement('div');
                         companyModal.setAttribute('id', 'company-modal');
                         companyModal.classList.add(
-                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-wrap', 
-                            'bg-black', 'bg-opacity-50', 'transition-opacity', 'opacity-0'
+                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-col','md:flex-col','sm:flex-col','lg:flex-row','xl:flex-row','2xl:flex-row', 'bg-black', 'bg-opacity-50', 'transition-opacity', 'opacity-0'
                         );
                     
                         // Append modal content
@@ -582,7 +581,7 @@ document.addEventListener('DOMContentLoaded', function () {
                           <!-- component -->
 
         <div class="flex flex-col justify-center items-center h-[100vh]">
-        <button class="absolute top-14 right-32 text-8xl text-white hover:text-gray-400" id="close-modal">
+        <button style="-webkit-text-stroke: 1px white;text-stroke: 1px white;" class="absolute z-10 top-0 md:top-0 lg:top-14 xl:top-14 2xl:top-14 right-0 text-5xl sm:text-8xl md:text-8xl lg:text-8xl xl:text-8xl 2xl:text-8xl lg:right-32 xl:right-32 2xl:right-32  text-black hover:text-gray-800" id="close-modal">
                                     &times;
                                 </button>
             <div class="relative flex flex-col items-center rounded-[20px] w-[400px] mx-auto p-4 bg-gray-100 bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none">
@@ -615,7 +614,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <!-- component -->
 
         <div class="flex flex-col justify-center items-center h-[100vh]">
-            <div class="relative flex flex-col items-center rounded-[20px] w-[700px] max-w-[95%] mx-auto bg-white bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none p-3">
+            <div class="relative flex flex-col items-center rounded-[20px] w-[500px] md:w-[700px] lg:w-[700px] xl:w-[700px] 2xl:w-[700px] max-w-[95%] mx-auto bg-white bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none p-3">
                 <div class="mt-2 mb-8 w-full">
                     <h4 class="px-2 text-xl font-bold text-gray-700">
                     Company Details
