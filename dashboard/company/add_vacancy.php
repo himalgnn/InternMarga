@@ -10,7 +10,7 @@ require '../common/sidebar.php';
 require '../../common/conn.php';
 if ($conn->connect_error) {
     //console the error message
-    echo "<script>console.log('Connection failed: $conn->connect_error')</script>";
+    // echo "<script>console.log('Connection failed: $conn->connect_error')</script>";
 }else{
     //console the success message
     // echo "<script>console.log('Connection successful')</script>";
