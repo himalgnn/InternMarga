@@ -13,7 +13,7 @@ if ($conn->connect_error) {
     echo "<script>console.log('Connection failed: $conn->connect_error')</script>";
 }else{
     //console the success message
-    echo "<script>console.log('Connection successful')</script>";
+    // echo "<script>console.log('Connection successful')</script>";
 }
 
 ?>
