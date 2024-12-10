@@ -113,6 +113,14 @@ include '../../common/conn.php';
                             <span class="nav-text">Monitor Companies</span>
                         </a>
                     </li>
+                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/categories") ? "mm-active" : "") . '">
+                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/categories" aria-expanded="false">
+                            <svg class="h-5 w-5 inline-block icon-categories">
+                                <use xlink:href="#icon-categories"></use>
+                            </svg>
+                            <span class="nav-text">Manage Categories</span>
+                        </a>
+                    </li>
 
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/" . $_SESSION['role'] . "/settings") ? "mm-active" : "") . '">
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/' . $_SESSION['role'] . '/settings" aria-expanded="false">

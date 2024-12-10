@@ -89,18 +89,6 @@ if ($conn->connect_error) {
                         
                         <div class="mb-4">
                             <label class="block text-gray-700 mb-2">
-                                Posted Date
-                                <span class="text-red-500 text-sm align-super ltr:ml-1 rtl:mr-1">*</span>
-                            </label>
-                            <div class="relative">
-                                <input 
-                                    type="date" 
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
-                                />
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <label class="block text-gray-700 mb-2">
                                 Last Date to Apply
                                 <span class="text-red-500 text-sm align-super ltr:ml-1 rtl:mr-1">*</span>
                             </label>
@@ -111,29 +99,7 @@ if ($conn->connect_error) {
                                 />
                             </div>
                         </div>
-                        <div class="mb-4">
-                            <label class="block text-gray-700 mb-2">
-                                Close Date
-                                <span class="text-red-500 text-sm align-super ltr:ml-1 rtl:mr-1">*</span>
-                            </label>
-                            <div class="relative">
-                                <input 
-                                    type="date" 
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
-                                />
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <label class="block text-gray-700 mb-2">
-                                Select Gender
-                                <span class="text-red-500 text-sm align-super ltr:ml-1 rtl:mr-1">*</span>
-                            </label>
-                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300">
-                                <option>Choose...</option>
-                                <option>Male</option>
-                                <option>Female</option>
-                            </select>
-                        </div>
+                        
                         <div class="mb-4">
                             <label class="block text-gray-700 mb-2">
                                 Salary From
@@ -141,7 +107,7 @@ if ($conn->connect_error) {
                             </label>
                             <input 
                                 type="text" 
-                                placeholder="$" 
+                                placeholder="NPR" 
                                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                         </div>
@@ -152,7 +118,7 @@ if ($conn->connect_error) {
                             </label>
                             <input 
                                 type="text" 
-                                placeholder="$" 
+                                placeholder="NPR" 
                                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                         </div>
