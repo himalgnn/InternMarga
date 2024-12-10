@@ -15,7 +15,7 @@
                 <h1>Connect with Opportunities</h1>
                 <p>Navigate the way to your professional future.</p>
                 <form action="#" class="searchForm">
-                    <input type="text" name="heroSearch" placeholder="Find an Internship" autofocus> 
+                    <input type="text" name="heroSearch" placeholder="Find an Internship" autofocusz> 
                     <button class="btn searchBtn">Search</button>
                 </form>
                 <img id="productDesignerCard" src="assets/img/Product-Designer.png" alt="Product Designer">

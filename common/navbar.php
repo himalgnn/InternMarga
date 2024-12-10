@@ -13,7 +13,7 @@ session_start();
                 </svg></li>
             <li><a href="/internmarga/">Home</a></li>
             <li><a href="#">Internships</a></li>
-            <li><a href="#">About Us</a></li>
+            <li><a href="about.php">About Us</a></li>
         </ul>
     </div>
     <div class="navbuttons">
