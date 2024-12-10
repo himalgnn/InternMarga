@@ -40,4 +40,6 @@ package.json
 tailwind.config.js
 input.css
 assets/.DS_Store
+commands.txt
+
 
