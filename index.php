@@ -1,3 +1,7 @@
+<?php
+
+    require 'common/conn.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,51 +31,32 @@
     <div class="cards">
         <h1>Browse by Category</h1>
         <p>Find the internships perfect for you.</p>
-        
-        <div class="card">
-            <span class="card-left">
-                <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
-                <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
-        <div class="card">
-            <span class="card-left">
-                <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
-                <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
-        <div class="card">
-            <span class="card-left">
-                <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
-                <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
-        <div class="card">
-            <span class="card-left">
-                <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
-                <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
-            </span>
-            <span class="card-right">
-                <h4>Web Development</h4>
-                <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
-                <p>10 internships available.</p>
-            </span>
-        </div>
+        <?php
+            $sql = "SELECT * FROM categories";
+            $result = mysqli_query($conn, $sql);
+            
+            while ($row = mysqli_fetch_assoc($result)) {
+                // Fetch the count of vacancies for the current category
+                $sql_count = "SELECT COUNT(*) as total FROM vacancies WHERE category_id = ".$row['category_id'];
+                $result_count = mysqli_query($conn, $sql_count);
+                $row1 = mysqli_fetch_assoc($result_count);
+                
+                // Display the category and available internships
+                echo '<div class="card">
+                    <span class="card-left">
+                        <!-- <img src="assets/img/marketing.svg" alt="Web Development"> -->
+                        <svg class="icon icon-marketing"><use xlink:href="#icon-marketing"></use></svg> 
+                    </span>
+                    <span class="card-right">
+                        <h4>'.$row['category_name'].'</h4>
+                        <svg class="icon icon-star"><use xlink:href="#icon-star-full"></use></svg> 
+                        <p>'.$row1['total'].' internships available</p>
+                    </span>
+                </div>';
+            }
+        ?>
+
+       
 
     </div>
 
@@ -81,126 +66,39 @@
     </div>
 
     <div class="displayInternships">
-        <div class="displayInternships__card">
+
+    <?php 
+
+    // multiple joins for fetching data from multiple tables from company details, and categories
+
+    $sql = "SELECT * FROM vacancies v JOIN company_details c ON v.company_id = c.company_id JOIN categories cat ON v.category_id = cat.category_id";
+     
+     $result = mysqli_query($conn, $sql);
+     while ($row = mysqli_fetch_assoc($result)) {
+            echo '<div class="displayInternships__card">
             <div class="displayInternships__top">
-                 <span>
-                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
-                     <h4>E-commerce Product Management Intern-ID266</h4>
-                 </span>
-                 <h2>Product Manager</h2>
-                 <span class="internshipsAttribs">
-                     <ul>
-                         <li>Bhaktapur</li>
-                         <li>Full-time</li>
-                         <li>Technology</li>
-                     </ul>
-                 </span>
-                 <button class="btn submitBtn applyBtn">Apply</button>
+                <span>
+                    <img style="border-radius: 50%" width="43px" height="43px" src='.$row['logo'].' alt="Company logo">
+                    <h4>'.$row['name'].'</h4>
+                </span>
+                <h2>'.$row['title'].'</h2>
+                <span class="internshipsAttribs">
+                    <ul>
+                        <li>'.$row['location'].'</li>
+                        <li>'.$row['employment_type'].'</li>
+                        <li>'.$row['category_name'].'</li>
+                    </ul>
+                </span>
+                <button class="btn submitBtn applyBtn">Apply</button>
             </div>
             <div class="displayInternships__bottom">
-                 <span>Posted Yesterday</span>
+                <span>Posted at '.date('Y-m-d', strtotime($row['posted_date'])).'</span>
             </div>
-         </div>
-        <div class="displayInternships__card">
-            <div class="displayInternships__top">
-                 <span>
-                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
-                     <h4>E-commerce Product Management Intern-ID266</h4>
-                 </span>
-                 <h2>Product Manager</h2>
-                 <span class="internshipsAttribs">
-                     <ul>
-                         <li>Bhaktapur</li>
-                         <li>Full-time</li>
-                         <li>Technology</li>
-                     </ul>
-                 </span>
-                 <button class="btn submitBtn applyBtn">Apply</button>
-            </div>
-            <div class="displayInternships__bottom">
-                 <span>Posted Yesterday</span>
-            </div>
-         </div>
-        <div class="displayInternships__card">
-            <div class="displayInternships__top">
-                 <span>
-                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
-                     <h4>E-commerce Product Management Intern-ID266</h4>
-                 </span>
-                 <h2>Product Manager</h2>
-                 <span class="internshipsAttribs">
-                     <ul>
-                         <li>Bhaktapur</li>
-                         <li>Full-time</li>
-                         <li>Technology</li>
-                     </ul>
-                 </span>
-                 <button class="btn submitBtn applyBtn">Apply</button>
-            </div>
-            <div class="displayInternships__bottom">
-                 <span>Posted Yesterday</span>
-            </div>
-         </div>
-        <div class="displayInternships__card">
-            <div class="displayInternships__top">
-                 <span>
-                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
-                     <h4>E-commerce Product Management Intern-ID266</h4>
-                 </span>
-                 <h2>Product Manager</h2>
-                 <span class="internshipsAttribs">
-                     <ul>
-                         <li>Bhaktapur</li>
-                         <li>Full-time</li>
-                         <li>Technology</li>
-                     </ul>
-                 </span>
-                 <button class="btn submitBtn applyBtn">Apply</button>
-            </div>
-            <div class="displayInternships__bottom">
-                 <span>Posted Yesterday</span>
-            </div>
-         </div>
-        <div class="displayInternships__card">
-            <div class="displayInternships__top">
-                 <span>
-                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
-                     <h4>E-commerce Product Management Intern-ID266</h4>
-                 </span>
-                 <h2>Product Manager</h2>
-                 <span class="internshipsAttribs">
-                     <ul>
-                         <li>Bhaktapur</li>
-                         <li>Full-time</li>
-                         <li>Technology</li>
-                     </ul>
-                 </span>
-                 <button class="btn submitBtn applyBtn">Apply</button>
-            </div>
-            <div class="displayInternships__bottom">
-                 <span>Posted Yesterday</span>
-            </div>
-         </div>
-        <div class="displayInternships__card">
-            <div class="displayInternships__top">
-                 <span>
-                     <img width='43px' height='43px' src="assets/img/internmarga-logo-small.png" alt="Company logo">
-                     <h4>E-commerce Product Management Intern-ID266</h4>
-                 </span>
-                 <h2>Product Manager</h2>
-                 <span class="internshipsAttribs">
-                     <ul>
-                         <li>Bhaktapur</li>
-                         <li>Full-time</li>
-                         <li>Technology</li>
-                     </ul>
-                 </span>
-                 <button class="btn submitBtn applyBtn">Apply</button>
-            </div>
-            <div class="displayInternships__bottom">
-                 <span>Posted Yesterday</span>
-            </div>
-         </div>
+        </div>';
+        }
+    ?>
+        
+        
        
     </div>
 

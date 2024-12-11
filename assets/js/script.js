@@ -722,3 +722,109 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+// For category edit and delete ajax using category-edit attribute to fetch the category id
+document.addEventListener('DOMContentLoaded', function () {
+    const editButtons = document.querySelectorAll('.category-edit');
+    if (!editButtons) {
+        return;
+    }
+
+    const deleteButtons = document.querySelectorAll('.category-delete');
+    if (!deleteButtons) {
+        return;
+    }
+
+
+    editButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const categoryId = this.getAttribute('data-id');
+            console.log("Category ID", categoryId);
+
+            // Perform AJAX request
+            fetch('/internmarga/api/fetch_category.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ category_id: categoryId }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log("Category data from fetch_category api", data);
+                        // Update the category in the DOM
+                        const categoryName = document.getElementById('categoryname');
+                        const categoryDescription = document.getElementById('categorydescription');
+
+                        const categorysubmitbtn = document.getElementById('categorysubmitbtn');
+                        const categoryId = document.createElement('input');
+                        categoryId.setAttribute('type', 'hidden');
+                        categoryId.setAttribute('name', 'edit_category_id');
+                        
+
+
+                        if(categoryName){
+                            categoryName.value = data.category.category_name;
+                            //insert the category id into the form
+                            categoryName.insertAdjacentElement('afterend', categoryId);
+                        }
+                        if(categoryDescription){
+                            categoryDescription.value = data.category.description;
+                        }
+                        if(categoryId){
+                            categoryId.value = data.category.category_id;
+                        }
+                        if(categorysubmitbtn){
+                            categorysubmitbtn.innerHTML = 'Edit Category';
+                        }
+                        
+                    }
+                });
+        });
+    });
+
+
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const categoryId = this.getAttribute('data-id');
+            console.log("Category ID", categoryId);
+
+            // Perform AJAX request
+            fetch('/internmarga/api/delete_category.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ category_id: categoryId }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+
+                        // Remove the category from the DOM
+                        const categoryElement = document.getElementById(`category-${categoryId}`);
+                        if (categoryElement) {
+                            categoryElement.remove();
+                        }
+                        //if there are no categories left, show the empty message
+                        const categories = document.querySelectorAll('.category');
+                        if (categories.length === 0) {
+                            const emptyMessage = document.getElementById('empty-message');
+                            emptyMessage.classList.remove('hidden');
+                        }
+                    } else {
+                        alert('Failed to delete category: ' + data.error);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    });
+});
+
+
+
+
