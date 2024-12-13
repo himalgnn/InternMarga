@@ -197,7 +197,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (empty($errors)) {
         // Prepare SQL statement to match the vacancies table structure
         $stmt = $conn->prepare("INSERT INTO vacancies (
-            company_id, title, description, location, 
+            company_id, title, vdescription, location, 
             salary_range, employment_type, closing_date, requirements, status, category_id, numberof_vacancies
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
@@ -265,7 +265,7 @@ function sanitizeInput($input) {
 ?>
 
 <div class="content-body" style="min-height: 75vh;">
-<div class="container-fluid">
+<div class="container-fluid" style="margin-top: 4.5rem">
         <?php if (isset($errors['success'])): ?>
                  <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6' role='alert'>
                      <strong class='font-bold'>Success!</strong>
@@ -367,6 +367,7 @@ function sanitizeInput($input) {
                             <div class="relative">
                                 <input 
                                     value = "<?php echo isset($_POST['closing_date']) ? $_POST['closing_date'] : ''; ?>"
+                                    min="<?php echo date('Y-m-d'); ?>"
                                     name = "closing_date"
                                     type="date" 
                                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
@@ -461,7 +462,7 @@ function sanitizeInput($input) {
                             rows="5" 
                             placeholder="Enter Internship description" 
                             class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300 resize-y"
-                        ><?php echo isset($_POST['description']) ? $_POST['description'] : ''; ?></textarea>
+                        ><?php echo isset($_POST['vdescription']) ? $_POST['vdescription'] : ''; ?></textarea>
                     </textarea>
                         <?php if(isset($errors['description'])): ?>
                             <p class="text-red-500 text-sm mt-1"><?php echo $errors['description']; ?></p>

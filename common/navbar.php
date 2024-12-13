@@ -12,14 +12,14 @@ session_start();
                     <use xlink:href="#icon-cross"></use>
                 </svg></li>
             <li><a href="/internmarga/">Home</a></li>
-            <li><a href="#">Internships</a></li>
+            <li><a href="/internmarga/internships">Internships</a></li>
             <li><a href="/internmarga/about">About Us</a></li>
         </ul>
     </div>
     <div class="navbuttons">
         <?php
         if (isset($_SESSION['email'])) {
-            echo '<a class="btn loginBtn" href="/internmarga/dashboard/' . $_SESSION['role'] . '">Dashboard</a>';
+            echo '<a class="btn loginBtn capitalize" href="/internmarga/dashboard/' . $_SESSION['role'] . '">'.$_SESSION['role'].' Dashboard</a>';
             echo '<a class="btn logoutBtn" href="/internmarga/auth/logout">Logout</a>';
         } else {
             echo '<a class="btn loginBtn" href="/internmarga/auth/login">Login</a>';
@@ -32,6 +32,7 @@ session_start();
                         </div>';
         }
         ?>
+
 
         <button class="btn navtoggle" id="navtoggle">
             <svg class="icon icon-toggle">

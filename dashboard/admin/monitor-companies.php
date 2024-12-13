@@ -25,7 +25,7 @@ echo "<script>console.log($str)</script>";
 
 
         <div class="relative overflow-x-auto sm:rounded-lg">
-            <div class="flex items-center justify-start flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-6 bg-white light:bg-gray-900">
+            <!-- <div class="flex items-center justify-start flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-6 bg-white light:bg-gray-900">
                 
                 <label for="table-search" class="sr-only">Search</label>
                 <div class="relative">
@@ -36,7 +36,7 @@ echo "<script>console.log($str)</script>";
                     </div>
                     <input type="text" id="table-search-users" class="block p-[10px] ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 outline-none light:bg-gray-700 light:border-gray-600 light:placeholder-gray-400 light:text-white light:focus:ring-blue-500 light:focus:border-blue-500" placeholder="Search for companies">
                 </div>
-            </div>
+            </div> -->
             <table class="w-full text-sm text-left rtl:text-right text-gray-500 light:text-gray-400">
                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 light:bg-gray-700 light:text-gray-400">
                     <tr>

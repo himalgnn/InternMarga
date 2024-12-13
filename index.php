@@ -18,14 +18,14 @@
             <div class="hero-content">
                 <h1>Connect with Opportunities</h1>
                 <p>Navigate the way to your professional future.</p>
-                <form action="#" class="searchForm">
-                    <input type="text" name="heroSearch" placeholder="Find an Internship" autofocusz> 
+                <form action="internships" class="searchForm" method="get">
+                    <input type="text" name="search_query" placeholder="Find an Internship" autofocusz> 
                     <button class="btn searchBtn">Search</button>
                 </form>
-                <img id="productDesignerCard" src="assets/img/Product-Designer.png" alt="Product Designer">
+                <!-- <img id="productDesignerCard" src="assets/img/Product-Designer.png" alt="Product Designer">
                 <img id="topInternshipsCard" src="assets/img/Top-Internships.png" alt="Top Internships">
                 <img id="customerSatisfactionCard" src="assets/img/Customer-Satisfaction.png" alt="Customer Satisfaction">
-                <img id="moreEfficientCard" src="assets/img/More-Efficient.png" alt="More Efficient">
+                <img id="moreEfficientCard" src="assets/img/More-Efficient.png" alt="More Efficient"> -->
             </div>
      </div>
     <div class="cards">
@@ -75,31 +75,38 @@
      
      $result = mysqli_query($conn, $sql);
      while ($row = mysqli_fetch_assoc($result)) {
-            echo '<div class="displayInternships__card">
-            <div class="displayInternships__top">
-                <span>
-                    <img style="border-radius: 50%" width="43px" height="43px" src='.$row['logo'].' alt="Company logo">
-                    <h4>'.$row['name'].'</h4>
-                </span>
-                <h2>'.$row['title'].'</h2>
-                <span class="internshipsAttribs">
-                    <ul>
-                        <li>'.$row['location'].'</li>
-                        <li>'.$row['employment_type'].'</li>
-                        <li>'.$row['category_name'].'</li>
-                    </ul>
-                </span>
-                <button class="btn submitBtn applyBtn">Apply</button>
-            </div>
-            <div class="displayInternships__bottom">
-                <span>Posted at '.date('Y-m-d', strtotime($row['posted_date'])).'</span>
-            </div>
-        </div>';
+        if($row['status']==='Active'){
+            
+                echo '<div class="displayInternships__card">
+                <div class="displayInternships__top">
+                    <span>
+                        <img style="border-radius: 50%" width="43px" height="43px" src='.$row['logo'].' alt="Company logo">
+                        <h4>'.$row['name'].'</h4>
+                    </span>
+                    <h2>'.$row['title'].'</h2>
+                    <span class="internshipsAttribs">
+                        <ul>
+                            <li>'.$row['location'].'</li>
+                            <li>'.$row['employment_type'].'</li>
+                            <li>'.$row['category_name'].'</li>
+                        </ul>
+                    </span>
+                    <button onclick="window.location.href=\'.'.'/internship-view?id='.$row['id'].'\'" class="btn submitBtn applyBtn">View</button>
+                </div>
+                    <div class="displayInternships__bottom">
+                        <span>Posted at '.date('Y-m-d', strtotime($row['posted_date'])).'</span>
+                    </div>
+                </div>';
+            }
         }
     ?>
         
+        <!--View more button -->
         
-       
+    </div>
+    <div style="display:flex;justify-content:center;padding: 20px">
+
+        <a href="/internmarga/internships" class="btn submitBtn "style="text-align: center; color: white; text-decoration:none">View All Internships</a>
     </div>
 
     <?php require 'common/footer.php' ?>

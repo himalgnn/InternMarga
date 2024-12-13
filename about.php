@@ -59,7 +59,7 @@
         <div
              class="w-[400px] h-[500px] bg-[linear-gradient(270deg,_#27286F_0%,_#4B2875_30%,_#B92160_63%)] rounded-2xl border-2 border-gray-300 p-2 relative overflow-hidden">
             <img class="w-full h-full object-cover rounded-xl"
-            src="https://pagedone.io/asset/uploads/1717742431.png" alt="About Us Image">
+            src="/internmarga/assets/img/about-image-top.png" alt="About Us Image">
     </div>
 </div>
             </div>

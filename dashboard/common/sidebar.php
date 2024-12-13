@@ -57,7 +57,16 @@ include '../../common/conn.php';
 
         </div>
         <ul class="metismenu mm-show " id="menu">
+        <li >
+                        <a class="has-arrow flex gap-4" href="/internmarga/" aria-expanded="false">
+                            <svg class="h-5 w-5 inline-block icon-dashboard">
+                                <use xlink:href="#icon-dashboard"></use>
+                            </svg>
+                            <span class="nav-text">Go to Homepage</span>
+                        </a>
+                    </li>
             <?php
+            
             if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') {
                 echo '
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/" . $_SESSION['role'] . "/") ? "mm-active" : "") . '">
@@ -69,23 +78,7 @@ include '../../common/conn.php';
                         </a>
                     </li>
 
-                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/" . $_SESSION['role'] . "/profile") ? "mm-active" : "") . '">
-                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/' . $_SESSION['role'] . '/profile" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-user">
-                                <use xlink:href="#icon-user"></use>
-                            </svg>
-                            <span class="nav-text">Profile</span>
-                        </a>
-                    </li>
-
-                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/notifications") ? "mm-active" : "") . '"> 
-                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/notifications" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-notification">
-                                <use xlink:href="#icon-notification"></use>
-                            </svg>
-                            <span class="nav-text">Notifications</span>
-                        </a>
-                    </li>
+                   
 
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/monitor-vacancies") ? "mm-active" : "") . '">
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/monitor-vacancies" aria-expanded="false">
@@ -122,14 +115,7 @@ include '../../common/conn.php';
                         </a>
                     </li>
 
-                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/" . $_SESSION['role'] . "/settings") ? "mm-active" : "") . '">
-                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/' . $_SESSION['role'] . '/settings" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-cog">
-                                <use xlink:href="#icon-cog"></use>
-                            </svg>
-                            <span class="nav-text">Site Settings</span>
-                        </a>
-                    </li>
+                   
                     ';
             }else if($_SESSION['role']==='intern'){
                 echo '

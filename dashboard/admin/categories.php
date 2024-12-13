@@ -51,6 +51,9 @@ if (isset($_POST['categoryname']) && isset($_POST['categorydescription'])) {
     if ($isDuplicate) {
         $errors['failure'] = true;
         $errors['msg'] = "Category name already exists. Please choose a different name.";
+    } elseif(strlen($categoryname) > 15 || strlen($categoryname) < 3) {
+        $errors['failure'] = true;
+        $errors['msg'] = "Category name must be within 3 to 15 characters.";
     } else {
         // Insert category if not duplicate or update if editing
         if(isset($editCategoryId)){

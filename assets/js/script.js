@@ -389,41 +389,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-    // For modal
-    // const modal = document.getElementById('company-modal');
-    // if(!modal){
-    //     return;
-    // }
+    // For company modal
     const viewButtons = document.querySelectorAll('.view-details');
     if(!viewButtons){
         return;
     }
-    // const modalContent = document.getElementById('modal-content');
-    const closeModal = document.getElementById('close-modal');
-
-    // Show modal with animation
-    const showModal = () => {
-        const modal = document.getElementById('company-modal');
-        
-        modal.classList.remove('hidden');
-        setTimeout(() => {
-            modal.classList.add('scale-100', 'opacity-100');
-            modal.classList.remove('opacity-0');
-            modal.classList.add('opacity-100');
-            
-        }, 10);
-    };
-
-    // Hide modal with animation
-    const hideModal = () => {
-        const modal = document.getElementById('company-modal');
-        modal.classList.remove('opacity-100');
-        modal.firstElementChild.classList.remove('scale-100', 'opacity-100');
-        setTimeout(() => {
-            modal.classList.add('hidden');
-        }, 300);
-    };
-
+    
     // Fetch and display company details
     viewButtons.forEach(button => {
         button.addEventListener('click', function (e) {
@@ -449,130 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         companyModal.classList.add(
                             'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-col','md:flex-col','sm:flex-col','lg:flex-row','xl:flex-row','2xl:flex-row', 'bg-black', 'bg-opacity-50', 'transition-opacity', 'opacity-0'
                         );
-                    
-                        // Append modal content
-                        // companyModal.innerHTML = `
-                        //     <div class="relative bg-white rounded-lg shadow-lg max-w-md w-full transform transition-transform scale-95">
-                        //         <button class="absolute top-3 right-3 text-2xl text-gray-500 hover:text-gray-700" id="close-modal">
-                        //             &times;
-                        //         </button>
-                        //         <div class="p-6">
-                        //             <img src="${data.company.logo}" alt="Company Logo" class="w-16 h-16 mx-auto rounded-lg shadow-lg mb-4">
-                        //             <h2 class="text-center text-2xl font-semibold leading-none text-black tracking-tighter">${data.company.name}</h2>
-                        //             <p class="text-gray-600 text-center mt-2">Phone: ${data.company.phone}</p>
-                        //             <p class="text-gray-600 text-center">Address: ${data.company.address}</p>
-                        //             <p class="text-gray-600 text-center">CRN: ${data.company.crn}</p>
-                        //             <p class="text-gray-600 text-center">Status: ${data.company.status}</p>
-                        //             <p class="text-gray-600 text-center mt-4">Description: ${data.company.description}</p>
-                        //             <a href="${data.company.website}" target="_blank" 
-                        //                 class="block mt-6 text-center bg-red-600 text-white py-2 rounded-md shadow hover:bg-indigo-700">
-                        //                 View Website
-                        //             </a>
-                        //         </div>
-                        //     </div>
-                        // `;
-
-//                         companyModal.innerHTML = `
-//                          <!-- component -->
-// <body class="bg-gray-300 antialiased">
-//     <div class="container mx-auto my-60">
-//         <div>
-
-//             <div class="bg-white relative shadow rounded-lg w-5/6 md:w-5/6  lg:w-4/6 xl:w-3/6 mx-auto pt-5">
-//                 <div class="flex justify-center">
-//                         <img src="${data.company.logo}" alt="" class="rounded-full mx-auto w-32 h-32 shadow-md border-4 border-white transition duration-200 transform hover:scale-110">
-//                 </div>
                 
-//                 <div class="mt-5">
-//                     <h1 class="font-bold text-center text-3xl text-gray-900">${data.company.name}</h1>
-//                     <p class="text-center text-sm text-gray-400 font-medium">${data.company.description}</p>
-//                     <p>
-//                         <span>
-                            
-//                         </span>
-//                     </p>
-                   
-//                     <div class="flex justify-between items-center my-5 px-6">
-//                         <a href="" class="text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded transition duration-150 ease-in font-medium text-sm text-center w-full py-3">Website</a>
-//                         <a href="" class="text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded transition duration-150 ease-in font-medium text-sm text-center w-full py-3">Website</a>
-//                         <a href="" class="text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded transition duration-150 ease-in font-medium text-sm text-center w-full py-3">Website</a>
-//                         <a href="" class="text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded transition duration-150 ease-in font-medium text-sm text-center w-full py-3">Website</a>
-//                      </div>
-
-//                     <div class="w-full">
-//                         <h3 class="font-medium text-gray-900 text-left px-6">Internships posted by the Company</h3>
-//                         <div class="mt-5 w-full flex flex-col items-center overflow-y-auto text-sm h-80">
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     WordPress Developer Intern
-                                    
-//                             </a>
-
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                     Added new profile picture
-//                                     <span class="text-gray-500 text-xs">42 min ago</span>
-//                             </a>
-
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                 Posted new article in <span class="font-bold">#Web Dev</span>
-//                                 <span class="text-gray-500 text-xs">49 min ago</span>
-//                             </a>
-
-//                             <a href="#" class="w-full border-t border-gray-100 text-gray-600 py-4 pl-6 pr-3 w-full block hover:bg-gray-100 transition duration-150">
-//                                 <img src="https://avatars0.githubusercontent.com/u/35900628?v=4" alt="" class="rounded-full h-6 shadow-md inline-block mr-2">
-//                                 Edited website settings
-//                                 <span class="text-gray-500 text-xs">1 day ago</span>
-//                             </a>
-
-                           
-                            
-//                         </div>
-//                     </div>
-//                 </div>
-//             </div>
-
-//         </div>
-//     </div>
-// </body>
-// </html>
-//                         `;
 
                         companyModal.innerHTML = 
                         `
@@ -586,7 +434,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 </button>
             <div class="relative flex flex-col items-center rounded-[20px] w-[400px] mx-auto p-4 bg-gray-100 bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none">
                 <div class="relative flex h-32 w-full justify-center rounded-xl bg-cover" >
-                    <img src='https://horizon-tailwind-react-git-tailwind-components-horizon-ui.vercel.app/static/media/banner.ef572d78f29b0fee0a09.png' class="absolute flex h-32 w-full justify-center rounded-xl bg-cover"> 
+                    <img src='/internmarga/assets/img/profile-banner-dashboard.png' class="absolute flex h-32 w-full justify-center rounded-xl bg-cover"> 
                     <div class="absolute -bottom-12 flex h-[87px] w-[87px] items-center justify-center rounded-full border-[4px] border-white bg-pink-200 dark:!border-navy-700">
                         <img class="h-full w-full rounded-full" src='${data.company.logo}' alt="${data.company.name}" />
                     </div>
@@ -714,12 +562,181 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Close modal
-    // closeModal.addEventListener('click', hideModal);
-    // modal.addEventListener('click', function (e) {
-    //     if (e.target === modal) hideModal();
-    // });
-});
+    
+    // For intern modal
+    const iviewButtons = document.querySelectorAll('.iview-details');
+    if(!iviewButtons){
+        return;
+    }
+    
+    // Fetch and display intern details
+    iviewButtons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const internId = this.getAttribute('idata-id');
+
+            // AJAX request to fetch intern details
+            fetch('/internmarga/api/fetch_intern_details.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ intern_id: internId }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log("iModal data", data);
+                        
+                        let internModal = document.createElement('div');
+                        internModal.setAttribute('id', 'company-modal');
+                        internModal.classList.add(
+                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-col','md:flex-col','sm:flex-col','lg:flex-row','xl:flex-row','2xl:flex-row', 'bg-black', 'bg-opacity-50', 'transition-opacity', 'opacity-0'
+                        );
+                
+
+                        internModal.innerHTML = 
+                        `
+                        
+
+                          <!-- component -->
+
+        <div class="flex flex-col justify-center items-center h-[100vh]">
+        <button style="-webkit-text-stroke: 1px white;text-stroke: 1px white;" class="absolute z-10 top-0 md:top-0 lg:top-14 xl:top-14 2xl:top-14 right-0 text-5xl sm:text-8xl md:text-8xl lg:text-8xl xl:text-8xl 2xl:text-8xl lg:right-32 xl:right-32 2xl:right-32  text-black hover:text-gray-800" id="close-modal">
+                                    &times;
+                                </button>
+            <div class="relative flex flex-col items-center rounded-[20px] w-[400px] mx-auto p-4 bg-gray-100 bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none">
+                <div class="relative flex h-32 w-full justify-center rounded-xl bg-cover" >
+                    <img src='/internmarga/assets/img/profile-banner-dashboard.png' class="absolute flex h-32 w-full justify-center rounded-xl bg-cover"> 
+                    <div class="absolute -bottom-12 flex h-[87px] w-[87px] items-center justify-center rounded-full border-[4px] border-white bg-pink-200 dark:!border-navy-700">
+                        <img class="h-full w-full rounded-full" src='${data.intern.profileImage}' alt="${data.intern.profileImage}" />
+                    </div>
+                </div> 
+                <div class="mt-16 flex flex-col items-center">
+                    <h4 class="text-xl font-bold text-navy-700">
+                    ${data.intern.iname ? data.intern.iname : 'Not Set'}
+                    </h4>
+                    
+
+                </div> 
+                <div class="mt-6 mb-3 flex gap-20 md:!gap-20 justify-between">
+                    <div class="flex flex-col items-center justify-center">
+                    <p class="text-2xl font-bold text-navy-700">0</p>
+                    <p class="text-sm font-normal text-gray-600">Internships</p>
+                    </div>
+                    
+                    
+                </div>
+            </div>  
+           
+        </div>
+   
+
+                        <!-- component -->
+
+        <div class="flex flex-col justify-center items-center h-[100vh]">
+            <div class="relative flex flex-col items-center rounded-[20px] w-[500px] md:w-[700px] lg:w-[700px] xl:w-[700px] 2xl:w-[700px] max-w-[95%] mx-auto bg-white bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none p-3">
+                <div class="mt-2 mb-8 w-full">
+                    <h4 class="px-2 text-xl font-bold text-gray-700">
+                    Intern Details
+                    </h4>
+                    <p class="mt-2 px-2 text-base text-gray-600">
+                    ${data.intern.education ? data.intern.education : 'Not Set'}
+                    </p>
+                </div> 
+                <div class="grid grid-cols-2 gap-4 px-2 w-full">
+                    <div class="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500 ">
+                    <p class="text-sm text-gray-600">Phone Number</p>
+                    <p class="text-base font-medium text-navy-700">
+                        ${data.intern.phone ? data.intern.phone : 'Not Set'}
+                    </p>
+                    </div>
+
+                    <div class="flex flex-col justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500 ">
+                    <p class="text-sm text-gray-600">Address</p>
+                    <p class="text-base font-medium text-navy-700">
+                        ${data.intern.address ? data.intern.address : 'Not Set'}
+                    </p>
+                    </div>
+
+                    <div class="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500 ">
+                    <p class="text-sm text-gray-600">Email Address</p>
+                    <p class="text-base font-medium text-navy-700">
+                        ${data.intern.email ? data.intern.email : 'Not Set'}
+                    </p>
+                    </div>
+                    <div class="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500 ">
+                    <p class="text-sm text-gray-600">Skills</p>
+                    <p class="text-base font-medium text-navy-700">
+                        ${data.intern.skills ? data.intern.skills : 'Not Set'}
+                    </p>
+                    </div>
+
+                    <div class="flex flex-col justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500">
+                    <p class="text-sm text-gray-600">Status</p>
+                    <p class="text-base font-medium text-navy-700 capitalize">
+                        ${data.intern.status}
+                    </p>
+                    </div>
+
+                    <div class="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500">
+                    <p class="text-sm text-gray-600">Resume</p>
+                    <p class="text-base font-medium text-navy-700">
+                        <a target="_blank" class="text-blue-700" href="${data.intern.resume ? data.intern.resume: '#'}">View Resume</a>
+                    </p>
+                    </div>
+
+                </div>
+            </div>  
+            
+        </div>
+
+
+                          
+                        `;
+                    
+                        document.body.appendChild(internModal);
+                    
+                        // Show modal with animation
+                        setTimeout(() => {
+                            internModal.classList.replace('opacity-0', 'opacity-100');
+                            internModal.classList.replace('scale-95', 'scale-100');
+                        }, 50);
+                    
+                        // Close modal
+                        const closeModal = () => {
+                            internModal.classList.replace('opacity-100', 'opacity-0');
+                            internModal.classList.replace('scale-100', 'scale-95');
+                            setTimeout(() => {
+                                internModal.remove();
+                                document.removeEventListener('keydown', handleKeydown);
+
+                            }, 300);
+                        };
+                        
+                          // Close modal when Esc is pressed
+                            const handleKeydown = (event) => {
+                                if (event.key === 'Escape') {
+                                    closeModal();
+                                }
+                            };
+                            document.addEventListener('keydown', handleKeydown);
+
+                        document.getElementById('close-modal').addEventListener('click', closeModal);
+                        internModal.addEventListener('click', (e) => {
+                            if (e.target === internModal) closeModal();
+                        });
+                    } else {
+                        alert('Error fetching intern details: ' + data.error);
+                    }
+                    
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    });
+
+});     
 
 
 // For category edit and delete ajax using category-edit attribute to fetch the category id
@@ -828,3 +845,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
+function copyUrlAndChange(element) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        element.innerText = 'Share Link Copied';
+        element.classList.remove('bg-orange-500', 'hover:bg-orange-600');
+        element.classList.add('bg-green-500', 'hover:bg-green-600');
+        
+        setTimeout(() => {
+            element.innerText = 'Share Internship';
+            element.classList.remove('bg-green-500', 'hover:bg-green-600');
+            element.classList.add('bg-orange-500', 'hover:bg-orange-600');
+        }, 10000);
+    });
+}

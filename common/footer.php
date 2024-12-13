@@ -9,28 +9,22 @@
             <div class="footer-quicklinks">
                 <h2>Quick Links</h2>
                 <ul>
-                    <li><a href="index.html">Find an Internship</a></li>
-                    <li><a href="about.html">Companies</a></li>
-                    <li><a href="services.html">How it Works?</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="internships">Find an Internship</a></li>
+                    
                 </ul>
             </div>
             <div class="footer-forintern">
                 <h2>For Intern</h2>
                 <ul>
-                    <li><a href="index.html">Find an Internship</a></li>
-                    <li><a href="about.html">Companies</a></li>
-                    <li><a href="services.html">How it Works?</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="/InternMarga/auth/register/intern">Register</a></li>
+                    
                 </ul>
             </div>
             <div class="footer-forcompany">
-                <h2>For Intern</h2>
+                <h2>For Company</h2>
                 <ul>
-                    <li><a href="index.html">Find an Internship</a></li>
-                    <li><a href="about.html">Companies</a></li>
-                    <li><a href="services.html">How it Works?</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                <li><a href="/InternMarga/auth/register/company">Register</a></li>
+                    
                 </ul>
             </div>
         </div>
@@ -86,6 +80,18 @@
             <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"></path>
             <path fill-rule="evenodd" d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 010-1.113zM17.25 12a5.25 5.25 0 11-10.5 0 5.25 5.25 0 0110.5 0z" clip-rule="evenodd"></path>
         </symbol>
+        
+        <symbol id="icon-office" viewBox="0 0 32 32">
+			<path fill="currentColor" d="M0 32h16v-32h-16v32zM10 4h4v4h-4v-4zM10 12h4v4h-4v-4zM10 20h4v4h-4v-4zM2 4h4v4h-4v-4zM2 12h4v4h-4v-4zM2 20h4v4h-4v-4zM18 10h14v2h-14zM18 32h4v-8h6v8h4v-18h-14z"></path>
+		</symbol>
+
+        <symbol id="icon-phone" viewBox="0 0 32 32">
+            <path d="M22 20c-2 2-2 4-4 4s-4-2-6-4-4-4-4-6 2-2 4-4-4-8-6-8-6 6-6 6c0 4 4.109 12.109 8 16s12 8 16 8c0 0 6-4 6-6s-6-8-8-6z"></path>
+        </symbol>
+
+        <symbol id="icon-location" viewBox="0 0 32 32">
+			<path d="M16 0c-5.523 0-10 4.477-10 10 0 10 10 22 10 22s10-12 10-22c0-5.523-4.477-10-10-10zM16 16c-3.314 0-6-2.686-6-6s2.686-6 6-6 6 2.686 6 6-2.686 6-6 6z"></path>
+		</symbol>
     </defs>
 </svg>
 
