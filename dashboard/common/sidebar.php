@@ -69,14 +69,7 @@ include '../../common/conn.php';
             
             if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') {
                 echo '
-                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/" . $_SESSION['role'] . "/") ? "mm-active" : "") . '">
-                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/' . $_SESSION['role'] . '" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-dashboard">
-                                <use xlink:href="#icon-dashboard"></use>
-                            </svg>
-                            <span class="nav-text">Dashboard</span>
-                        </a>
-                    </li>
+                    
 
                    
 
@@ -137,14 +130,7 @@ include '../../common/conn.php';
                         </a>
                     </li>
 
-                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/intern/notifications") ? "mm-active" : "") . '"> 
-                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/intern/notifications" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-notification">
-                                <use xlink:href="#icon-notification"></use>
-                            </svg>
-                            <span class="nav-text">Notifications</span>
-                        </a>
-                    </li>
+                    
 
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/intern/vacancies") ? "mm-active" : "") . '"> 
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/intern/vacancies" aria-expanded="false">
@@ -176,14 +162,7 @@ include '../../common/conn.php';
                     </a>
                 </li>
 
-                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/notifications") ? "mm-active" : "") . '"> 
-                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/notifications" aria-expanded="false">
-                        <svg class="h-5 w-5 inline-block icon-notification">
-                            <use xlink:href="#icon-notification"></use>
-                        </svg>
-                        <span class="nav-text">Notifications</span>
-                    </a>
-                </li>
+               
 
                 <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/vacancies") ? "mm-active" : "") . '"> 
                     <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/vacancies" aria-expanded="false">
@@ -193,14 +172,15 @@ include '../../common/conn.php';
                         <span class="nav-text">Vacancies</span>
                     </a>
                 </li>
-                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/internship-applications") ? "mm-active" : "") . '">
-                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/internship-applications" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-users">
-                                <use xlink:href="#icon-users"></use>
-                            </svg>
-                            <span class="nav-text">Internship Applications</span>
-                        </a>
-                    </li>
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/internship-applications") ? "mm-active" : "") . '"> 
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/internship-applications" aria-expanded="false">
+                        <svg class="h-5 w-5 inline-block icon-users">
+                            <use xlink:href="#icon-users"></use>
+                        </svg>
+                        <span class="nav-text">Internship Applications</span>
+                    </a>
+                </li>
+
                 ';
             }   
             ?>

@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
     if ($checkResult->num_rows == 0) {
         // Prepare SQL to insert new application
         $insertSql = "INSERT INTO applications 
-                      (internship_id, user_id, applied_date, status, remarks) 
+                      (internship_id, user_id, applied_date, astatus, remarks) 
                       VALUES (?, ?, NOW(), 'Pending', 'New Application')";
         $insertStmt = $conn->prepare($insertSql);
         $insertStmt->bind_param("ii", $internshipId, $internId);
@@ -61,7 +61,7 @@ $sql = "
         v.closing_date, 
         v.status, 
         c.name AS company_name,
-        IF(a.user_id IS NULL, 'Not Applied', a.status) AS application_status
+        IF(a.user_id IS NULL, 'Not Applied', a.astatus) AS application_status
     FROM 
         vacancies v
     JOIN 

@@ -136,18 +136,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
                     </div>
                     <div class="px-4 sm:px-[1.875rem] pb-5 sm:pb-6">
                         <div class="flex space-x-3">
-                                    <?php if($_SESSION['role']=='intern'): ?>
-                                    <form method="POST" action="" class="block">
-                                        <input type="hidden" name="internship_id" value="<?php echo $data['id']; ?>">
-                                        
-                                        <button type="submit" name="apply_internship" href="javascript:void(0);" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
-                                            Apply Now
-                                        </button>
-                                    </form>
-                                    <a href="tel:<?php echo '+977-'.$data['phone'] ?>" class="w-full py-2 px-4 text-red-600 border border-red-600 rounded-lg text-sm font-medium hover:bg-red-100 hover:text-red-800 transition duration-300 flex items-center justify-center">
-                                        Contact Now
-                                    </a>
-                                    <?php endif?>
+                        <?php if(isset($_SESSION['role']) && $_SESSION['role'] == 'intern'): ?>
+    <form method="POST" action="" class="block">
+        <input type="hidden" name="internship_id" value="<?php echo $data['id']; ?>">
+        <button type="submit" name="apply_internship" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+            Apply Now
+        </button>
+    </form>
+<?php else: ?>
+    <button onclick="redirectToLogin(<?php echo $data['id']; ?>)" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+        Apply Now
+    </button>
+<?php endif; ?>
+
+<a href="tel:<?php echo '+977-'.$data['phone'] ?>" class="w-full py-2 px-4 text-red-600 border border-red-600 rounded-lg text-sm font-medium hover:bg-red-100 hover:text-red-800 transition duration-300 flex items-center justify-center">
+    Contact Now
+</a>
+
+<script>
+function redirectToLogin(internshipId) {
+    // Store the internship ID in session or localStorage to redirect back after login
+    localStorage.setItem('intendedInternshipId', internshipId);
+    // Redirect to login page
+    window.location.href = '/internmarga/auth/login';
+}
+</script>
+                                    
                         </div>
                     </div>
                 </div>

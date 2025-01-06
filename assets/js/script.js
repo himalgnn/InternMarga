@@ -516,10 +516,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
             </div>  
             
-        </div>
-
-
-                          
+        </div>   
                         `;
                     
                         document.body.appendChild(companyModal);
@@ -690,10 +687,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
             </div>  
             
-        </div>
-
-
-                          
+        </div>   
                         `;
                     
                         document.body.appendChild(internModal);
@@ -731,6 +725,76 @@ document.addEventListener('DOMContentLoaded', function () {
                         alert('Error fetching intern details: ' + data.error);
                     }
                     
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    });
+
+
+
+    //For internship details update status
+    const applicationbuttons = document.querySelectorAll('.update-application-status');
+    if (!applicationbuttons) {
+        return;
+    }
+
+    applicationbuttons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const applicationId = this.getAttribute('data-id');
+            const status = this.getAttribute('data-status');
+
+            // Perform AJAX request
+            fetch('/internmarga/api/update_application_status.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ id: applicationId, status: status }),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // alert('Status updated successfully!');
+
+                        // Update the status in the DOM
+                        const statusElement = document.getElementById(`status-${applicationId}`);
+                        if (statusElement) {
+                            const colorClass =
+                                status === 'Pending'
+                                    ? 'bg-gray-500'
+                                    : status === 'Approved'
+                                    ? 'bg-green-500'
+                                    : 'bg-red-500';
+                            const newHTML = `
+                                <div class="h-2.5 w-2.5 rounded-full ${colorClass} me-2"></div>
+                                <span class="capitalize">${status}</span>
+                            `;
+                            statusElement.innerHTML = newHTML;
+                        }
+
+                        // Show or hide "Approve" button dynamically
+                        const approveButton = document.getElementById(`approve-btn-${applicationId}`);
+                        if (approveButton) {
+                            if (status === 'Approved') {
+                                approveButton.style.display = 'none';
+                            } else {
+                                approveButton.style.display = 'inline-block';
+                            }
+                        }
+                        // Show or hide "Reject" button dynamically
+                        const rejectButton = document.getElementById(`reject-btn-${applicationId}`);
+                        if (rejectButton) {
+                            if (status === 'Rejected') {
+                                rejectButton.style.display = 'none';
+                            } else {
+                                rejectButton.style.display = 'inline-block';
+                            }
+                        }
+                    } else {
+                        alert('Failed to update application status: ' + data.error);
+                    }
                 })
                 .catch(error => console.error('Error:', error));
         });
@@ -779,8 +843,6 @@ document.addEventListener('DOMContentLoaded', function () {
                         const categoryId = document.createElement('input');
                         categoryId.setAttribute('type', 'hidden');
                         categoryId.setAttribute('name', 'edit_category_id');
-                        
-
 
                         if(categoryName){
                             categoryName.value = data.category.category_name;
@@ -795,8 +857,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         }
                         if(categorysubmitbtn){
                             categorysubmitbtn.innerHTML = 'Edit Category';
-                        }
-                        
+                        } 
                     }
                 });
         });
