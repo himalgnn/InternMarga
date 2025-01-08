@@ -15,6 +15,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
+        //fetch the number of internships of the company
+        $sql = "SELECT count(*) as total_applied_internships FROM applications where user_id = $internId";
+        $result = mysqli_query($conn, $sql);
+        $totalInternships = 0;
+        if (mysqli_num_rows($result) > 0) {
+            $row = mysqli_fetch_assoc($result);
+            $totalInternships = $row["total_applied_internships"] ?? null;
+        }
+
+
         // Prepare the SQL statement
         $stmt = $conn->prepare('SELECT intern_id, email, status, iname, phone, address, profileImage, resume, education, skills FROM users join intern_details on users.id = intern_details.intern_id where intern_id = ?');
         if ($stmt) {
@@ -28,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if($intern['profileImage'] === null){
                     $intern['profileImage'] = '/internmarga/assets/img/internsvg.svg';
                 }
+                $intern['total_applied_internships'] = $totalInternships;
                 echo json_encode(['success' => true, 'intern' => $intern]);
             } else {
                 echo json_encode(['success' => false, 'error' => 'intern not found.']);

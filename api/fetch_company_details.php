@@ -15,8 +15,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
+        //fetch the number of internships of the company
+        $sql = "SELECT count(*) as total_internships FROM vacancies where company_id = $companyId";
+        $result = mysqli_query($conn, $sql);
+        $totalInternships = 0;
+        if (mysqli_num_rows($result) > 0) {
+            $row = mysqli_fetch_assoc($result);
+            $totalInternships = $row["total_internships"] ?? null;
+        }
+
         // Prepare the SQL statement
-        $stmt = $conn->prepare('SELECT company_id, email, status, name, phone, address, website, logo, crn, description FROM users join company_details on users.id = company_details.company_id where company_id = ?');
+        $stmt = $conn->prepare('
+        SELECT company_id, 
+            email, 
+            status, 
+            name, 
+            phone, 
+            address, 
+            website, 
+            logo, 
+            crn, 
+            description 
+        FROM users 
+        join company_details on users.id = company_details.company_id 
+        where company_details.company_id = ?');
+        
         if ($stmt) {
             $stmt->bind_param('i', $companyId); // 'i' specifies the type as integer
             $stmt->execute();
@@ -28,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if($company['logo'] === null){
                     $company['logo'] = '/internmarga/assets/img/companysvg.svg';
                 }
+                $company['total_internships'] = $totalInternships;
                 echo json_encode(['success' => true, 'company' => $company]);
             } else {
                 echo json_encode(['success' => false, 'error' => 'Company not found.']);

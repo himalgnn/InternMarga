@@ -14,12 +14,18 @@ if (isset($_GET["search_query"]) && !empty(trim($_GET["search_query"]))) {
     
     // Improved search query with more flexible matching across multiple fields
     $sql = "SELECT v.*, c.name AS company_name 
-            FROM vacancies v 
-            JOIN company_details c ON v.company_id = c.company_id
-            WHERE v.title LIKE ? 
-            OR c.name LIKE ? 
-            OR v.location LIKE ?
-            OR v.vdescription LIKE ?";
+    FROM vacancies v 
+    JOIN company_details c ON v.company_id = c.company_id
+    JOIN users u ON c.company_id = u.id
+    WHERE u.status NOT IN ('suspended', 'pending', 'inactive') 
+    AND (
+        v.title LIKE ? 
+        OR c.name LIKE ? 
+        OR v.location LIKE ? 
+        OR v.vdescription LIKE ?
+    )
+    AND v.closing_date >= CURDATE();";
+
     
     // Prepare statement to prevent SQL injection
     $stmt = mysqli_prepare($conn, $sql);
@@ -51,10 +57,27 @@ if (isset($_GET["search_query"]) && !empty(trim($_GET["search_query"]))) {
     // Close statement
     mysqli_stmt_close($stmt);
 } else {
-    // If no search query, fetch all vacancies
+
+    // If no search query, once fetch all vacancies and Check if any vacancies have expired and update their status accordingly
+    $sql = "SELECT id,closing_date from vacancies";
+    $result = mysqli_query($conn, $sql);
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $checkStatusId = $row['id'];
+            if($row['closing_date'] <= date("Y-m-d H:i:s")){
+                $sql = "UPDATE vacancies SET status = 'Inactive' WHERE id = $checkStatusId";
+                mysqli_query($conn, $sql);
+            }
+        }
+    }
+    // If no search query, fetch all vacancies which are active and not expired
     $sql = "SELECT v.*, c.name AS company_name 
             FROM vacancies v 
-            JOIN company_details c ON v.company_id = c.company_id";
+            JOIN company_details c ON v.company_id = c.company_id
+            JOIN users u ON c.company_id = u.id
+            WHERE u.status NOT IN ('suspended', 'pending', 'inactive') 
+            AND v.status = 'active'";
+
     
     $result = mysqli_query($conn, $sql);
     

@@ -59,8 +59,8 @@ include '../../common/conn.php';
         <ul class="metismenu mm-show " id="menu">
         <li >
                         <a class="has-arrow flex gap-4" href="/internmarga/" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-dashboard">
-                                <use xlink:href="#icon-dashboard"></use>
+                            <svg class="h-5 w-5 inline-block icon-arrow-right2">
+                                <use xlink:href="#icon-arrow-right2"></use>
                             </svg>
                             <span class="nav-text">Go to Homepage</span>
                         </a>
@@ -69,10 +69,14 @@ include '../../common/conn.php';
             
             if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') {
                 echo '
-                    
-
+                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/") ? "mm-active" : "") . '">
+                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin" aria-expanded="false">
+                            <svg class="h-5 w-5 inline-block icon-dashboard">
+                                <use xlink:href="#icon-dashboard"></use>
+                            </svg>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
                    
-
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/monitor-vacancies") ? "mm-active" : "") . '">
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/monitor-vacancies" aria-expanded="false">
                             <svg class="h-5 w-5 inline-block icon-flag">
@@ -112,6 +116,7 @@ include '../../common/conn.php';
                     ';
             }else if($_SESSION['role']==='intern'){
                 echo '
+                   
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/intern/") ? "mm-active" : "") . '">
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/intern" aria-expanded="false">
                             <svg class="h-5 w-5 inline-block icon-dashboard">
@@ -131,7 +136,6 @@ include '../../common/conn.php';
                     </li>
 
                     
-
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/intern/vacancies") ? "mm-active" : "") . '"> 
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/intern/vacancies" aria-expanded="false">
                             <svg class="h-5 w-5 inline-block icon-flag">
@@ -144,6 +148,8 @@ include '../../common/conn.php';
 
             }else if($_SESSION['role']==='company'){
                 echo '
+                
+
                 <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/") ? "mm-active" : "") . '">
                     <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company" aria-expanded="false">
                         <svg class="h-5 w-5 inline-block icon-dashboard">

@@ -19,56 +19,79 @@
 echo "<script>console.log('The id from get parameter is :', $internshipId)</script>";
 
 if (empty($internshipId)){
-    echo "<script>window.location.href='/internmarga'</script>";
+    echo "<script>window.location.href='/internmarga/internships'</script>";
 }
 
-//select all from vacancies and join company details
-$sql = "Select * from vacancies v join company_details c on v.company_id = c.company_id where id = $internshipId";
+//select all from vacancies and join company details and users table to get the company details and user details of the company who posted the internship and check if the internship is still active
+$sql = "Select * from vacancies v 
+        join company_details c on v.company_id = c.company_id 
+        JOIN users u ON c.company_id = u.id
+        WHERE u.status NOT IN ('suspended', 'pending', 'inactive')
+        AND v.id = $internshipId
+        AND v.closing_date >= NOW()
+        AND v.status NOT IN ('Inactive')";
 $result = mysqli_query($conn, $sql);
 $data = [];
 if (mysqli_num_rows($result) > 0){
-    while ($row = mysqli_fetch_assoc($result)) {
+    while ($row = mysqli_fetch_array($result)) {
         $data = $row;
-        
     }
 }else{
-    echo "<script>console.log('No sql query')</script>";
+    header("Location: /internmarga/internships");
 }
 
 
 $errors=[];
 // Check if the apply button is clicked
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) {
-    $internshipId = $_POST['internship_id'];
+    // $internshipId = $_POST['internship_id'];
     $internId = $_SESSION['id'];
-    
-    // Prepare SQL to check if application already exists
-    $checkSql = "SELECT * FROM applications 
-                 WHERE internship_id = ? AND user_id = ?";
-    $checkStmt = $conn->prepare($checkSql);
-    $checkStmt->bind_param("ii", $internshipId, $internId);
-    $checkStmt->execute();
-    $checkResult = $checkStmt->get_result();
-    
-    if ($checkResult->num_rows == 0) {
-        // Prepare SQL to insert new application
-        $insertSql = "INSERT INTO applications 
-                      (internship_id, user_id, applied_date, status, remarks) 
-                      VALUES (?, ?, NOW(), 'Pending', 'New Application')";
-        $insertStmt = $conn->prepare($insertSql);
-        $insertStmt->bind_param("ii", $internshipId, $internId);
-        
-        if ($insertStmt->execute()) {
-            // Redirect with success message
-            $errors['success'] = true;
-            $errors['msg'] = "Successfully applied to the internship.";
-        } else {
-            // Redirect with error message
-            $errors['failure'] = true;
-                $errors['msg'] = "Failed to apply to the internship";
+    $sql = "SELECT users.status as user_status FROM users WHERE id = $internId";
+    $result = mysqli_query($conn, $sql);
+    if (mysqli_num_rows($result) > 0){
+        while ($row = mysqli_fetch_array($result)) {
+            if($row['user_status'] == 'suspended'){
+                $errors['failure'] = true;
+                $errors['msg'] = "You are suspended due to misuse and cannot apply to internships. Please contact the administrator.";
+            }elseif($row['user_status'] == 'pending'){
+                $errors['failure'] = true;
+                $errors['msg'] = 'Your profile is pending! You will be able to apply to internships once approved by the Admin';
+            }elseif($row['user_status'] == 'inactive'){
+                $errors['failure'] = true;
+                $errors['msg'] = 'Your profile is inactive! You cannot apply to internships. Please complete your profile first.';
+
+            }else{
+                // Prepare SQL to check if application already exists
+                $checkSql = "SELECT * FROM applications 
+                            WHERE internship_id = ? AND user_id = ?";
+                $checkStmt = $conn->prepare($checkSql);
+                $checkStmt->bind_param("ii", $internshipId, $internId);
+                $checkStmt->execute();
+                $checkResult = $checkStmt->get_result();
+                
+                if ($checkResult->num_rows == 0) {
+                    // Prepare SQL to insert new application
+                    $insertSql = "INSERT INTO applications 
+                                (internship_id, user_id, applied_date, astatus, remarks) 
+                                VALUES (?, ?, NOW(), 'Pending', 'New Application')";
+                    $insertStmt = $conn->prepare($insertSql);
+                    $insertStmt->bind_param("ii", $internshipId, $internId);
+                    
+                    if ($insertStmt->execute()) {
+                        // Redirect with success message
+                        $errors['success'] = true;
+                        $errors['msg'] = "Successfully applied to the internship.";
+                    } else {
+                        // Redirect with error message
+                        $errors['failure'] = true;
+                        $errors['msg'] = "Failed to apply to the internship";
+                    }
+                } else {
+                    $errors['failure'] = true;
+                    $errors['msg'] = "You have already applied to this internship.";
+                }
+            }
         }
-    } else {
-       
     }
 }
 
@@ -78,18 +101,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
     
     <div class="container-fluid container mx-auto">
     <?php if (isset($errors['success'])): ?>
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6 mt-4" role="alert">
                 <strong class="font-bold">Success!</strong>
                 <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
-                <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 py-3'>
+                <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 pt-[0.35rem] px-3'>
                     <svg class='fill-current h-5 w-6 text-green-500' role='button' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'><title>Close</title><path d='M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z'/></svg>
                 </span>
             </div>
         <?php elseif (isset($errors['failure'])): ?>
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6" role="alert">
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6 mt-4" role="alert">
                 <strong class="font-bold">Error!</strong>
                 <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
-                <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 py-3'>
+                <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 pt-[0.35rem] px-3'>
                     <svg class='fill-current h-5 w-6 text-red-500' role='button' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 15'><title>Close</title><path d='M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z'/></svg>
                 </span>
             </div>
@@ -129,39 +152,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
                             </li>
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
                                 <label class="inline-block text-dark min-w-[140px] font-medium">Status:</label>
-                                <p><?php echo $data['status'] ?></p>
+                                <p class="capitalize"><?php echo $data['status'] ?></p>
                             </li>
                             
                         </ul>
                     </div>
                     <div class="px-4 sm:px-[1.875rem] pb-5 sm:pb-6">
-                        <div class="flex space-x-3">
-                        <?php if(isset($_SESSION['role']) && $_SESSION['role'] == 'intern'): ?>
-    <form method="POST" action="" class="block">
-        <input type="hidden" name="internship_id" value="<?php echo $data['id']; ?>">
-        <button type="submit" name="apply_internship" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
-            Apply Now
-        </button>
-    </form>
-<?php else: ?>
-    <button onclick="redirectToLogin(<?php echo $data['id']; ?>)" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
-        Apply Now
-    </button>
-<?php endif; ?>
+                        <div class="flex gap-3">
+                        <?php if(isset($_SESSION['role']) && $_SESSION['role'] === 'intern'): ?>
+                        <form method="POST" action="" class="w-full">
+                            <input type="hidden" name="internship_id" value="<?php echo $data['id']; ?>">
+                            <button type="submit" name="apply_internship" class="cursor-pointer w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+                                Apply Now
+                            </button>
+                        </form>
 
-<a href="tel:<?php echo '+977-'.$data['phone'] ?>" class="w-full py-2 px-4 text-red-600 border border-red-600 rounded-lg text-sm font-medium hover:bg-red-100 hover:text-red-800 transition duration-300 flex items-center justify-center">
-    Contact Now
-</a>
+                        <?php elseif(isset($_SESSION['role']) && $_SESSION['role']==='admin' || $_SESSION['role']==='company'): ?>
+                            <button type="submit" disabled name="apply_internship" class="w-full py-2 px-4 bg-red-600 text-white rounded-md cursor-not-allowed opacity-70">
+                                Apply Now
+                            </button>
+                        <?php else: ?>
+                            <button onclick="redirectToLogin(<?php echo $internshipId; ?>)" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+                                Apply Now
+                            </button>
+                        <?php endif; ?>
 
-<script>
-function redirectToLogin(internshipId) {
-    // Store the internship ID in session or localStorage to redirect back after login
-    localStorage.setItem('intendedInternshipId', internshipId);
-    // Redirect to login page
-    window.location.href = '/internmarga/auth/login';
-}
-</script>
-                                    
+                        <a href="tel:<?php echo '+977-'.$data['phone'] ?>" class="w-full py-2 px-4 text-red-600 border border-red-600 rounded-lg text-sm font-medium hover:bg-red-100 hover:text-red-800 transition duration-300 flex items-center justify-center">
+                            Contact Now
+                        </a>
+
+                        <script>
+                        function redirectToLogin(internshipId) {
+                            // Store the internship ID in session or localStorage to redirect back after login
+                            localStorage.setItem('intendedInternshipId', internshipId);
+                            // Redirect to login page
+                            window.location.href = '/internmarga/auth/login?internship-view-id=' + internshipId;
+                        }
+                        </script>
+                             
                         </div>
                     </div>
                 </div>
@@ -260,7 +288,7 @@ function redirectToLogin(internshipId) {
                         </div>
 
                         <div class="flex justify-between py-6 border-t border-gray-200 items-center">
-                            <span class="text-gray-600">ID: #HJ-<?php echo $data['id'] ?></span>
+                            <span class="text-gray-600">ID: #HJ-<?php echo $internshipId ?></span>
                             <span class="text-gray-600">Posted By <strong><?php echo $data['name'] ?></strong> / <?php echo date('Y-m-d', strtotime($data['posted_date'])) ?></span>
                         </div>
                     </div>

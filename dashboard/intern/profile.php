@@ -265,7 +265,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="content-body" style="min-height: 75vh;">
     <div class="container-fluid">
-        <section class="max-w-4xl p-5 mx-auto">
+        <section class="max-w-[80rem] p-5 mx-auto">
             <?php if (isset($successMessage)): ?>
                 <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6' role='alert'>
                     <strong class='font-bold'>Success!</strong>
@@ -279,7 +279,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
             <?php endif; ?>
 
-            <form action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post" name="profileForm" enctype="multipart/form-data" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+            <form action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post" name="profileForm" enctype="multipart/form-data" class="bg-white rounded px-8 pt-6 pb-8 mb-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Intern Name -->
                     <div>
@@ -413,7 +413,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
 
                 <!-- Submit Button -->
-                <div class="flex items-center justify-center mt-6">
+                <div class="flex items-center justify-start mt-6">
                     <button type="submit" 
                         class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline">
                         Submit Profile

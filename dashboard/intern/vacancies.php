@@ -12,11 +12,26 @@ require '../common/sidebar.php';
 // Include the database connection file
 require '../../common/conn.php';
 
+
+
 $errors=[];
 // Check if the apply button is clicked
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) {
     $internshipId = $_POST['internship_id'];
     $internId = $_SESSION['id'];
+
+    //Check if the intern is suspended or not
+    $sql = "SELECT status FROM users WHERE id = {$_SESSION['id']}";
+    $result = mysqli_query($conn, $sql);
+    if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
+            if ($row['status'] == 'suspended' || $row['status'] == 'pending' || $row['status'] == 'inactive') {
+                echo "<script>window.location.href = '/internmarga/dashboard'</script>";
+                exit();
+            }
+        }
+        mysqli_free_result($result);
+    }
     
     // Prepare SQL to check if application already exists
     $checkSql = "SELECT * FROM applications 
@@ -112,7 +127,7 @@ while ($row = $result->fetch_assoc()) {
                             <th class="py-4 text-center">Position</th>
                             <th class="py-4 text-center">Posted Date</th>
                             <th class="py-4 text-center">Close Date</th>
-                            <th class="py-4 text-center">Your Status</th>
+                            <th class="py-4 text-center">Selection Status</th>
                             <th class="py-4 text-center">Actions</th>
                         </tr>
                     </thead>

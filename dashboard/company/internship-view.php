@@ -15,7 +15,7 @@ if (empty($internshipId)){
 }
 
 //select all from vacancies and join company details
-$sql = "Select * from vacancies v join company_details c on v.company_id = c.company_id where id = $internshipId";
+$sql = "Select *, u.status AS user_status, v.status as vacancy_status from vacancies v join company_details c on v.company_id = c.company_id join users u on c.company_id=u.id where v.id = $internshipId";
 $result = mysqli_query($conn, $sql);
 $data = [];
 if (mysqli_num_rows($result) > 0){
@@ -68,17 +68,18 @@ if (mysqli_num_rows($result) > 0){
                             </li>
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
                                 <label class="inline-block text-dark min-w-[140px] font-medium">Status:</label>
-                                <p><?php echo $data['status'] ?></p>
+                                <p class="capitalize"><?php echo $data['vacancy_status'] ?></p>
                             </li>
                             
                         </ul>
                     </div>
                     <div class="px-4 sm:px-[1.875rem] pb-5 sm:pb-6">
                         <div class="flex space-x-3">
-                            <a href="/internmarga/dashboard/company/edit-vacancy?id=<?php echo $data['id']?>" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+                            <?php if($data['user_status'] == 'active'): ?>
+                            <a disabled href="/internmarga/dashboard/company/edit-vacancy?id=<?php echo $data['id']?>" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
                                 Edit Vacancy
                             </a>
-                           
+                           <?php endif;?>
                         </div>
                     </div>
                 </div>

@@ -37,7 +37,7 @@
             
             while ($row = mysqli_fetch_assoc($result)) {
                 // Fetch the count of vacancies for the current category
-                $sql_count = "SELECT COUNT(*) as total FROM vacancies WHERE category_id = ".$row['category_id'];
+                $sql_count = "SELECT COUNT(*) as total FROM vacancies WHERE category_id = {$row['category_id']} AND status = 'active' AND closing_date >= CURDATE()";
                 $result_count = mysqli_query($conn, $sql_count);
                 $row1 = mysqli_fetch_assoc($result_count);
                 
@@ -71,12 +71,17 @@
 
     // multiple joins for fetching data from multiple tables from company details, and categories
 
-    $sql = "SELECT * FROM vacancies v JOIN company_details c ON v.company_id = c.company_id JOIN categories cat ON v.category_id = cat.category_id";
+    $sql = "SELECT * FROM vacancies v 
+            JOIN company_details c ON v.company_id = c.company_id 
+            JOIN categories cat ON v.category_id = cat.category_id
+            JOIN users u ON c.company_id = u.id
+            WHERE u.status NOT IN ('suspended', 'pending', 'inactive') 
+            AND v.status = 'active' 
+            AND v.closing_date >= CURDATE();
+            ";
      
      $result = mysqli_query($conn, $sql);
      while ($row = mysqli_fetch_assoc($result)) {
-        if($row['status']==='Active'){
-            
                 echo '<div class="displayInternships__card">
                 <div class="displayInternships__top">
                     <span>
@@ -98,7 +103,7 @@
                     </div>
                 </div>';
             }
-        }
+        
     ?>
         
         <!--View more button -->

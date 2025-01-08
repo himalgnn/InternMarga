@@ -37,10 +37,7 @@ echo "<script>console.log('Vacancies : ',$str)</script>";
 <div class="container-fluid">
 				<div class="flex justify-between mb-6 flex-wrap">
 					<h3 class="ltr:mr-auto rtl:ml-auto mb-2">List of Internships</h3>
-					<div>
-					<a href="add_vacancy" class="py-[0.65rem] px-5 rounded-lg bg-red-500 text-white font-medium duration-500 hover:bg-red-700 xl:text-[15px] cursor-pointer inline-block ltr:mr-4 rtl:ml-4">Add a New Internship</a>
 					
-					</div>
 				</div>
 				<div class="row">
 					<div class="w-full">

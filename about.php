@@ -77,7 +77,7 @@
                   <img class="w-[95.09%] rounded-lg sm:rounded-none sm:rounded-l-lg" src="assets/img/himal.png" alt="Himal Guragain">
               </a>
               <div class="p-5">
-                  <h3 class="text-xl font-bold tracking-tight text-gray-900 text-white">
+                  <h3 class="text-xl font-bold tracking-tight text-white">
                       <a href="#">Himal Guragain</a>
                   </h3>
                   <span class="text-gray-100 dark:text-gray-100">Coder and Designer</span>
@@ -111,7 +111,7 @@
                   <img class="w-[94%] rounded-lg sm:rounded-none sm:rounded-l-lg" src="assets/img/jeeya.png" alt="Jiya Thatal">
               </a>
               <div class="p-5">
-                  <h3 class="text-xl font-bold tracking-tight text-gray-900 text-white">
+                  <h3 class="text-xl font-bold tracking-tight text-white">
                       <a href="#">Jiya Thatal</a>
                   </h3>
                   <span class="text-gray-100 dark:text-gray-100"> Designer and Junior coder</span>

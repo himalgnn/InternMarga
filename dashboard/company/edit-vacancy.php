@@ -17,6 +17,7 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
+
 // Get all categories
 $categories = [];
 $sql = "SELECT * FROM categories";
@@ -60,6 +61,12 @@ if (isset($_GET['id'])) {
     $stmt->execute();
     $result = $stmt->get_result();
     $vacancyData = $result->fetch_assoc();
+
+    // Check if vacancy exists using the get parameter
+    if(empty($vacancyData["title"]) && empty($vacancyData["numberof_vacancies"])){
+        echo "<script>window.location.href='/internmarga/dashboard/company/vacancies'</script>";
+        exit();
+    }
     $salary_range = $vacancyData['salary_range'];
     $parts = explode('-', $salary_range);
     $min_salary = $parts[0];
@@ -76,6 +83,9 @@ if (isset($_GET['id'])) {
         $namei = $vacancyData["title"];
         echo "<script>console.log('$namei')</script>";
     }
+}else{
+    echo "<script>window.location.href='/internmarga/dashboard/company/vacancies'</script>";
+    exit();
 }
 
 // Handle form submission (POST method)

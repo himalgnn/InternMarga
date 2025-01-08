@@ -448,8 +448,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div> 
                 <div class="mt-6 mb-3 flex gap-20 md:!gap-20 justify-between">
                     <div class="flex flex-col items-center justify-center">
-                    <p class="text-2xl font-bold text-navy-700">0</p>
-                    <p class="text-sm font-normal text-gray-600">Internships</p>
+                    <p class="text-2xl font-bold text-navy-700">${data.company.total_internships}</p>
+                    <p class="text-sm font-normal text-gray-600">Internships Posted</p>
                     </div>
                     
                     
@@ -619,8 +619,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div> 
                 <div class="mt-6 mb-3 flex gap-20 md:!gap-20 justify-between">
                     <div class="flex flex-col items-center justify-center">
-                    <p class="text-2xl font-bold text-navy-700">0</p>
-                    <p class="text-sm font-normal text-gray-600">Internships</p>
+                    <p class="text-2xl font-bold text-navy-700">${data.intern.total_applied_internships}</p>
+                    <p class="text-sm font-normal text-gray-600">Internships Applied</p>
                     </div>
                     
                     
@@ -764,7 +764,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             const colorClass =
                                 status === 'Pending'
                                     ? 'bg-gray-500'
-                                    : status === 'Approved'
+                                    : status === 'Selected'
                                     ? 'bg-green-500'
                                     : 'bg-red-500';
                             const newHTML = `
@@ -777,7 +777,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         // Show or hide "Approve" button dynamically
                         const approveButton = document.getElementById(`approve-btn-${applicationId}`);
                         if (approveButton) {
-                            if (status === 'Approved') {
+                            if (status === 'Selected') {
                                 approveButton.style.display = 'none';
                             } else {
                                 approveButton.style.display = 'inline-block';
@@ -786,7 +786,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         // Show or hide "Reject" button dynamically
                         const rejectButton = document.getElementById(`reject-btn-${applicationId}`);
                         if (rejectButton) {
-                            if (status === 'Rejected') {
+                            if (status === 'Not Selected') {
                                 rejectButton.style.display = 'none';
                             } else {
                                 rejectButton.style.display = 'inline-block';

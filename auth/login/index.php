@@ -3,6 +3,7 @@ include '../../common/conn.php';
 include_once '../../common/navbar.php';
 include_once '../../common/navbar.php';
 // Ensure no output before headers
+
 if (isset($_SESSION['email'])) {
     header("Location: /internmarga/dashboard/" . $_SESSION['role']);
     exit(); // Ensure the script stops here
@@ -23,23 +24,44 @@ if (isset($_SESSION['email'])) {
                 $_SESSION['id'] = $row['id'];
                 $_SESSION['role'] = $row['role'];
                 $_SESSION['email'] = $row['email'];
-
-                // Redirect based on user role
+                $internshipViewPage = "/internmarga/internship-view";
+                // Determine redirection based on user role
                 if ($row['role'] == 'intern') {
-                    header("Location: /internmarga/dashboard/intern");
-                    exit();
+                        $internshipid = $_GET['internship-view-id'];
+                        if(isset($internshipid) && !empty($internshipid)){
+                            header("Location: /internmarga/internship-view?id=" . $internshipid);
+                            exit();
+                        }else{
+                            header("Location: /internmarga/dashboard/intern");
+                            exit();
+                        }
                 } else if ($row['role'] == 'company') {
-                    header("Location: /internmarga/dashboard/company");
-                    exit();
+                        $internshipid = $_GET['internship-view-id'];
+                        if(isset($internshipid) && !empty($internshipid)){
+                            header("Location: /internmarga/internship-view?id=" . $internshipid);
+                            exit();
+                        }else{
+                            header("Location: /internmarga/dashboard/company");
+                            exit();
+                        }
                 } else if ($row['role'] == 'admin') {
-                    header("Location: /internmarga/dashboard/admin");
-                    exit();
+                        $internshipid = $_GET['internship-view-id'];
+                        if(isset($internshipid) && !empty($internshipid)){
+                            header("Location: /internmarga/internship-view?id=" . $internshipid);
+                            exit();
+                        }else{
+                            header("Location: /internmarga/dashboard/admin");
+                            exit();
+                        }
+                   
                 } else {
+                    // For undefined roles, redirect to a 404 page and destroy the session
                     header("Location: /internmarga/404.php");
                     session_unset();
                     session_destroy();
                     exit();
                 }
+
             } else {
                 echo "<script>
                         window.onload = function(){

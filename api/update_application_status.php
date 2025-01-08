@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $applicationId = $input['id'] ?? null;
     $status = $input['status'] ?? null;
 
-    if (!$applicationId || !in_array($status, ['Pending', 'Approved', 'Rejected'])) {
+    if (!$applicationId || !in_array($status, ['Pending', 'Selected', 'Not Selected'])) {
         echo json_encode(['success' => false, 'error' => 'Invalid input']);
         exit;
     }

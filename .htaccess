@@ -1,10 +1,19 @@
 RewriteEngine On
 RewriteBase /internmarga/
 
-# Remove trailing slash if present
+# Only remove trailing slash if NOT a directory
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)/$ /$1 [L,R=301]
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [R=301,L]
 
-# Allow files without .php extension
+# Allow files to be accessed without .php extension
 RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^(.*)$ $1.php [L]
+RewriteRule ^(.*)$ $1.php [QSA,L]
+
+# Set default index file
+DirectoryIndex index.php
+
+# Redirect all non-existing files to index.php while preserving query string
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]

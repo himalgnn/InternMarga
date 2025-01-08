@@ -33,11 +33,14 @@ while ($row = $result->fetch_assoc()) {
 //fetch company name
 $companyId = $_SESSION['id'];
 $companyName = null;
-$sql = 'SELECT name FROM company_details WHERE company_id = '.$companyId;
+$sql = 'SELECT c.name, u.status AS user_status FROM company_details c join users u on c.company_id = u.id  WHERE c.company_id = '.$companyId;
 $result = $conn->query($sql);
 while ($row = $result->fetch_assoc()) {
+    if($row['user_status'] == 'suspended'){
+        echo "<script>window.location.href='/internmarga/dashboard/company/vacancies'</script>";
+        exit();
+    }
     $companyName = $row['name'];
-    
 }
 
 
