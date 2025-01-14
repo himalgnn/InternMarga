@@ -32,6 +32,28 @@ if (isset($_SESSION['role'])) {
 			}
 		}
 	}
+
+	$notifications = [];
+	$sql = "
+    SELECT 
+        n.*, 
+        (SELECT COUNT(*) 
+         FROM notifications 
+         WHERE user_id = $id AND status = 'unread') AS unread_count 
+    	FROM notifications n
+    	WHERE user_id = $id
+		GROUP BY id, user_id, message, type, status, created_at
+    	ORDER BY created_at DESC
+		LIMIT 4
+		";	
+
+
+	$result = mysqli_query($conn,$sql);
+	while($row = mysqli_fetch_assoc($result)){
+		$notifications[] = $row;
+
+	}
+
 }
 ?>
 
@@ -478,17 +500,117 @@ if (isset($_SESSION['role'])) {
 							</div>
 						</div> -->
 					</div>
-					<ul class="navbar-nav header-right flex h-full gap-4">
+					<ul class="navbar-nav header-right flex h-full gap-4 justify-between">
 
 						<li class="nav-item flex items-center h-full relative ltr:sm:pl-4 ltr:pl-[.4rem] rtl:sm:pr-4 rtl:pr-[.4rem] notification_dropdown">
 							<a id="nav-notification-btn" class="cursor-pointer nav-link relative rounded-full p-[15px] max-xxl:p-2.5 leading-[1] text-lg ai-icon" onclick="javascript:toggleNotifications()">
 								<svg class="size-[24px] icon-notification"><use xlink:href="#icon-notification"></use></svg>
-								<span class="badge rounded-full absolute text-[0.7rem] ltr:right-0 rtl:left-0 shadow-[0_0_5px_0_rgba(0,0,0,0.1)] top-0 size-[1.3rem] leading-[1.3rem] text-center right-0 text-white bg-red-600">2</span>
-							</a>
-							<div class="nav-notifications bg-white absolute z-[9] shadow-[0_0_37px_rgba(8,21,66,0.05)] min-w-[310px] pb-4 mt-0.5 top-full sm:right-0 max-sm:right-0 max-sm:translate-x-[20%] max-lg: translate-y-[-20%] rounded-lg bg-card" x-transition.duration.100ms="" x-show.transition.origin.top.right="open">
-								<div id="DzNotificationDropdown" class="widget-media dz-scroll overflow-y-scroll overflow-x-hidden relative p-4" style="height:300px;">
+								<?php if(isset($notifications[0]['unread_count']) && $notifications[0]['unread_count']>0) :?>
+									<span class="notificationCountBadge badge rounded-full absolute text-[0.7rem] ltr:right-0 rtl:left-0 shadow-[0_0_5px_0_rgba(0,0,0,0.1)] top-0 size-[1.3rem] leading-[1.3rem] text-center right-0 text-white bg-red-600">
+										<?php echo $notifications[0]['unread_count']?>
+									</span>
+								<?php endif; ?>
+								</a>
+							<div style="width: 400px" class="nav-notifications border bg-white absolute z-[999999999] shadow-[0_0_37px_rgba(8,21,66,0.05)] min-w-[310px] pb-4 mt-0.5 top-full sm:right-0 max-sm:right-0 max-sm:translate-x-[20%] max-lg: translate-y-[-20%] rounded-lg bg-card" x-transition.duration.100ms="" x-show.transition.origin.top.right="open">
+								<!--mark as read btn  -->
+								<div class="notificationstopbar w-full flex justify-between items-center border-b border-border p-3 px-4">
+									<a class="text-left font-extrabold">Notifications</a>
+									<a class="text-right font-semibold cursor-pointer text-gray-500 hover:text-black duration-500" id="mark-notifications" data-id="<?php echo $id?>" data-status="read">Mark all as Read</a>
+									<?php 
+									echo "<script>
+									document.getElementById('mark-notifications').addEventListener('click', function(){
+										const userId = this.getAttribute('data-id');
+										const status = this.getAttribute('data-status');
+										// Perform AJAX request
+										fetch('/internmarga/api/mark_notifications.php', {
+											method: 'POST',
+											headers: {
+												'Content-Type': 'application/json',
+											},
+											body: JSON.stringify({ id: userId, status: status }),
+										})
+											.then(response => response.json())
+											.then(data => {
+												if (data.success) {
+													//alert('Notification marked as read successfully!');
+													const notifications = document.querySelectorAll('.notificationLi');
+													notifications.forEach(notification => {
+														notification.classList.remove('bg-teal-50');
+													});
+													const notificationsCountBadge = document.querySelector('.notificationCountBadge');
+													if(notificationsCountBadge){
+														notificationsCountBadge.remove();
+													}			
+												} else {
+													alert('Failed to update notification: ' + data.error);
+												}
+											})
+											.catch(error => console.error('Error:', error));
+											});
+									</script>"?>
+								</div>
+							<div id="DzNotificationDropdown" class="widget-media dz-scroll overflow-y-scroll overflow-x-hidden relative p-4" style="height:350px;">
 									<ul class="timeline">
-										<li>
+										
+									<?php if (!empty($notifications) && is_array($notifications)) : ?>
+										<?php foreach ($notifications as $notification) : ?>
+											<li class="<?php echo $notification['status']=='unread'?'bg-teal-50':'' ?> notificationLi rounded-lg p-2 mb-3 border-b border-border">
+												<div class="timeline-panel flex items-center gap-3 justify-center ">
+													<div class="media flex items-center justify-center size-[45px] rounded-xl text-lg text-center overflow-hidden font-bold ltr:mr-2 rtl:ml-2 mr-2">
+														<img alt="image" width="50" src="/internmarga/assets/img/internmarga-logo-small.png">
+													</div>
+													<div class="flex-1">
+														<h6 class="mb-1 text-[14px] text-black"><?php echo ($notification['message']); ?></h6>
+														<small class="block text-body-text">
+														<?php
+															// Set timezone to GMT+5:45 (Nepal)
+															date_default_timezone_set('Asia/Kathmandu');
+
+															// Create DateTime objects with Nepal timezone
+															$createdAt = new DateTime($notification['created_at'], new DateTimeZone('Asia/Kathmandu'));
+															$currentDate = new DateTime('now', new DateTimeZone('Asia/Kathmandu'));
+
+															// Calculate time difference
+															$diff = $createdAt->diff($currentDate);
+															$totalSeconds = $currentDate->getTimestamp() - $createdAt->getTimestamp();
+
+															// Determine display time
+															if ($totalSeconds < 60) {
+																$displayTime = "Just now";
+															} elseif ($totalSeconds < 3600) {
+																$minutes = $diff->i;
+																$displayTime = $minutes == 1 ? "1 minute ago" : "$minutes minutes ago";
+															} elseif ($totalSeconds < 86400) {
+																$hours = $diff->h;
+																$displayTime = $hours == 1 ? "1 hour ago" : "$hours hours ago";
+															} elseif ($diff->days < 2) {
+																$days = $diff->days;
+																$displayTime = $days == 1 ? "1 day ago" : "$days days ago";
+															} else {
+																$displayTime = $createdAt->format('F j, Y h:i A');
+															}
+
+															// Format the full date for tooltip
+															$fullDate = $createdAt->format('F j, Y h:i A');
+
+															// For debugging
+															#echo "Created at (Nepal time): " . $createdAt->format('Y-m-d h:i A') . "<br>";
+															#echo "Current time (Nepal time): " . $currentDate->format('Y-m-d h:i A') . "<br>";
+															#echo "Time difference: $displayTime<br>";
+																												
+															// Output the final result with tooltip
+															echo "<span title='$fullDate'>$displayTime</span>";
+															?>
+														</small>
+													</div>
+												</div>
+											</li>
+										<?php endforeach; ?>
+									<?php else : ?>
+										<h6 class="text-center py-36">No Notifications</h6>
+									<?php endif; ?>
+
+										<!-- <li>
 											<div class="timeline-panel flex items-center pb-[15px] mb-[15px] border-b border-border">
 												<div class="media flex items-center justify-center size-[45px] rounded-xl text-lg text-center overflow-hidden font-bold ltr:mr-2 rtl:ml-2 mr-2">
 													<img alt="image" width="50" src="/internmarga/assets/img/internmarga-logo-small.png">
@@ -509,15 +631,15 @@ if (isset($_SESSION['role'])) {
 													<small class="block text-body-text">17 October 2024 - 01:11 PM</small>
 												</div>
 											</div>
-										</li>
+										</li> -->
 
 									</ul>
 								</div>
-								<a class="dropdown-item pt-[15px] px-[30px] text-center block border-t border-border text-primary text-red-700" href="/internmarga/dashboard/<?php echo $_SESSION['role'] ?>/notifications">See all notifications ➜</a>
+								<a class="dropdown-item text-[15px] pt-[10px] px-[20px] text-center block border-t border-border text-primary text-red-700" href="/internmarga/dashboard/<?php echo $_SESSION['role'] ?>/notifications">See previous notifications ➜</a>
 							</div>
 						</li>
 						<li class="nav-item flex items-center h-full relative ltr:sm:pl-4 ltr:pl-[.4rem] rtl:sm:pr-4 rtl:pr-[.4rem] notification_dropdown">
-							<a class="nav-link relative rounded-full p-[15px] max-xxl:p-2.5 leading-[1] text-lg ai-icon" href="settings">
+							<a class="nav-link relative rounded-full p-[15px] max-xxl:p-2.5 leading-[1] text-lg ai-icon" href="#">
 								<svg xmlns="http://www.w3.org/2000/svg" class="size-5" width="23.262" height="24" viewBox="0 0 23.262 24">
 									<g id="icon" transform="translate(-1565 90)">
 										<path id="setting_1_" data-name="setting (1)" d="M30.45,13.908l-1-.822a1.406,1.406,0,0,1,0-2.171l1-.822a1.869,1.869,0,0,0,.432-2.385L28.911,4.293a1.869,1.869,0,0,0-2.282-.818l-1.211.454a1.406,1.406,0,0,1-1.88-1.086l-.213-1.276A1.869,1.869,0,0,0,21.475,0H17.533a1.869,1.869,0,0,0-1.849,1.567L15.47,2.842a1.406,1.406,0,0,1-1.88,1.086l-1.211-.454a1.869,1.869,0,0,0-2.282.818L8.126,7.707a1.869,1.869,0,0,0,.432,2.385l1,.822a1.406,1.406,0,0,1,0,2.171l-1,.822a1.869,1.869,0,0,0-.432,2.385L10.1,19.707a1.869,1.869,0,0,0,2.282.818l1.211-.454a1.406,1.406,0,0,1,1.88,1.086l.213,1.276A1.869,1.869,0,0,0,17.533,24h3.943a1.869,1.869,0,0,0,1.849-1.567l.213-1.276a1.406,1.406,0,0,1,1.88-1.086l1.211.454a1.869,1.869,0,0,0,2.282-.818l1.972-3.415a1.869,1.869,0,0,0-.432-2.385ZM27.287,18.77l-1.211-.454a3.281,3.281,0,0,0-4.388,2.533l-.213,1.276H17.533l-.213-1.276a3.281,3.281,0,0,0-4.388-2.533l-1.211.454L9.75,15.355l1-.822a3.281,3.281,0,0,0,0-5.067l-1-.822L11.721,5.23l1.211.454A3.281,3.281,0,0,0,17.32,3.151l.213-1.276h3.943l.213,1.276a3.281,3.281,0,0,0,4.388,2.533l1.211-.454,1.972,3.414h0l-1,.822a3.281,3.281,0,0,0,0,5.067l1,.822ZM19.5,7.375A4.625,4.625,0,1,0,24.129,12,4.63,4.63,0,0,0,19.5,7.375Zm0,7.375A2.75,2.75,0,1,1,22.254,12,2.753,2.753,0,0,1,19.5,14.75Z" transform="translate(1557.127 -90)"></path>
@@ -525,7 +647,6 @@ if (isset($_SESSION['role'])) {
 								</svg>
 
 							</a>
-
 						</li>
 						<li class="nav-item flex items-center h-full relative ltr:sm:pl-4 ltr:pl-[.4rem] rtl:sm:pr-4 rtl:pr-[.4rem] header-profile">
 							<a id="nav-profile" class="cursor-pointer nav-link flex items-center ltr:2xxl:ml-4 rtl:2xxl:mr-4" onclick="javascript:toggleProfile()">

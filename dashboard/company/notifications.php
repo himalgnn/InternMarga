@@ -9,8 +9,10 @@ require '../common/sidebar.php';
 ?>
 
 <div class="content-body" style="min-height: 75vh;">
-    <div class="container-fluid">
-        <?php echo '<h4 class="my-5 text-center">Welcome company to your notifications page</h4>'; ?>
+    <div class="container-fluid flex flex-col items-center justify-center">
+        <?php #echo '<h4 class="my-5 text-center">Welcome company to your notifications page</h4>'; 
+        include '../common/notifications.php';
+        ?>
     </div>
 </div>
 

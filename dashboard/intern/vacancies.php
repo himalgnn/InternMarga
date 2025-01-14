@@ -153,22 +153,24 @@ while ($row = $result->fetch_assoc()) {
                                 echo date_format($date, "Y/m/d"); 
                                 ?>
                             </td>
-                            <td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border">
+                            <td class="py-[.85rem] px-[15px] whitespace-nowrap flex justify-center align-middle border-t border-border">
+                
                                 <span class="inline-block font-semibold px-2.5 leading-[30px] rounded-lg min-w-[23px] min-h-[23px] 
-                                <?php echo $vacancy['application_status'] == 'Not Applied' ? 'bg-warning-light text-warning' : 'bg-success-light text-success'; ?>">
+                                <?php echo $vacancy['application_status'] == 'Not Applied' ? 'bg-yellow-200 text-black' :($vacancy['application_status']=='Selected'?'bg-green-600 text-white':($vacancy['application_status']=='Pending'?'bg-yellow-200 text-black':'bg-red-500 text-white')); ?>">
+
                                     <?php echo $vacancy['application_status']; ?>
                                 </span>
                             </td>
                             <td class="py-[.85rem] px-[30px] whitespace-nowrap text-center border-t border-border sorting_1">
-                                <div class="action-buttons flex justify-center items-center">
-                                    <a href="/internmarga/internship-view?id=<?php echo $vacancy['id']?>" class="mx-1 size-[40px] leading-[40px] rounded-full duration-500 text-center bg-green-100 hover:bg-success btn btn-success light ltr:mr-2 rtl:ml-2">
+                                <div class="action-buttons flex justify-center items-center gap-2">
+                                    <a href="/internmarga/internship-view?id=<?php echo $vacancy['id']?>" class="px-4mx-1 size-[40px] leading-[40px] rounded-full duration-500 text-center bg-green-100 hover:bg-success btn btn-success light ltr:mr-2 rtl:ml-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="svg-main-icon" width="24px" height="24px" viewBox="0 0 32 32" x="0px" y="0px"><g data-name="Layer 21"><path d="M29,14.47A15,15,0,0,0,3,14.47a3.07,3.07,0,0,0,0,3.06,15,15,0,0,0,26,0A3.07,3.07,0,0,0,29,14.47ZM16,21a5,5,0,1,1,5-5A5,5,0,0,1,16,21Z" fill="#000000" fill-rule="nonzero"></path><circle cx="16" cy="16" r="3" fill="#000000" fill-rule="nonzero"></circle></g></svg>
                                     </a>
                                     
                                     <?php if ($vacancy['application_status'] == 'Not Applied'): ?>
                                     <form method="POST" action="" class="inline-block">
                                         <input type="hidden" name="internship_id" value="<?php echo $vacancy['id']; ?>">
-                                        <button type="submit" name="apply_internship" class="bg-green-500 hover:bg-green-700 text-white py-2 px-4 rounded-full cursor-pointer">
+                                        <button type="submit" name="apply_internship" class="bg-green-600 hover:bg-green-700 text-white py-2 px-[1.32rem] rounded-full cursor-pointer">
                                             Apply
                                         </button>
                                     </form>

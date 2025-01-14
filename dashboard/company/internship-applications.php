@@ -25,7 +25,7 @@ if($row['status'] == 'suspended'){
 //Proceed to fetch the internship applications
 $interns = [];
 $sql = "SELECT 
-    *
+    *, v.id as vacancy_id
 FROM 
     applications a
 JOIN 
@@ -33,7 +33,8 @@ JOIN
 JOIN 
     intern_details id ON u.id = id.intern_id
 JOIN 
-    vacancies v ON a.internship_id = v.id where v.company_id = $id";
+    vacancies v ON a.internship_id = v.id where v.company_id = $id AND u.status NOT IN ('suspended','pending')
+ORDER BY a.applied_date DESC";
 
 
 
@@ -41,8 +42,7 @@ $result = $conn->query($sql);
 while ($row = $result->fetch_assoc()) {
     $interns[] = $row;
 }
-$str = json_encode($interns);
-echo "<script>console.log($str)</script>";
+
 
 ?>
 
@@ -104,31 +104,77 @@ echo "<script>console.log($str)</script>";
                 <?php echo $intern['title']; ?>
             </td>
             <td class="px-6 py-4">
-                <?php echo $intern['applied_date']; ?>
+                <?php echo date('F j, Y h:i A', strtotime($intern['applied_date'])) ?>
             </td>
             <td class="px-6 py-4">
                 <div class="flex items-center">
                     <div id="status-<?= $intern['application_id'] ?>" class="flex items-center">
-                        <div class="h-2.5 w-2.5 rounded-full <?= $intern['astatus'] === 'Pending' ? 'bg-yellow-500' : ($intern['astatus'] === 'Approved' ? 'bg-green-500' : ($intern['astatus'] === 'Rejected' ? 'bg-red-500' : 'bg-gray-500')) ?> me-2"></div>
+                        <div class="h-2.5 w-2.5 rounded-full <?= $intern['astatus'] === 'Pending' ? 'bg-yellow-500' : ($intern['astatus'] === 'Selected' ? 'bg-green-500' : ($intern['astatus'] === 'Not Selected' ? 'bg-red-500' : 'bg-gray-500')) ?> me-2"></div>
                         <span class="capitalize"><?= htmlspecialchars($intern['astatus'], ENT_QUOTES, 'UTF-8') ?></span>
                     </div>
                 </div>
             </td>
             <td class="px-6 py-4">
-                <button title="View intern" idata-id="<?= $intern['user_id'] ?>" class="iview-details rounded-full bg-blue-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-blue-700 focus:shadow-none active:bg-blue-700 hover:bg-blue-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
-                    <svg fill="#fff" enable-background="new 0 0 32 32" height="24px" width="20px" id="svg2" version="1.1" viewBox="0 0 32 32" width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
-                        <g id="background"><rect fill="none" height="32" width="32"/></g>
-                        <g id="view"><circle cx="16" cy="16" r="6"/><path d="M16,6C6,6,0,15.938,0,15.938S6,26,16,26s16-10,16-10S26,6,16,6z M16,24c-8.75,0-13.5-8-13.5-8S7.25,8,16,8s13.5,8,13.5,8S24.75,24,16,24z"/></g>
+                <!-- View Button -->
+                <button title="View intern" idata-id="<?= $intern['user_id'] ?>" class="iview-details rounded-full bg-blue-600 p-2 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-blue-700 focus:shadow-none active:bg-blue-700 hover:bg-blue-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+                        <circle 
+                            cx="32" 
+                            cy="32" 
+                            r="28" 
+                            fill="#3b82f6" 
+                            stroke="#2563eb" 
+                            stroke-width="2"
+                        />
+                        <!-- Eye symbol -->
+                        <g fill="white">
+                            <circle cx="32" cy="32" r="8"/>
+                            <path d="M32,16c-12,0-20,16-20,16s8,16,20,16s20-16,20-16S44,16,32,16z M32,44c-10,0-16-12-16-12s6-12,16-12s16,12,16,12S42,44,32,44z"/>
+                        </g>
                     </svg>
                 </button>
-                <button data-status="Selected" title="Approve Application" data-id="<?= $intern['application_id'] ?>" id="approve-btn-<?= $intern['application_id'] ?>" <?= ($intern['astatus'] === 'Selected') ? 'style="display:none;"' : '' ?> class="update-application-status rounded-full bg-green-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
-                    <svg height="24px" width="18px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344.963 344.963" xml:space="preserve">
-                        <g><path style="fill:#fff;" d="M321.847,86.242l-40.026-23.11l-23.104-40.02h-46.213l-40.026-23.11l-40.026,23.11H86.239l-23.11,40.026L23.11,86.242v46.213L0,172.481l23.11,40.026v46.213l40.026,23.11l23.11,40.026h46.213l40.02,23.104l40.026-23.11h46.213l23.11-40.026l40.026-23.11v-46.213l23.11-40.026l-23.11-40.026V86.242H321.847z M156.911,243.075c-3.216,3.216-7.453,4.779-11.671,4.72c-4.219,0.06-8.455-1.504-11.671-4.72l-50.444-50.444c-6.319-6.319-6.319-16.57,0-22.889l13.354-13.354c6.319-6.319,16.57-6.319,22.889,0l25.872,25.872l80.344-80.35c6.319-6.319,16.57-6.319,22.889,0l13.354,13.354c6.319,6.319,6.319,16.57,0,22.889L156.911,243.075z"/></g>
+
+                <!-- Approve Button -->
+                <button data-status="Selected" title="Approve Application" internship-id="<?= $intern['vacancy_id'] ?>" idata-id="<?= $intern['user_id'] ?>" data-id="<?= $intern['application_id'] ?>" id="approve-btn-<?= $intern['application_id'] ?>" <?= ($intern['astatus'] === 'Selected') ? 'style="display:none;"' : '' ?> class="update-application-status rounded-full bg-green-600 p-2 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+                        <circle 
+                            cx="32" 
+                            cy="32" 
+                            r="28" 
+                            fill="#22c55e" 
+                            stroke="#16a34a" 
+                            stroke-width="2"
+                        />
+                        <path 
+                            d="M16 34L28 46L48 26" 
+                            stroke="white" 
+                            stroke-width="4" 
+                            stroke-linecap="round" 
+                            stroke-linejoin="round" 
+                            fill="none"
+                        />
                     </svg>
                 </button>
-                <button data-status="Not Selected" title="Reject Application" data-id="<?= $intern['application_id'] ?>" id="reject-btn-<?= $intern['application_id'] ?>" <?= ($intern['astatus'] === 'Not Selected') ? 'style="display:none;"' : '' ?> class="update-application-status rounded-full bg-red-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-red-700 focus:shadow-none active:bg-red-700 hover:bg-red-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" >
-                    <svg fill="#fff" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" height="24px" width="18px" viewBox="0 0 50 50">
-                        <path d="M25,2C12.317,2,2,12.318,2,25s10.317,23,23,23s23-10.318,23-23S37.683,2,25,2z M7,25c0-4.062,1.371-7.8,3.65-10.815L35.815,39.35C32.8,41.629,29.062,43,25,43C15.075,43,7,34.925,7,25z M39.35,35.815L14.185,10.65C17.2,8.371,20.938,7,25,7c9.925,0,18,8.075,18,18C43,29.062,41.629,32.8,39.35,35.815z"></path>
+
+                <!-- Reject Button -->
+                <button data-status="Not Selected" title="Reject Application" internship-id="<?= $intern['vacancy_id'] ?>" idata-id="<?= $intern['user_id'] ?>" data-id="<?= $intern['application_id'] ?>" id="reject-btn-<?= $intern['application_id'] ?>" <?= ($intern['astatus'] === 'Not Selected') ? 'style="display:none;"' : '' ?> class="update-application-status rounded-full bg-red-600 p-2 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-red-700 focus:shadow-none active:bg-red-700 hover:bg-red-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 64 64">
+                        <circle 
+                            cx="32" 
+                            cy="32" 
+                            r="28" 
+                            fill="#dc2626" 
+                            stroke="#b91c1c" 
+                            stroke-width="2"
+                        />
+                        <!-- X symbol -->
+                        <path 
+                            d="M20 20L44 44M44 20L20 44" 
+                            stroke="white" 
+                            stroke-width="4" 
+                            stroke-linecap="round" 
+                            stroke-linejoin="round"
+                        />
                     </svg>
                 </button>
             </td>
@@ -139,10 +185,6 @@ echo "<script>console.log($str)</script>";
 
         </div>
 
-        <!-- <div id="intern-modal" style="position:absolute; z-index:9999; top:0;left: 0; right: 0; margin-inline: auto; width: fit-content;" class="bg-white hidden overflow-y-auto sm:p-0 pt-4 pr-4 pb-20 pl-4 opacity-0">
-
-        </div> -->
-        
                         
         
         

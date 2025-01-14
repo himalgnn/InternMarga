@@ -16,11 +16,62 @@ if ($conn->connect_error) {
     echo "<script>console.log('Connection successful')</script>";
 }
 
+//Fetch the intern application details
+$sql = "
+    SELECT 
+        COUNT(*) AS total_count,
+        SUM(CASE WHEN astatus = 'Selected' THEN 1 ELSE 0 END) AS selected_count,
+        SUM(CASE WHEN astatus = 'Not Selected' THEN 1 ELSE 0 END) AS rejected_count
+    FROM applications
+    WHERE user_id = $id
+";
+$result = $conn->query($sql);
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $total_count = $row['total_count'];
+        $selected_count = $row['selected_count'];
+        $rejected_count = $row['rejected_count'];
+    }
+}
+
+
+// Original query to fetch vacancies
+$internId = $_SESSION['id'];
+$sql = "
+    SELECT 
+        v.id, 
+        v.title, 
+        v.location, 
+        v.salary_range, 
+        v.employment_type, 
+        v.posted_date, 
+        v.closing_date, 
+        v.status, 
+        c.name AS company_name,
+        IF(a.user_id IS NULL, 'Not Applied', a.astatus) AS application_status
+    FROM 
+        vacancies v
+    JOIN 
+        company_details c ON v.company_id = c.company_id
+    LEFT JOIN 
+        applications a ON v.id = a.internship_id AND a.user_id = $internId
+    ORDER BY 
+        v.posted_date DESC
+    ";
+
+$result = $conn->query($sql);
+$vacancies = [];
+while ($row = $result->fetch_assoc()) {
+    if ($row['status'] == 'Active') {
+        $vacancies[] = $row;
+    }
+}
+
 ?>
 
 <div class="content-body" style="min-height: 75vh;">
     <div class="container-fluid">
-            <?php
+        <?php
         // Assume $conn is already initialized
         $id = $_SESSION['id'];
         $sql = "SELECT intern_id, email, status, iname, phone, address, profileImage, education, skills, resume, users.status as user_status 
@@ -102,6 +153,116 @@ if ($conn->connect_error) {
         }
         ?>
 
+        <section class="container p-6 mx-auto mt-10 space-y-3 light:bg-gray-800 light:text-white">
+
+        <h4 class="text-xl font-bold text-gray-700 capitalize light:text-gray-300 md:text-3xl text-center">📊 Stats for <?php echo $_SESSION['role']?> 📊</h4>
+        <p class="text-center light:text-gray-400">Your Application Statuses.</p>
+
+        <div class="flex items-center justify-center">
+            <div class="grid content-center gap-8 my-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+                <!-- cards -->
+                <div class="w-full min-w-[300px] max-w-xs text-center">
+
+                    <a href="vacancies">
+                        <div
+                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-blue-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                            <div class="flex flex-col justify-center h-full">
+                                <h2 class="text-6xl text-white"><?php echo $total_count ?></h2>
+                                <span class="mt-2 text-white">Internships Applied</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="w-full max-w-xs text-center">
+
+                    <a href="vacancies">
+                        <div
+                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-green-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                            <div class="flex flex-col justify-center h-full">
+                                <h2 class="text-6xl text-white"><?php echo $selected_count ?></h2>
+                                <span class="mt-2 text-white">Selected Internships</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="w-full max-w-xs text-center">
+
+                    <a href="vacancies">
+                        <div
+                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-red-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                            <div class="flex flex-col justify-center h-full">
+                                <h2 class="text-6xl text-white"><?php echo $rejected_count ?></h2>
+                                <span class="mt-2 text-white">Internships Rejected</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <!-- View All -->
+            </div>
+        </div>
+        <div class="text-center">
+            <a href="vacancies" class="text-center text-xl py-[0.65rem] px-5 rounded-lg bg-green-700 text-white font-medium duration-500 hover:bg-green-800 xl:text-[15px] cursor-pointer inline-block ltr:mr-4 rtl:ml-4">Apply in More Internships</a>
+
+        </div>
+        </section>
+
+        <!-- List of Internships - Dashboard -->
+        <div class="flex justify-between mb-6 flex-wrap">
+        <h3 class="ltr:mr-auto rtl:ml-auto mb-2 text-lg">Latest Internships</h3>
+        </div>
+    
+        <div class="row">
+            <div class="w-full">
+                <div class="overflow-x-auto">
+                    <table class="w-full mb-6 bg-card text-sm text-gray rounded-lg ItemsCheckboxSec dataTable no-footer" id="example5">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="py-4 text-center">No</th>
+                                <th class="py-4 text-center">Position</th>
+                                <th class="py-4 text-center">Posted Date</th>
+                                <th class="py-4 text-center">Close Date</th>
+                                <th class="py-4 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php 
+                        foreach ($vacancies as $index => $vacancy) { ?>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-[.85rem] px-[30px] whitespace-nowrap text-center border-t border-border">
+                                    <?php echo $index + 1; ?>
+                                </td>
+                                <td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border">
+                                    <?php echo $vacancy['title'] ?>
+                                </td>
+                                <td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border">
+                                    <?php
+                                    $date = date_create($vacancy['posted_date']);
+                                    echo date_format($date, "Y/m/d"); 
+                                    ?>
+                                </td>
+                                <td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border">
+                                    <?php
+                                    $date = date_create($vacancy['closing_date']);
+                                    echo date_format($date, "Y/m/d"); 
+                                    ?>
+                                </td>
+                                
+                                <td class="py-[.85rem] px-[30px] whitespace-nowrap text-center border-t border-border sorting_1">
+                                    <div class="action-buttons flex justify-center items-center">
+                                        <a href="/internmarga/internship-view?id=<?php echo $vacancy['id']?>" class="mx-1 size-[40px] leading-[40px] rounded-full duration-500 text-center bg-green-100 hover:bg-success btn btn-success light ltr:mr-2 rtl:ml-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="svg-main-icon" width="24px" height="24px" viewBox="0 0 32 32" x="0px" y="0px"><g data-name="Layer 21"><path d="M29,14.47A15,15,0,0,0,3,14.47a3.07,3.07,0,0,0,0,3.06,15,15,0,0,0,26,0A3.07,3.07,0,0,0,29,14.47ZM16,21a5,5,0,1,1,5-5A5,5,0,0,1,16,21Z" fill="#000000" fill-rule="nonzero"></path><circle cx="16" cy="16" r="3" fill="#000000" fill-rule="nonzero"></circle></g></svg>
+                                        </a>
+                                        
+                                        
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php } ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 

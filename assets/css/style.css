@@ -16,6 +16,12 @@
     font-weight: 200 900; /* Supports all weights from 200 to 900 */
     font-style: normal;
 }
+@font-face {
+    font-family: 'Proxima Nova';
+    src: url('/internmarga/assets/fonts/ProximaNova-Semibold.ttf') format('truetype');
+    font-weight: 200 900; /* Supports all weights from 200 to 900 */
+    font-style: normal;
+}
 
 /* CSS Reset */
 html, body, div, span, applet, object, iframe,a{
@@ -26,12 +32,14 @@ html, body, div, span, applet, object, iframe,a{
     font: inherit;
     vertical-align: baseline;
     /* font-family: 'Source Serif 4', sans-serif; */
-    font-family: "Jost", sans-serif;
+    /* font-family: "Jost", sans-serif; */
+    font-family: "Proxima Nova", sans-serif;
 }
 
 h1,h2,h3,h4,h5,h6{
     /* font-family: 'Source Sans 3', sans-serif; */
-    font-family: "Jost", sans-serif;
+    /* font-family: "Jost", sans-serif; */
+    font-family: "Proxima Nova", sans-serif;
     margin: 0;
 }
 .error{

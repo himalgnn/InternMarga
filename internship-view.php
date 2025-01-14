@@ -25,6 +25,7 @@ if (empty($internshipId)){
 //select all from vacancies and join company details and users table to get the company details and user details of the company who posted the internship and check if the internship is still active
 $sql = "Select * from vacancies v 
         join company_details c on v.company_id = c.company_id 
+        join categories cat on v.category_id = cat.category_id
         JOIN users u ON c.company_id = u.id
         WHERE u.status NOT IN ('suspended', 'pending', 'inactive')
         AND v.id = $internshipId
@@ -135,12 +136,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
                             </li>
                            
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
-                                <label class="inline-block text-dark min-w-[140px] font-medium">Vacancy:</label>
+                                <label class="inline-block text-dark min-w-[140px] font-medium">No. of Vacancy:</label>
                                 <p><?php echo $data['numberof_vacancies']?></p>
                             </li>
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
                                 <label class="inline-block text-dark min-w-[140px] font-medium">Internship Type:</label>
                                 <p><?php echo $data['employment_type'] ?></p>
+                            </li>
+                            <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
+                                <label class="inline-block text-dark min-w-[140px] font-medium">Category:</label>
+                                <p><?php echo $data['category_name'] ?></p>
                             </li>
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
                                 <label class="inline-block text-dark min-w-[140px] font-medium">Posted Date:</label>

@@ -15,7 +15,10 @@ if (empty($internshipId)){
 }
 
 //select all from vacancies and join company details
-$sql = "Select * from vacancies v join company_details c on v.company_id = c.company_id where id = $internshipId";
+$sql = "Select * from vacancies v 
+        join company_details c on v.company_id = c.company_id 
+        join categories cat on v.category_id = cat.category_id
+        where id = $internshipId";
 $result = mysqli_query($conn, $sql);
 $data = [];
 if (mysqli_num_rows($result) > 0){
@@ -24,7 +27,7 @@ if (mysqli_num_rows($result) > 0){
         echo "<script>console.log('Internship details: '+ '$data')</script>";
     }
 }else{
-    echo "<script>console.log('No sql query')</script>";
+    echo "<script>window.location.href='/internmarga/dashboard/admin/monitor-vacancies'</script>";
 }
 
 
@@ -65,6 +68,10 @@ if (mysqli_num_rows($result) > 0){
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
                                 <label class="inline-block text-dark min-w-[140px] font-medium">Internship Type:</label>
                                 <p><?php echo $data['employment_type'] ?></p>
+                            </li>
+                            <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
+                                <label class="inline-block text-dark min-w-[140px] font-medium">Category:</label>
+                                <p><?php echo $data['category_name'] ?></p>
                             </li>
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
                                 <label class="inline-block text-dark min-w-[140px] font-medium">Posted Date:</label>

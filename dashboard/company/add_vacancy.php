@@ -37,7 +37,7 @@ $sql = 'SELECT c.name, u.status AS user_status FROM company_details c join users
 $result = $conn->query($sql);
 while ($row = $result->fetch_assoc()) {
     if($row['user_status'] == 'suspended'){
-        echo "<script>window.location.href='/internmarga/dashboard/company/vacancies'</script>";
+        echo "<script>window.location.href='/internmarga/dashboard/company/'</script>";
         exit();
     }
     $companyName = $row['name'];

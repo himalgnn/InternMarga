@@ -15,16 +15,20 @@ if (empty($internshipId)){
 }
 
 //select all from vacancies and join company details
-$sql = "Select *, u.status AS user_status, v.status as vacancy_status from vacancies v join company_details c on v.company_id = c.company_id join users u on c.company_id=u.id where v.id = $internshipId";
+$sql = "Select *, u.status AS user_status, v.status as vacancy_status from vacancies v
+         join company_details c on v.company_id = c.company_id 
+         join categories cat on v.category_id = cat.category_id
+         join users u on c.company_id=u.id 
+         where v.id = $internshipId";
 $result = mysqli_query($conn, $sql);
 $data = [];
 if (mysqli_num_rows($result) > 0){
     while ($row = mysqli_fetch_assoc($result)) {
         $data = $row;
-        echo "<script>console.log('Internship details: '+ '$data')</script>";
+        echo "<script>console.log('The data is :)</script>";
     }
 }else{
-    echo "<script>console.log('No sql query')</script>";
+    echo "<script>window.location.href='/internmarga/dashboard/company/vacancies'</script>";
 }
 
 
@@ -36,7 +40,7 @@ if (mysqli_num_rows($result) > 0){
     
         ?>
 
-        <div class="flex flex-col xl:flex-row gap-6">
+        <div class="flex flex-col xl:flex-row pt-10 gap-6">
             <!-- Left Column -->
             <div class="xl:w-2/4 w-full">
                 <div class="bg-white rounded-lg shadow-md border-black border">
@@ -59,6 +63,10 @@ if (mysqli_num_rows($result) > 0){
                                 <p><?php echo $data['employment_type'] ?></p>
                             </li>
                             <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
+                                <label class="inline-block text-dark min-w-[140px] font-medium">Category:</label>
+                                <p><?php echo $data['category_name'] ?></p>
+                            </li>
+                            <li class="border-b border-dashed border-gray-200 py-3 flex items-center text-gray-600">
                                 <label class="inline-block text-dark min-w-[140px] font-medium">Posted Date:</label>
                                 <p><?php echo date('Y-m-d', strtotime($data['posted_date'])) ?></p>
                             </li>
@@ -76,7 +84,7 @@ if (mysqli_num_rows($result) > 0){
                     <div class="px-4 sm:px-[1.875rem] pb-5 sm:pb-6">
                         <div class="flex space-x-3">
                             <?php if($data['user_status'] == 'active'): ?>
-                            <a disabled href="/internmarga/dashboard/company/edit-vacancy?id=<?php echo $data['id']?>" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+                            <a disabled href="/internmarga/dashboard/company/edit-vacancy?id=<?php echo $internshipId?>" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
                                 Edit Vacancy
                             </a>
                            <?php endif;?>
@@ -171,7 +179,7 @@ if (mysqli_num_rows($result) > 0){
                         </div>
 
                         <div class="flex justify-between py-6 border-t border-gray-200 items-center">
-                            <span class="text-gray-600">ID: #HJ-<?php echo $data['id'] ?></span>
+                            <span class="text-gray-600">ID: #HJ-<?php echo $internshipId ?></span>
                             <span class="text-gray-600">Posted By <strong><?php echo $data['name'] ?></strong> / <?php echo date('Y-m-d', strtotime($data['posted_date'])) ?></span>
                         </div>
                     </div>

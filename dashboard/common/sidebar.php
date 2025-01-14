@@ -76,16 +76,8 @@ include '../../common/conn.php';
                             </svg>
                             <span class="nav-text">Dashboard</span>
                         </a>
-                   
-                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/monitor-vacancies") ? "mm-active" : "") . '">
-                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/monitor-vacancies" aria-expanded="false">
-                            <svg class="h-5 w-5 inline-block icon-flag">
-                                <use xlink:href="#icon-flag"></use>
-                            </svg>
-                            <span class="nav-text">Monitor Vacancies</span>
-                        </a>
                     </li>
-
+                   
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/monitor-interns") ? "mm-active" : "") . '">
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/monitor-interns" aria-expanded="false">
                             <svg class="h-5 w-5 inline-block icon-users">
@@ -103,6 +95,16 @@ include '../../common/conn.php';
                             <span class="nav-text">Monitor Companies</span>
                         </a>
                     </li>
+
+                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/monitor-vacancies") ? "mm-active" : "") . '">
+                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/monitor-vacancies" aria-expanded="false">
+                            <svg class="h-5 w-5 inline-block icon-flag">
+                                <use xlink:href="#icon-flag"></use>
+                            </svg>
+                            <span class="nav-text">Monitor Vacancies</span>
+                        </a>
+                    </li>
+                    
                     <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/admin/categories") ? "mm-active" : "") . '">
                         <a class="has-arrow flex gap-4" href="/internmarga/dashboard/admin/categories" aria-expanded="false">
                             <svg class="h-5 w-5 inline-block icon-categories">
@@ -123,6 +125,15 @@ include '../../common/conn.php';
                                 <use xlink:href="#icon-dashboard"></use>
                             </svg>
                             <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+
+                    <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/intern/notifications") ? "mm-active" : "") . '">
+                        <a class="has-arrow flex gap-4" href="/internmarga/dashboard/intern/notifications" aria-expanded="false">
+                            <svg class="h-5 w-5 inline-block icon-notification">
+                                <use xlink:href="#icon-notification"></use>
+                            </svg>
+                            <span class="nav-text">Notifications</span>
                         </a>
                     </li>
 
@@ -156,6 +167,15 @@ include '../../common/conn.php';
                             <use xlink:href="#icon-dashboard"></use>
                         </svg>
                         <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/notifications") ? "mm-active" : "") . '">
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/notifications" aria-expanded="false">
+                        <svg class="h-5 w-5 inline-block icon-notification">
+                            <use xlink:href="#icon-notification"></use>
+                        </svg>
+                        <span class="nav-text">Notifications</span>
                     </a>
                 </li>
 

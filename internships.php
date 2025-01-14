@@ -24,7 +24,12 @@ if (isset($_GET["search_query"]) && !empty(trim($_GET["search_query"]))) {
         OR v.location LIKE ? 
         OR v.vdescription LIKE ?
     )
-    AND v.closing_date >= CURDATE();";
+    AND v.status = 'active'
+    AND v.closing_date >= CURDATE()
+    ORDER BY v.posted_date DESC
+    ;
+
+    ";
 
     
     // Prepare statement to prevent SQL injection
@@ -76,7 +81,9 @@ if (isset($_GET["search_query"]) && !empty(trim($_GET["search_query"]))) {
             JOIN company_details c ON v.company_id = c.company_id
             JOIN users u ON c.company_id = u.id
             WHERE u.status NOT IN ('suspended', 'pending', 'inactive') 
-            AND v.status = 'active'";
+            AND v.status = 'active'
+            ORDER BY v.posted_date DESC
+            ";
 
     
     $result = mysqli_query($conn, $sql);

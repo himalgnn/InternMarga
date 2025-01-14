@@ -1,37 +1,109 @@
 <?php
-
 header('Content-Type: application/json');
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $input = json_decode(file_get_contents('php://input'), true);
-    $applicationId = $input['id'] ?? null;
-    $status = $input['status'] ?? null;
+// Include database connection
+require_once "../common/conn.php";
 
-    if (!$applicationId || !in_array($status, ['Pending', 'Selected', 'Not Selected'])) {
-        echo json_encode(['success' => false, 'error' => 'Invalid input']);
-        exit;
-    }
+// Function to send JSON response
+function sendResponse($success, $error = null, $data = null) {
+    $response = ['success' => $success];
+    if ($error) $response['error'] = $error;
+    if ($data) $response['data'] = $data;
+    echo json_encode($response);
+    exit;
+}
 
-    // Database connection (replace with your DB credentials)
-    include "../common/conn.php";
+// Validate request method
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendResponse(false, 'Invalid request method');
+}
 
+// Parse and validate input
+$input = json_decode(file_get_contents('php://input'), true);
+if (json_last_error() !== JSON_ERROR_NONE) {
+    sendResponse(false, 'Invalid JSON payload');
+}
+
+$internId = $input['intern_id'] ?? null;
+$applicationId = $input['id'] ?? null;
+$internshipId = $input['internship_id'] ?? null;
+$status = $input['status'] ?? null;
+$validStatuses = ['Pending', 'Selected', 'Not Selected'];
+
+// Validate required fields
+if (!$internId || !$applicationId || !$status) {
+    sendResponse(false, 'Missing required fields');
+}
+
+// Validate status value
+if (!in_array($status, $validStatuses)) {
+    sendResponse(false, 'Invalid status value');
+}
+
+try {
+    // Check database connection
     if ($conn->connect_error) {
-        echo json_encode(['success' => false, 'error' => 'Database connection failed']);
-        exit;
+        throw new Exception('Database connection failed');
     }
 
-    // Update query
-    $stmt = $conn->prepare("UPDATE applications SET astatus = ? WHERE application_id = ?");
-    $stmt->bind_param('si', $status, $applicationId);
+    // Start transaction
+    $conn->begin_transaction();
 
-    if ($stmt->execute()) {
-        echo json_encode(['success' => true]);
-    } else {
-        echo json_encode(['success' => false, 'error' => 'Database update failed']);
+    // Fetch internship details
+    $sql = "SELECT cd.name as company_name, v.title as vacancy_title
+            FROM applications a
+            JOIN vacancies v ON a.internship_id = v.id
+            JOIN company_details cd ON v.company_id = cd.company_id 
+            WHERE a.internship_id = ?";
+            
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param('i', $internshipId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    if ($result->num_rows === 0) {
+        throw new Exception('Application not found');
     }
-
-    $stmt->close();
-    $conn->close();
-} else {
-    echo json_encode(['success' => false, 'error' => 'Invalid request method']);
+    
+    $internshipDetails = $result->fetch_assoc();
+    
+    // Update application status
+    $updateStmt = $conn->prepare("UPDATE applications SET astatus = ? WHERE application_id = ?");
+    $updateStmt->bind_param('si', $status, $applicationId);
+    
+    if (!$updateStmt->execute()) {
+        throw new Exception('Failed to update application status');
+    }
+    
+    // Insert notification if status is Selected or Not Selected
+    if ($status !== 'Pending') {
+        $notificationMessage = $status === 'Selected' 
+            ? "Congratulations, You're <b>selected</b> as an intern at: {$internshipDetails['company_name']} for the position: {$internshipDetails['vacancy_title']}"
+            : "Sorry, You're <b>not selected</b> as an intern at: {$internshipDetails['company_name']} for the position: {$internshipDetails['vacancy_title']}";
+            
+        $notifyStmt = $conn->prepare("INSERT INTO notifications (user_id, message, type) VALUES (?, ?, ?)");
+        $notifyStmt->bind_param("iss", $internId, $notificationMessage, $status);
+        
+        if (!$notifyStmt->execute()) {
+            throw new Exception('Failed to create notification');
+        }
+    }
+    
+    // Commit transaction
+    $conn->commit();
+    sendResponse(true, null, ['message' => 'Status updated successfully']);
+    
+} catch (Exception $e) {
+    // Rollback transaction on error
+    if ($conn->connect_error === false) {
+        $conn->rollback();
+    }
+    sendResponse(false, $e->getMessage());
+    
+} finally {
+    // Close all statements and connection
+    if (isset($stmt)) $stmt->close();
+    if (isset($updateStmt)) $updateStmt->close();
+    if (isset($notifyStmt)) $notifyStmt->close();
+    if (isset($conn)) $conn->close();
 }

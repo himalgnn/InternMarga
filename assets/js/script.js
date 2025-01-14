@@ -742,7 +742,9 @@ document.addEventListener('DOMContentLoaded', function () {
         button.addEventListener('click', function (e) {
             e.preventDefault();
 
+            const internId = this.getAttribute('idata-id');
             const applicationId = this.getAttribute('data-id');
+            const internshipId = this.getAttribute('internship-id');
             const status = this.getAttribute('data-status');
 
             // Perform AJAX request
@@ -751,7 +753,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ id: applicationId, status: status }),
+                body: JSON.stringify({ id: applicationId, status: status, intern_id: internId, internship_id: internshipId }),
             })
                 .then(response => response.json())
                 .then(data => {

@@ -12,7 +12,7 @@ require '../common/sidebar.php';
 include "../../common/conn.php";
 
 $interns = [];
-$sql = "SELECT intern_id, email, status, iname, phone, address, profileImage, resume, education, skills FROM users join intern_details on users.id = intern_details.intern_id";
+$sql = "SELECT intern_id, email, status, iname, phone, address, profileImage, resume, education, skills,users.created_at as user_created_at FROM users join intern_details on users.id = intern_details.intern_id order by users.updated_at desc";
 $result = $conn->query($sql);   
 while ($row = $result->fetch_assoc()) {
     $interns[] = $row;
@@ -53,6 +53,9 @@ echo "<script>console.log($str)</script>";
                             Skills
                         </th>
                         <th scope="col" class="px-6 py-3">
+                            Joined Date
+                        </th>
+                        <th scope="col" class="px-6 py-3">
                             Status
                         </th>
                         <th scope="col" class="px-6 py-3">
@@ -78,6 +81,9 @@ echo "<script>console.log($str)</script>";
                         <?php echo $intern['skills']?>
                         </td>
                         <td class="px-6 py-4">
+                        <?php echo date('F j, Y h:i A', strtotime($intern['user_created_at'])) ?>
+                        </td>
+                        <td class="px-6 py-4">
                             <div class="flex items-center">
                             <div id="status-<?= $intern['intern_id'] ?>" class="flex items-center">
                                 <div class="h-2.5 w-2.5 rounded-full <?= $intern['status'] === 'pending' ? 'bg-yellow-500' : ($intern['status'] === 'active' ? 'bg-green-500' : ($intern['status'] === 'suspended' ? 'bg-red-500':'bg-gray-500')) ?> me-2"></div>
@@ -94,30 +100,27 @@ echo "<script>console.log($str)</script>";
                         </button>
                         
                         <button title="Approve intern" data-id="<?= $intern['intern_id'] ?>" id="approve-btn-<?= $intern['intern_id'] ?>" <?= ($intern['status'] === 'active' || $intern['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full bg-green-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none " type="button" data-status="active">
-                        
-                        <svg height="24px" width="18px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
-	 viewBox="0 0 344.963 344.963" xml:space="preserve">
-<g>
-	<path style="fill:#fff;" d="M321.847,86.242l-40.026-23.11l-23.104-40.02h-46.213l-40.026-23.11l-40.026,23.11H86.239
-		l-23.11,40.026L23.11,86.242v46.213L0,172.481l23.11,40.026v46.213l40.026,23.11l23.11,40.026h46.213l40.02,23.104l40.026-23.11
-		h46.213l23.11-40.026l40.026-23.11v-46.213l23.11-40.026l-23.11-40.026V86.242H321.847z M156.911,243.075
-		c-3.216,3.216-7.453,4.779-11.671,4.72c-4.219,0.06-8.455-1.504-11.671-4.72l-50.444-50.444c-6.319-6.319-6.319-16.57,0-22.889
-		l13.354-13.354c6.319-6.319,16.57-6.319,22.889,0l25.872,25.872l80.344-80.35c6.319-6.319,16.57-6.319,22.889,0l13.354,13.354
-		c6.319,6.319,6.319,16.57,0,22.889L156.911,243.075z"/>
-</g>
-</svg>
+                            <svg height="24px" width="18px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+                            viewBox="0 0 344.963 344.963" xml:space="preserve">
+                            <g>
+                                <path style="fill:#fff;" d="M321.847,86.242l-40.026-23.11l-23.104-40.02h-46.213l-40.026-23.11l-40.026,23.11H86.239
+                                    l-23.11,40.026L23.11,86.242v46.213L0,172.481l23.11,40.026v46.213l40.026,23.11l23.11,40.026h46.213l40.02,23.104l40.026-23.11
+                                    h46.213l23.11-40.026l40.026-23.11v-46.213l23.11-40.026l-23.11-40.026V86.242H321.847z M156.911,243.075
+                                    c-3.216,3.216-7.453,4.779-11.671,4.72c-4.219,0.06-8.455-1.504-11.671-4.72l-50.444-50.444c-6.319-6.319-6.319-16.57,0-22.889
+                                    l13.354-13.354c6.319-6.319,16.57-6.319,22.889,0l25.872,25.872l80.344-80.35c6.319-6.319,16.57-6.319,22.889,0l13.354,13.354
+                                    c6.319,6.319,6.319,16.57,0,22.889L156.911,243.075z"/>
+                            </g>
+                            </svg>
                         </button>
 
 
                         <button title="Reject intern" data-id="<?= $intern['intern_id'] ?>" id="reject-btn-<?= $intern['intern_id'] ?>" <?= ($intern['status'] === 'suspended' || $intern['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full bg-red-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-red-700 focus:shadow-none active:bg-red-700 hover:bg-red-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-status="suspended">
-                        <svg fill="#fff" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" height="24px" width="18px" viewBox="0 0 50 50">
-    <path d="M25,2C12.317,2,2,12.318,2,25s10.317,23,23,23s23-10.318,23-23S37.683,2,25,2z M7,25c0-4.062,1.371-7.8,3.65-10.815 L35.815,39.35C32.8,41.629,29.062,43,25,43C15.075,43,7,34.925,7,25z M39.35,35.815L14.185,10.65C17.2,8.371,20.938,7,25,7 c9.925,0,18,8.075,18,18C43,29.062,41.629,32.8,39.35,35.815z"></path>
-</svg>
+                            <svg fill="#fff" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" height="24px" width="18px" viewBox="0 0 50 50">
+                            <path d="M25,2C12.317,2,2,12.318,2,25s10.317,23,23,23s23-10.318,23-23S37.683,2,25,2z M7,25c0-4.062,1.371-7.8,3.65-10.815 L35.815,39.35C32.8,41.629,29.062,43,25,43C15.075,43,7,34.925,7,25z M39.35,35.815L14.185,10.65C17.2,8.371,20.938,7,25,7 c9.925,0,18,8.075,18,18C43,29.062,41.629,32.8,39.35,35.815z"></path>
+                            </svg>
                         </button>
 
-                        
-                        
-
+                    
                     </td>
                     <?php endforeach;?>
                 </tbody>
