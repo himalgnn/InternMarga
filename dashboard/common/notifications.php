@@ -33,10 +33,10 @@ if (isset($_SESSION['role'])) {
 ?>
 
 <div 
-    class="border lg:w-3/4 sm:w-full bg-white shadow-[0_0_37px_rgba(8,21,66,0.05)] min-w-[310px] pb-4 mt-0.5 top-full sm:right-0 max-sm:right-0 rounded-lg bg-card "
+    class="border border-gray-300 lg:w-3/4 sm:w-full bg-white shadow-[0_0_37px_rgba(8,21,66,0.05)] min-w-[310px] pb-4 mt-0.5 top-full sm:right-0 max-sm:right-0 rounded-lg bg-card "
     x-transition.duration.100ms="" x-show.transition.origin.top.right="open">
     <!--mark as read btn  -->
-    <div class="notificationstopbar w-full flex justify-between items-center border-b border-border p-3 px-4">
+    <div class="notificationstopbar w-full flex justify-between items-center border-b border-gray-300 border-border p-3 px-4">
         <a class="text-left font-semibold cursor-pointer text-gray-500 hover:text-black duration-500"
             id="mark-notifications-page" data-id="<?php echo $id ?>" data-status="read">Mark all as Read</a>
         <?php
@@ -79,7 +79,7 @@ if (isset($_SESSION['role'])) {
                 <?php foreach ($notifications as $notification): ?>
                     <li
                         data-userid="<?php echo $notification['user_id'] ?>" data-notifid="<?php echo $notification['id'] ?>"
-                        class="<?php echo $notification['status'] == 'unread' ? 'bg-teal-50' : '' ?> notificationLi last:mb-16 rounded-lg p-2 mb-3 border-b border-border">
+                        class="<?php echo $notification['status'] == 'unread' ? 'bg-teal-50' : '' ?> notificationLi last:mb-16 rounded-lg p-2 mb-3 border-b border-gray-300 border-border">
                         <div class="timeline-panel flex items-center gap-3 justify-center ">
                             <div
                                 class="media flex items-center justify-center size-[45px] rounded-xl text-lg text-center overflow-hidden font-bold ltr:mr-2 rtl:ml-2 mr-2">
@@ -143,9 +143,9 @@ if (isset($_SESSION['role'])) {
                                     </svg>
                                 </a>
                                 <!-- Dropdown -->
-                                <div class="hidden absolute z-[9999] right-1 mt-8 w-44 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 dropdown-menu">
+                                <div class="hidden absolute z-[9999] right-1 mt-8 w-44 bg-white rounded-md shadow-lg ring-1 ring-3-black ring-opacity-5 dropdown-menu">
                                     <!-- Arrow -->
-                                    <div class="absolute -top-2 right-6 w-4 h-4 bg-white rotate-45 transform shadow ring-1 ring-gray-200"></div>
+                                    <div class="absolute -top-2 right-6 w-4 h-4 bg-white rotate-45 transform shadow-sm ring-1 ring-gray-200"></div>
                                     <!-- Menu Items -->
                                     <div class="py-1">
                                         <a href="#" class="mark-notification-individual flex gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-black">

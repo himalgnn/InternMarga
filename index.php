@@ -71,40 +71,39 @@
 
     // multiple joins for fetching data from multiple tables from company details, and categories
 
-    $sql = "SELECT * FROM vacancies v 
+    $sql = "SELECT *, v.id as vacancy_id FROM vacancies v 
             JOIN company_details c ON v.company_id = c.company_id 
-            JOIN categories cat ON v.category_id = cat.category_id
+            JOIN categories cat ON v.category_id = cat.category_id 
             JOIN users u ON c.company_id = u.id
             WHERE u.status NOT IN ('suspended', 'pending', 'inactive') 
             AND v.status = 'active' 
-            AND v.closing_date >= CURDATE();
+            AND v.closing_date >= CURDATE()
+            LIMIT 3;
             ";
      
      $result = mysqli_query($conn, $sql);
-     while ($row = mysqli_fetch_assoc($result)) {
-                echo '<div class="displayInternships__card">
+     while ($row = mysqli_fetch_assoc($result)) :?>
+            <div class="displayInternships__card">
                 <div class="displayInternships__top">
                     <span>
-                        <img style="border-radius: 50%" width="43px" height="43px" src='.$row['logo'].' alt="Company logo">
-                        <h4>'.$row['name'].'</h4>
+                        <img style="border-radius: 50%" width="43px" height="43px" src='<?php echo $row['logo']?>' alt="Company logo">
+                        <h4><?php echo $row['name']?></h4>
                     </span>
-                    <h2>'.$row['title'].'</h2>
+                    <h2><?php echo $row['title']?></h2>
                     <span class="internshipsAttribs">
                         <ul>
-                            <li>'.$row['location'].'</li>
-                            <li>'.$row['employment_type'].'</li>
-                            <li>'.$row['category_name'].'</li>
+                            <li><?php echo $row['location']?></li>
+                            <li><?php echo $row['employment_type']?></li>
+                            <li><?php echo $row['category_name']?></li>
                         </ul>
                     </span>
-                    <button onclick="window.location.href=\'.'.'/internship-view?id='.$row['id'].'\'" class="btn submitBtn applyBtn">View</button>
+                    <button class="btn submitBtn applyBtn" onclick="window.location.href=`internship-view?id=<?php echo $row['vacancy_id']?>`">View</button>
                 </div>
                     <div class="displayInternships__bottom">
-                        <span>Posted at '.date('Y-m-d', strtotime($row['posted_date'])).'</span>
+                        <span>Posted at <?php echo date('Y-m-d', strtotime($row['posted_date']))?></span>
                     </div>
-                </div>';
-            }
-        
-    ?>
+            </div>
+            <?php endwhile;?>
         
         <!--View more button -->
         

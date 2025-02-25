@@ -28,7 +28,8 @@ $internId = $input['intern_id'] ?? null;
 $applicationId = $input['id'] ?? null;
 $internshipId = $input['internship_id'] ?? null;
 $status = $input['status'] ?? null;
-$validStatuses = ['Pending', 'Selected', 'Not Selected'];
+$validStatuses = ['Pending', 'Interview','Selected', 'Not Selected'];
+$interviewDate = $input['interview_date'] ?? null;
 
 // Validate required fields
 if (!$internId || !$applicationId || !$status) {
@@ -50,7 +51,7 @@ try {
     $conn->begin_transaction();
 
     // Fetch internship details
-    $sql = "SELECT cd.name as company_name, v.title as vacancy_title
+    $sql = "SELECT cd.name as company_name, cd.phone as company_phone, v.title as vacancy_title
             FROM applications a
             JOIN vacancies v ON a.internship_id = v.id
             JOIN company_details cd ON v.company_id = cd.company_id 
@@ -68,18 +69,19 @@ try {
     $internshipDetails = $result->fetch_assoc();
     
     // Update application status
-    $updateStmt = $conn->prepare("UPDATE applications SET astatus = ? WHERE application_id = ?");
-    $updateStmt->bind_param('si', $status, $applicationId);
+    $updateStmt = $conn->prepare("UPDATE applications SET astatus = ?, remarks = ? WHERE application_id = ?");
+    $updateStmt->bind_param('ssi', $status,$interviewDate, $applicationId);
     
     if (!$updateStmt->execute()) {
         throw new Exception('Failed to update application status');
     }
     
-    // Insert notification if status is Selected or Not Selected
+    // Insert notification if status is Interview, Selected or Not Selected
     if ($status !== 'Pending') {
-        $notificationMessage = $status === 'Selected' 
-            ? "Congratulations, You're <b>selected</b> as an intern at: {$internshipDetails['company_name']} for the position: {$internshipDetails['vacancy_title']}"
-            : "Sorry, You're <b>not selected</b> as an intern at: {$internshipDetails['company_name']} for the position: {$internshipDetails['vacancy_title']}";
+        $notificationMessage = $status === 'Interview' 
+            ? "You're invited for an interview for the position: <b>{$internshipDetails['vacancy_title']}</b> at <b>{$internshipDetails['company_name']}</b><br><br> Interview Date: <b>{$interviewDate}</b><br>Company Phone Number: {$internshipDetails['company_phone']} <br>Please bring the necessary documents. For more details please contact the company."
+            : ($status === 'Selected' ? "Congratulations, you're selected as an intern for the position : <b>{$internshipDetails['vacancy_title']}</b> at <b>{$internshipDetails['company_name']}. Please contact the company for your joining date!</b>"
+            : "Sorry, You're <b>not selected</b> as an intern at: {$internshipDetails['company_name']} for the position: {$internshipDetails['vacancy_title']}");
             
         $notifyStmt = $conn->prepare("INSERT INTO notifications (user_id, message, type) VALUES (?, ?, ?)");
         $notifyStmt->bind_param("iss", $internId, $notificationMessage, $status);

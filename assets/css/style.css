@@ -24,7 +24,7 @@
 }
 
 /* CSS Reset */
-html, body, div, span, applet, object, iframe,a{
+html, body, span, applet, object, iframe,a{
     padding: 0;
     border: 0;
     font-size: 100%;
@@ -142,7 +142,7 @@ input[type]{
 }
 .noaccount{
     border-top: 1px solid #0000003a;
-    margin-top: 25px;
+    margin-top: 15px;
     padding-top: 15px;
 }
 .noaccount p{
@@ -167,6 +167,9 @@ input[type]{
     cursor: pointer;
 }
 .login{
+    display: flex;
+    flex-direction: column;
+    gap:5px;
     flex: 1;
     padding: 20px;
     background-color: white;

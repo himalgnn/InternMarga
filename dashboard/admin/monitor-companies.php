@@ -34,10 +34,10 @@ echo "<script>console.log($str)</script>";
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
                         </svg>
                     </div>
-                    <input type="text" id="table-search-users" class="block p-[10px] ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 outline-none light:bg-gray-700 light:border-gray-600 light:placeholder-gray-400 light:text-white light:focus:ring-blue-500 light:focus:border-blue-500" placeholder="Search for companies">
+                    <input type="text" id="table-search-users" class="block p-[10px] ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 outline-hidden light:bg-gray-700 light:border-gray-600 light:placeholder-gray-400 light:text-white light:focus:ring-blue-500 light:focus:border-blue-500" placeholder="Search for companies">
                 </div>
             </div> -->
-            <table class="w-full text-sm text-left rtl:text-right text-gray-500 light:text-gray-400">
+            <table class="w-full text-sm text-center text-gray-500 light:text-gray-400">
                 <thead class="text-xs text-gray-700 uppercase bg-gray-50 light:bg-gray-700 light:text-gray-400">
                     <tr>
                         <th scope="col" class="px-6 py-3">
@@ -63,7 +63,7 @@ echo "<script>console.log($str)</script>";
                 <tbody>
                 
                     <?php foreach ($companies as $index => $company) : ?>
-                            <tr class="bg-white border-b light:bg-gray-800 light:border-gray-700 hover:bg-gray-50 light:hover:bg-gray-600">
+                            <tr class="bg-white border-b light:bg-gray-800 border-gray-300 hover:bg-gray-50 light:hover:bg-gray-600">
                         <td class="w-4 p-4 text-center">
                             <?php echo $index + 1; ?>
                         </td>
@@ -91,11 +91,11 @@ echo "<script>console.log($str)</script>";
                         </td>
                         <td class="px-6 py-4">
                                                 
-                        <button title="View Company" data-id="<?= $company['company_id'] ?>" class="view-details rounded-full bg-blue-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-blue-700 focus:shadow-none active:bg-blue-700 hover:bg-blue-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
+                        <button title="View Company" data-id="<?= $company['company_id'] ?>" class="view-details rounded-full mt-1 cursor-pointer bg-blue-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-xs hover:shadow-lg focus:bg-blue-700 focus:shadow-none active:bg-blue-700 hover:bg-blue-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">
                             <svg fill="#fff" enable-background="new 0 0 32 32" height="24px" width="20px" id="svg2" version="1.1" viewBox="0 0 32 32" width="32px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg"><g id="background"><rect fill="none" height="32" width="32"/></g><g id="view"><circle cx="16" cy="16" r="6"/><path d="M16,6C6,6,0,15.938,0,15.938S6,26,16,26s16-10,16-10S26,6,16,6z M16,24c-8.75,0-13.5-8-13.5-8S7.25,8,16,8s13.5,8,13.5,8   S24.75,24,16,24z"/></g></svg>
                         </button>
                         
-                        <button title="Approve Company" data-id="<?= $company['company_id'] ?>" id="approve-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'active' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full bg-green-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none " type="button" data-status="active">
+                        <button title="Approve Company" data-id="<?= $company['company_id'] ?>" id="approve-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'active' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full mt-1 cursor-pointer bg-green-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-xs hover:shadow-lg focus:bg-green-700 focus:shadow-none active:bg-green-700 hover:bg-green-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none " type="button" data-status="active">
                         
                         <svg height="24px" width="18px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
 	                    viewBox="0 0 344.963 344.963" xml:space="preserve">
@@ -111,7 +111,7 @@ echo "<script>console.log($str)</script>";
                         </button>
 
 
-                        <button title="Reject Company" data-id="<?= $company['company_id'] ?>" id="reject-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'suspended' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full bg-red-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-sm hover:shadow-lg focus:bg-red-700 focus:shadow-none active:bg-red-700 hover:bg-red-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-status="suspended">
+                        <button title="Reject Company" data-id="<?= $company['company_id'] ?>" id="reject-btn-<?= $company['company_id'] ?>" <?= ($company['status'] === 'suspended' || $company['status']==='inactive') ? 'style="display:none;"' : '' ?> class="update-status rounded-full mt-1 cursor-pointer bg-red-600 px-2 p-1 border border-transparent text-center text-sm text-white transition-all shadow-xs hover:shadow-lg focus:bg-red-700 focus:shadow-none active:bg-red-700 hover:bg-red-700 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-status="suspended">
                             <svg fill="#fff" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" height="24px" width="18px" viewBox="0 0 50 50">
                                 <path d="M25,2C12.317,2,2,12.318,2,25s10.317,23,23,23s23-10.318,23-23S37.683,2,25,2z M7,25c0-4.062,1.371-7.8,3.65-10.815 L35.815,39.35C32.8,41.629,29.062,43,25,43C15.075,43,7,34.925,7,25z M39.35,35.815L14.185,10.65C17.2,8.371,20.938,7,25,7 c9.925,0,18,8.075,18,18C43,29.062,41.629,32.8,39.35,35.815z"></path>
                             </svg>

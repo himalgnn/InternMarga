@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
     
     <div class="container-fluid container mx-auto">
     <?php if (isset($errors['success'])): ?>
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6 mt-4" role="alert">
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-sm relative mb-6 mt-4" role="alert">
                 <strong class="font-bold">Success!</strong>
                 <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
                 <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 pt-[0.35rem] px-3'>
@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
                 </span>
             </div>
         <?php elseif (isset($errors['failure'])): ?>
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6 mt-4" role="alert">
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-sm relative mb-6 mt-4" role="alert">
                 <strong class="font-bold">Error!</strong>
                 <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
                 <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 pt-[0.35rem] px-3'>
@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
 <h2 class="text-left text-2xl my-5">Internship View Page</h2>
         <div class="flex flex-col xl:flex-row gap-6">
             <!-- Left Column -->
-            <div class="xl:w-2/4 w-full">
+            <div class="xl:w-2/4 w-full p-4">
                 <div class="bg-white rounded-lg " style="border: 1px solid black">
                     <div class="px-4 sm:px-[1.875rem] pt-5 sm:pt-6 flex justify-between items-center">
                         <h4 class="text-xl font-semibold capitalize">Overview</h4>
@@ -173,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
                         </form>
 
                         <?php elseif(isset($_SESSION['role']) && $_SESSION['role']==='admin' || $_SESSION['role']==='company'): ?>
-                            <button type="submit" disabled name="apply_internship" class="w-full py-2 px-4 bg-red-600 text-white rounded-md cursor-not-allowed opacity-70">
+                            <button style="cursor:not-allowed" type="submit" name="apply_internship" class="w-full py-2 px-4 bg-red-600 text-white rounded-md opacity-70">
                                 Apply Now
                             </button>
                         <?php else: ?>
@@ -201,8 +201,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
             </div>
 
             <!-- Right Column -->
-            <div class="xl:w-3/4 w-full rounded-lg" style="border: 1px solid black">
-                <div class="bg-white rounded-lg shadow-md">
+            <div class="xl:w-3/4 w-full rounded-lg p-4" style="border: 1px solid black">
+                
                     <!-- Internship Header -->
                     <div class="px-4 sm:px-[1.875rem] py-5 sm:py-6 border-b border-gray-200">
                         <h4 class="text-xl font-semibold capitalize mb-2"><?php echo $data['title'] ?></h4>
@@ -301,11 +301,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['apply_internship'])) 
                     <!-- Action Buttons -->
                     <div class="px-4 sm:px-[1.875rem] py-5 sm:py-6 flex flex-wrap items-center space-x-3">
                         
-                        <a href="javascript:void(0);" onclick="copyUrlAndChange(this)" class="py-2 px-5 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600 transition duration-300 inline-flex items-center">
+                        <button onclick="copyUrlAndChange(this)" class="cursor-pointer py-2 px-5 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600 transition duration-300 inline-flex items-center">
                             Share Internship
-                        </a>
+                        </button>
                     </div>
-                </div>
+
             </div>
         </div>
     </div>

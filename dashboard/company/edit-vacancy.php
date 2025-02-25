@@ -50,6 +50,8 @@ $vacancyData = [
     'numberof_vacancies' => '',
 ];
 $errors = [];
+
+
 $success = false;
 
 // Check if editing (GET method with 'id')
@@ -158,12 +160,14 @@ function validateClosingDate($closingDate) {
 function validateForm($conn, $data) {
     $errors = [];
 
-    // Position Validation
-    if (empty($data['title'])) {
+     // Position Validation
+     if (empty($data['title'])) {
         $errors['title'] = "Position is required";
     } elseif (strlen($data['title']) > 100) {
         $errors['title'] = "Position cannot exceed 100 characters";
-    }
+    }elseif(is_numeric($data["title"])){
+        $errors['title'] = "Position cannot be numeric.";
+    } 
 
     // Description Validation
     if (empty($data['vdescription'])) {
@@ -249,7 +253,7 @@ function sanitizeInput($input) {
 <div class="content-body" style="min-height: 75vh;">
 <div class="container-fluid" style="margin-top: 4.5rem">
         <?php if (isset($errors['success'])): ?>
-                 <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6' role='alert'>
+                 <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-sm relative mb-6' role='alert'>
                      <strong class='font-bold'>Success!</strong>
                      <span class='block sm:inline'>Vacancy edited successfully!</span>
                      <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 py-3'>
@@ -261,7 +265,7 @@ function sanitizeInput($input) {
     <div id="addnewMsg" class="hidden"></div>
     <div class="grid grid-cols-1">
         <div class="w-full">
-            <form class="bg-white rounded-lg" method="post" action="<?php $_SERVER['PHP_SELF']?>">
+            <form class="bg-white rounded-lg border border-gray-200" method="post" action="<?php $_SERVER['PHP_SELF']?>">
                 <div class="p-4 sm:p-7.5 flex-1" >
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="mb-4">
@@ -272,9 +276,10 @@ function sanitizeInput($input) {
                             <input 
                                 value = "<?php echo $companyName; ?>"
                                 disabled
+                                style="cursor:not-allowed"
                                 type="text" 
                                 placeholder="Name" 
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                class="w-full px-4 py-2 border border-gray-300 bg-gray-100 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                         </div>
                         <div class="mb-4">
@@ -287,7 +292,7 @@ function sanitizeInput($input) {
                                 name="title"
                                 type="text" 
                                 placeholder="Position" 
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                             <?php if(isset($errors['title'])): ?>
                                 <p class="text-red-500 text-sm mt-1"><?php echo $errors['title']; ?></p>
@@ -298,7 +303,7 @@ function sanitizeInput($input) {
                                 Internship Category
                                 <span class="text-red-500 text-sm align-super ltr:ml-1 rtl:mr-1">*</span>
                             </label>
-                            <select name="category_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300">
+                            <select name="category_id" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300">
                                 <option>Choose...</option>
                                 <?php foreach($categories as $category): ?>
                                     <?php if($category['category_id'] == $vacancyData['category_id']) :?>
@@ -317,7 +322,7 @@ function sanitizeInput($input) {
                                 Internship Type
                                 <span class="text-red-500 text-sm align-super ltr:ml-1 rtl:mr-1">*</span>
                             </label>
-                            <select name="employment_type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300">
+                            <select name="employment_type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300">
                                 <option>Choose...</option>
 
                                 <option value="Part-Time" <?php echo $vacancyData['employment_type']=='Part-Time'? 'selected':''?>>Part-Time</option>
@@ -338,7 +343,7 @@ function sanitizeInput($input) {
                                 name = "numberof_vacancies" 
                                 type="number" 
                                 placeholder="Vacancies" 
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                             <?php if(isset($errors['numberof_vacancies'])): ?>
                                 <p class="text-red-500 text-sm mt-1"><?php echo $errors['numberof_vacancies']; ?></p>
@@ -356,7 +361,7 @@ function sanitizeInput($input) {
                                     min="<?php echo date('Y-m-d'); ?>"
                                     name = "closing_date"
                                     type="date" 
-                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                                 />
                                 <?php if(isset($errors['closing_date'])): ?>
                                     <p class="text-red-500 text-sm mt-1"><?php echo $errors['closing_date']; ?></p>
@@ -375,7 +380,7 @@ function sanitizeInput($input) {
                                 name = "salary_from"
                                 type="text" 
                                 placeholder="NPR" 
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                             <?php if(isset($errors['salary_from'])): ?>
                                 <p class="text-red-500 text-sm mt-1"><?php echo $errors['salary_from']; ?></p>
@@ -392,7 +397,7 @@ function sanitizeInput($input) {
                                 name = "salary_to"
                                 type="text" 
                                 placeholder="NPR" 
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                             <?php if(isset($errors['salary_to'])): ?>
                                 <p class="text-red-500 text-sm mt-1"><?php echo $errors['salary_to']; ?></p>
@@ -410,7 +415,7 @@ function sanitizeInput($input) {
                                 name="location"
                                 type="text" 
                                 placeholder="Enter the desired location for the internship" 
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                             <?php if(isset($errors['location'])): ?>
                                 <p class="text-red-500 text-sm mt-1"><?php echo $errors['location']; ?></p>
@@ -428,7 +433,7 @@ function sanitizeInput($input) {
                                 name = "requirements"
                                 type="text" 
                                 placeholder="Required Education Level" 
-                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300"
                             >
                             <?php if(isset($errors['requirements'])): ?>
                                 <p class="text-red-500 text-sm mt-1"><?php echo $errors['requirements']; ?></p>
@@ -447,7 +452,7 @@ function sanitizeInput($input) {
                             name = "vdescription"
                             rows="5" 
                             placeholder="Enter Internship description" 
-                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300 resize-y"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-transparent transition duration-300 resize-y"
                         ><?php echo isset($vacancyData['vdescription']) ? $vacancyData['vdescription'] : ''; ?></textarea>
                     </textarea>
                         <?php if(isset($errors['vdescription'])): ?>

@@ -95,7 +95,7 @@ if (isset($_POST['categoryname']) && isset($_POST['categorydescription'])) {
      
 
 <?php if (isset($errors['success'])): ?>
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-sm relative mb-6" role="alert">
         <strong class="font-bold">Success!</strong>
         <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
         <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 pt-[0.35rem] px-3'>
@@ -103,7 +103,7 @@ if (isset($_POST['categoryname']) && isset($_POST['categorydescription'])) {
                 </span>
     </div>
 <?php elseif (isset($errors['failure'])): ?>
-    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6" role="alert">
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-sm relative mb-6" role="alert">
         <strong class="font-bold">Error!</strong>   
         <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
         <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 pt-[0.35rem] px-3'>
@@ -121,14 +121,14 @@ if (isset($_POST['categoryname']) && isset($_POST['categorydescription'])) {
                     <div class="flex flex-wrap -mx-3 mb-6">
                         <div class="w-full md:w-full px-3 mb-6">
                             <label class="py-4 block uppercase tracking-wide text-gray-700 text-sm font-bold mb-2" htmlFor="category_name">Category Details</label>
-                            <input class="appearance-none block w-full bg-white text-gray-900 font-medium border border-gray-400 rounded-lg py-3 px-3 leading-tight focus:outline-none focus:border-[#98c01d]" type="text" id="categoryname" name="categoryname" placeholder="Category Name" required />
+                            <input class="appearance-none block w-full bg-white text-gray-900 font-medium border border-gray-400 rounded-lg py-3 px-3 leading-tight focus:outline-hidden focus:border-[#98c01d]" type="text" id="categoryname" name="categoryname" placeholder="Category Name" required />
                         </div>
                         <div class="w-full px-3 mb-6">
-                            <textarea textarea rows="4" class="appearance-none block w-full bg-white text-gray-900 font-medium border border-gray-400 rounded-lg py-3 px-3 leading-tight focus:outline-none focus:border-[#98c01d]"  type="text" id="categorydescription" name="categorydescription" required  placeholder="Category Description"></textarea>
+                            <textarea textarea rows="4" class="appearance-none block w-full bg-white text-gray-900 font-medium border border-gray-400 rounded-lg py-3 px-3 leading-tight focus:outline-hidden focus:border-[#98c01d]"  type="text" id="categorydescription" name="categorydescription" required  placeholder="Category Description"></textarea>
                         </div>                        
                         
                         <div class="w-full md:w-full px-3 mb-6">
-                            <button id="categorysubmitbtn" class="appearance-none block w-full bg-green-700 text-gray-100 font-bold border border-gray-200 rounded-lg py-3 px-3 leading-tight hover:bg-green-600 focus:outline-none focus:bg-white focus:border-gray-500"
+                            <button id="categorysubmitbtn" class="cursor-pointer appearance-none block w-full bg-green-700 text-gray-100 font-bold border border-gray-200 rounded-lg py-3 px-3 leading-tight hover:bg-green-600 focus:outline-hidden focus:bg-white focus:border-gray-500"
                             >Add a New Category</button>
                         </div>
                         
@@ -136,7 +136,7 @@ if (isset($_POST['categoryname']) && isset($_POST['categorydescription'])) {
                     </div>
                 </form>
             </div>
-            <div class="w-full lg:w-2/3 m-1 text-lg rounded-md border ">
+            <div class="w-full lg:w-2/3 m-1 text-lg rounded-md border border-gray-200">
                 <div class="overflow-x-auto rounded-lg p-3">
                 <table class="table-auto w-full text-center">
     <thead class="text-sm font-semibold uppercase text-gray-800 bg-gray-50 mx-auto">

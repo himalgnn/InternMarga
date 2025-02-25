@@ -24,7 +24,7 @@ $data = [];
 if (mysqli_num_rows($result) > 0){
     while ($row = mysqli_fetch_assoc($result)) {
         $data = $row;
-        echo "<script>console.log('Internship details: '+ '$data')</script>";
+        // echo "<script>console.log('Internship details: '+ '$data')</script>";
     }
 }else{
     echo "<script>window.location.href='/internmarga/dashboard/admin/monitor-vacancies'</script>";
@@ -34,7 +34,7 @@ if (mysqli_num_rows($result) > 0){
 ?>
 
 <div class="content-body" style="min-height: 75vh;">
-    <div class="container-fluid" style="margin-top: 3rem">
+    <div class="container-fluid" style="margin-top: 5rem">
         <?php #echo '<h4 class="my-5 text-center">Welcome company to your intership applications page</h4>';
     
         ?>

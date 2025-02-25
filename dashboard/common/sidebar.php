@@ -207,6 +207,15 @@ include '../../common/conn.php';
                     </a>
                 </li>
 
+                <li class="' . (($_SERVER['REQUEST_URI'] == "/internmarga/dashboard/company/internship-results") ? "mm-active" : "") . '"> 
+                    <a class="has-arrow flex gap-4" href="/internmarga/dashboard/company/internship-results" aria-expanded="false">
+                        <svg class="h-5 w-5 inline-block icon-results">
+                            <use xlink:href="#icon-results"></use>
+                        </svg>
+                        <span class="nav-text">Internship Results</span>
+                    </a>
+                </li>
+
                 ';
             }   
             ?>

@@ -29,7 +29,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2024 InternMarga. All Rights Reserved HJ.</span>
+            <span>© 2025 InternMarga. All Rights Reserved. HJ</span>
         </div>
     </div>
 </footer>

@@ -243,8 +243,6 @@ if (isset($_SESSION['role'])) {
 
 		h1,
 		.h1,
-		h2,
-		.h2,
 		h3,
 		.h3,
 		h4,
@@ -486,7 +484,7 @@ if (isset($_SESSION['role'])) {
 						<!-- <div class="nav-item flex items-center">
 							<form action="index.html">
 								<div class="input-group ml-8 search-area input-group search-area flex flex-wrap items-stretch relative max-xl:hidden ltr:ml-28 rtl:mr-28">
-									<input type="text" class="bg-gray-100 form-control py-1.5 px-5 h-[2.813rem] text-sm placeholder-ph text-ph outline-none w-[1%] flex-auto rounded-s-lg rounded-e-none" placeholder="Search">
+									<input type="text" class="bg-gray-100 form-control py-1.5 px-5 h-[2.813rem] text-sm placeholder-ph text-ph outline-hidden w-[1%] flex-auto rounded-s-lg rounded-e-none" placeholder="Search">
 									<span class="bg-gray-100 input-group-text min-w-[3.125rem] justify-center flex items-center text-sm py-[.4rem] px-3 leading-[1.5] text-center rounded-e-lg"><button type="submit" class="btn scale-[1.4]"><svg class="icon icon-search">
 												<use xlink:href="#icon-search"></use>
 											</svg></button></span>
@@ -511,9 +509,9 @@ if (isset($_SESSION['role'])) {
 									</span>
 								<?php endif; ?>
 								</a>
-							<div style="width: 400px" class="nav-notifications border bg-white absolute z-[999999999] shadow-[0_0_37px_rgba(8,21,66,0.05)] min-w-[310px] pb-4 mt-0.5 top-full sm:right-0 max-sm:right-0 max-sm:translate-x-[20%] max-lg: translate-y-[-20%] rounded-lg bg-card" x-transition.duration.100ms="" x-show.transition.origin.top.right="open">
+							<div style="width: 400px" class="nav-notifications border border-gray-300 bg-white absolute z-[999999999] shadow-[0_0_37px_rgba(8,21,66,0.05)] min-w-[310px] pb-4 mt-0.5 top-[200%] sm:right-0 max-sm:right-0 max-sm:translate-x-[20%] max-lg: translate-y-[-20%] rounded-lg bg-card" x-transition.duration.100ms="" x-show.transition.origin.top.right="open">
 								<!--mark as read btn  -->
-								<div class="notificationstopbar w-full flex justify-between items-center border-b border-border p-3 px-4">
+								<div class="notificationstopbar w-full flex justify-between items-center border-b border-border border-gray-300 p-3 px-4">
 									<a class="text-left font-extrabold">Notifications</a>
 									<a class="text-right font-semibold cursor-pointer text-gray-500 hover:text-black duration-500" id="mark-notifications" data-id="<?php echo $id?>" data-status="read">Mark all as Read</a>
 									<?php 
@@ -554,7 +552,7 @@ if (isset($_SESSION['role'])) {
 										
 									<?php if (!empty($notifications) && is_array($notifications)) : ?>
 										<?php foreach ($notifications as $notification) : ?>
-											<li class="<?php echo $notification['status']=='unread'?'bg-teal-50':'' ?> notificationLi rounded-lg p-2 mb-3 border-b border-border">
+											<li class="<?php echo $notification['status']=='unread'?'bg-teal-50':'' ?> notificationLi rounded-lg p-2 mb-3 border-b border-border border-gray-300">
 												<div class="timeline-panel flex items-center gap-3 justify-center ">
 													<div class="media flex items-center justify-center size-[45px] rounded-xl text-lg text-center overflow-hidden font-bold ltr:mr-2 rtl:ml-2 mr-2">
 														<img alt="image" width="50" src="/internmarga/assets/img/internmarga-logo-small.png">
@@ -635,7 +633,7 @@ if (isset($_SESSION['role'])) {
 
 									</ul>
 								</div>
-								<a class="dropdown-item text-[15px] pt-[10px] px-[20px] text-center block border-t border-border text-primary text-red-700" href="/internmarga/dashboard/<?php echo $_SESSION['role'] ?>/notifications">See previous notifications ➜</a>
+								<a class="dropdown-item text-[15px] pt-[10px] px-[20px] text-center block border-t border-gray-300  border-border text-primary text-red-700" href="/internmarga/dashboard/<?php echo $_SESSION['role'] ?>/notifications">See all notifications ➜</a>
 							</div>
 						</li>
 						<li class="nav-item flex items-center h-full relative ltr:sm:pl-4 ltr:pl-[.4rem] rtl:sm:pr-4 rtl:pr-[.4rem] notification_dropdown">

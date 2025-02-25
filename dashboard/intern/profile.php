@@ -20,6 +20,7 @@ function sanitizeInput($input) {
     $input = trim($input);
     $input = stripslashes($input);
     $input = htmlspecialchars($input);
+    $input = preg_replace('!\s+!', ' ', $input);
     return $input;
 }
 
@@ -140,12 +141,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Validate education
-    $education = sanitizeInput($_POST['education'] ?? '');
-    if (empty($education)) {
+    $education = $_POST['education'] ?? '';
+    if ($education == "[]") {
         $errors['education'] = "Education is required.";
-    } elseif (strlen($education) < 10) {
-        $errors['education'] = "Education details must be at least 10 characters long.";
-    }
+    } 
 
     // Validate skills
     $skills = sanitizeInput($_POST['skills'] ?? '');
@@ -255,6 +254,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Execute the main update
         if ($stmt->execute()) {
             $successMessage = "Profile Updated Successfully! You can apply for internships once verified by admin.";
+            // echo "<script>window.location.href = window.location.href;</script>";
         } else {
             $errors['database'] = "Database error: " . $stmt->error;
         }
@@ -267,7 +267,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="container-fluid">
         <section class="max-w-[80rem] p-5 mx-auto">
             <?php if (isset($successMessage)): ?>
-                <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6' role='alert'>
+                <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-sm relative mb-6' role='alert'>
                     <strong class='font-bold'>Success!</strong>
                     <span class='block sm:inline'><?= htmlspecialchars($successMessage) ?></span>
                     <span onclick='this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 py-3 cursor-pointer'>
@@ -278,8 +278,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </span>
                 </div>
             <?php endif; ?>
+            <div class="flex items-center space-x-2">
+                <h1 class="text-xl font-bold capitalize">Complete your profile</h1>
+                <p class="text-sm font-medium text-red-600">All fields are required</p>
+            </div>
 
-            <form action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post" name="profileForm" enctype="multipart/form-data" class="bg-white rounded px-8 pt-6 pb-8 mb-4">
+            <form action="<?= htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post" name="profileForm" enctype="multipart/form-data" class="bg-white rounded-sm px-8 pt-6 pb-8 mb-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Intern Name -->
                     <div>
@@ -287,7 +291,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             Intern Name
                         </label>
                         <input name="Internname" id="Internname" type="text"
-                            class="shadow appearance-none border <?= isset($errors['Internname']) ? 'border-red-500' : 'border-gray-300' ?> rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                            class="shadow-sm appearance-none border <?= isset($errors['Internname']) ? 'border-red-500' : 'border-gray-600' ?> rounded-sm w-full py-2 px-3 text-gray-700 leading-tight focus:outline-hidden focus:shadow-outline"
                             value="<?= htmlspecialchars($profileData['Internname'] ?? '') ?>"
                             placeholder="Enter your full name">
                         <?php if (isset($errors['Internname'])): ?>
@@ -301,7 +305,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             Email Address
                         </label>
                         <input name="email" id="emailAddress" type="email"
-                            class="shadow appearance-none border border-gray-300 rounded w-full py-2 px-3 text-gray-700 bg-gray-200 leading-tight cursor-not-allowed"
+                            class="shadow-sm appearance-none border border-gray-600 rounded-sm w-full py-2 px-3 text-gray-700 bg-gray-200 leading-tight cursor-not-allowed"
                             value="<?= htmlspecialchars($profileData['email'] ?? '') ?>"
                             disabled>
                     </div>
@@ -312,7 +316,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             Phone Number
                         </label>
                         <input name="phone" id="phone" type="tel"
-                            class="shadow appearance-none border <?= isset($errors['phone']) ? 'border-red-500' : 'border-gray-300' ?> rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                            class="shadow-sm appearance-none border <?= isset($errors['phone']) ? 'border-red-500' : 'border-gray-600' ?> rounded-sm w-full py-2 px-3 text-gray-700 leading-tight focus:outline-hidden focus:shadow-outline"
                             value="<?= htmlspecialchars($profileData['phone'] ?? '') ?>"
                             placeholder="10 digit phone number">
                         <?php if (isset($errors['phone'])): ?>
@@ -326,7 +330,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             Address
                         </label>
                         <input name="address" id="address" type="text"
-                            class="shadow appearance-none border <?= isset($errors['address']) ? 'border-red-500' : 'border-gray-300' ?> rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                            class="shadow-sm appearance-none border <?= isset($errors['address']) ? 'border-red-500' : 'border-gray-600' ?> rounded-sm w-full py-2 px-3 text-gray-700 leading-tight focus:outline-hidden focus:shadow-outline"
                             value="<?= htmlspecialchars($profileData['address'] ?? '') ?>"
                             placeholder="Your current address">
                         <?php if (isset($errors['address'])): ?>
@@ -334,36 +338,322 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <?php endif; ?>
                     </div>
 
-                    <!-- Education Details -->
+                  <!-- Education Details -->
                     <div>
-                        <label class="block text-gray-700 text-sm font-bold mb-2" for="education">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">
                             Education Details
                         </label>
-                        <textarea name="education" id="education"
-                            class="shadow appearance-none border <?= isset($errors['education']) ? 'border-red-500' : 'border-gray-300' ?> rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-32"
-                            placeholder="Provide details about your education"><?= htmlspecialchars($profileData['education'] ?? '') ?></textarea>
+
+                        <!-- Button to Add Education -->
+                        <button type="button" id="addEducationBtn"
+                            class="bg-blue-500 text-sm text-white px-3  py-2 rounded-md shadow-md hover:bg-blue-600 transition-colors">
+                            + Add Education
+                        </button>
+
+                        <!-- Education Display Section -->
+                        <div id="educationList" class="mt-4 space-y-4"></div>
+
+                        <!-- Hidden Input for Storing JSON Data -->
+                        <input type="hidden" name="education" id="educationData" value='<?= htmlspecialchars($profileData['education'] ?? '[]') ?>'>
+
                         <?php if (isset($errors['education'])): ?>
                             <p class="text-red-500 text-xs italic"><?= htmlspecialchars($errors['education']) ?></p>
                         <?php endif; ?>
                     </div>
 
+                    <!-- Popup Modal for Adding/Editing Education -->
+                    <div id="educationModal" class="fixed inset-0 bg-gray-600/50 flex justify-center items-center hidden z-50">
+                        <div class="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
+                            <div class="flex justify-between items-center mb-4">
+                                <h2 id="modalTitle" class="text-xl font-bold text-gray-800">Add Education</h2>
+                                <button type="button" id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div id="educationForm">
+                                <div class="mb-4">
+                                    <label for="instituteName" class="block text-gray-700 text-sm font-bold mb-2">Institute Name</label>
+                                    <input type="text" id="instituteName" class="w-full border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <p id="instituteError" class="text-red-500 text-xs mt-1 hidden">Institute name is required</p>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="degree" class="block text-gray-700 text-sm font-bold mb-2">Degree</label>
+                                    <input type="text" id="degree" class="w-full border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <p id="degreeError" class="text-red-500 text-xs mt-1 hidden">Degree is required</p>
+                                </div>
+
+                                <div class="mb-6">
+                                    <label for="year" class="block text-gray-700 text-sm font-bold mb-2">Year</label>
+                                    <input type="text" id="year" class="w-full border border-gray-300 px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                        placeholder="e.g., 2020-2025" pattern="\d{4}(-\d{4})?" title="Enter year or year range (e.g., 2020 or 2020-2025)">
+                                    <p id="yearError" class="text-red-500 text-xs mt-1 hidden">Valid year is required (e.g., 2020 or 2020-2025)</p>
+                                </div>
+
+                                <div class="flex justify-end space-x-3">
+                                    <button type="button" id="cancelModalBtn" class="bg-gray-400 text-white px-4 py-2 rounded-md hover:bg-gray-500 transition-colors">Cancel</button>
+                                    <button type="button" id="saveEducationBtn" class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 transition-colors">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const addEducationBtn = document.getElementById("addEducationBtn");
+                        const educationList = document.getElementById("educationList");
+                        const educationData = document.getElementById("educationData");
+
+                        // Modal Elements
+                        const educationModal = document.getElementById("educationModal");
+                        const modalTitle = document.getElementById("modalTitle");
+                        const instituteName = document.getElementById("instituteName");
+                        const degree = document.getElementById("degree");
+                        const year = document.getElementById("year");
+                        const saveEducationBtn = document.getElementById("saveEducationBtn");
+                        const cancelModalBtn = document.getElementById("cancelModalBtn");
+                        const closeModalBtn = document.getElementById("closeModalBtn");
+                        
+                        // Error Elements
+                        const instituteError = document.getElementById("instituteError");
+                        const degreeError = document.getElementById("degreeError");
+                        const yearError = document.getElementById("yearError");
+
+                        let educationArray = JSON.parse(educationData.value || "");
+                        let editIndex = null; // Tracks the index being edited
+
+                        function renderEducationList() {
+                            educationList.innerHTML = "";
+                            if (educationArray.length === 0) {
+                                educationList.innerHTML = "<p class='text-gray-500 text-sm'>No education details added yet.</p>";
+
+                            }
+                            educationArray.forEach((edu, index) => {
+                                let div = document.createElement("div");
+                                div.className = "bg-gray-100 p-4 rounded-lg shadow-sm flex justify-between items-center";
+                                div.innerHTML = `
+                                    <div class="flex-1">
+                                        <p class="font-bold text-gray-800">${escapeHTML(edu.degree)} (${escapeHTML(edu.year)})</p>
+                                        <p class="text-sm text-gray-600">${escapeHTML(edu.institute)}</p>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button type="button" class="edit-btn bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600 transition-colors" data-index="${index}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                            </svg>
+                                            Edit
+                                        </button>
+                                        <button type="button" class="delete-btn bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition-colors" data-index="${index}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                            Delete
+                                        </button>
+                                    </div>
+                                `;
+                                educationList.appendChild(div);
+                            });
+
+                            // Attach event listeners to edit and delete buttons
+                            document.querySelectorAll('.edit-btn').forEach(btn => {
+                                btn.addEventListener('click', function() {
+                                    editEducation(parseInt(this.getAttribute('data-index')));
+                                });
+                            });
+
+                            document.querySelectorAll('.delete-btn').forEach(btn => {
+                                btn.addEventListener('click', function() {
+                                    removeEducation(parseInt(this.getAttribute('data-index')));
+                                });
+                            });
+
+                            // Update hidden input with JSON data
+                            educationData.value = JSON.stringify(educationArray);
+                        }
+
+                        function escapeHTML(str) {
+                            return str
+                                .replace(/&/g, '&amp;')
+                                .replace(/</g, '&lt;')
+                                .replace(/>/g, '&gt;')
+                                .replace(/"/g, '&quot;')
+                                .replace(/'/g, '&#039;');
+                        }
+
+                        function validateForm() {
+                            let isValid = true;
+                            
+                            // Reset errors
+                            instituteError.classList.add('hidden');
+                            degreeError.classList.add('hidden');
+                            yearError.classList.add('hidden');
+                            
+                            // Validate institute name
+                            if (!instituteName.value.trim()) {
+                                instituteError.classList.remove('hidden');
+                                isValid = false;
+                            }
+                            
+                            // Validate degree
+                            if (!degree.value.trim()) {
+                                degreeError.classList.remove('hidden');
+                                isValid = false;
+                            }
+                            
+                            // Validate year (basic format validation)
+                            const yearPattern = /^\d{4}(-\d{4})?$/;
+                            if (!year.value.trim() || !yearPattern.test(year.value.trim())) {
+                                yearError.classList.remove('hidden');
+                                isValid = false;
+                            }
+                            
+                            return isValid;
+                        }
+
+                        function openModal(edit = false) {
+                            educationModal.classList.remove("hidden");
+                            modalTitle.textContent = edit ? "Edit Education" : "Add Education";
+                            setTimeout(() => instituteName.focus(), 100);
+                        }
+
+                        function closeModal() {
+                            educationModal.classList.add("hidden");
+                            resetForm();
+                        }
+
+                        function resetForm() {
+                            instituteName.value = "";
+                            degree.value = "";
+                            year.value = "";
+                            editIndex = null;
+                            
+                            // Hide all error messages
+                            instituteError.classList.add('hidden');
+                            degreeError.classList.add('hidden');
+                            yearError.classList.add('hidden');
+                        }
+
+                        function editEducation(index) {
+                            editIndex = index;
+                            instituteName.value = educationArray[index].institute;
+                            degree.value = educationArray[index].degree;
+                            year.value = educationArray[index].year;
+                            openModal(true);
+                        }
+
+                        function removeEducation(index) {
+                            if (confirm("Are you sure you want to remove this education?")) {
+                                educationArray.splice(index, 1);
+                                renderEducationList();
+                            }
+                        }
+
+                        // Event Listeners
+                        addEducationBtn.addEventListener("click", function () {
+                            openModal();
+                        });
+
+                        saveEducationBtn.addEventListener("click", function () {
+                            if (!validateForm()) {
+                                return;
+                            }
+
+                            const newEducation = {
+                                institute: instituteName.value.trim(),
+                                degree: degree.value.trim(),
+                                year: year.value.trim()
+                            };
+
+                            if (editIndex !== null) {
+                                // Edit existing record
+                                educationArray[editIndex] = newEducation;
+                            } else {
+                                // Add new record
+                                educationArray.push(newEducation);
+                            }
+
+                            closeModal();
+                            renderEducationList();
+                        });
+
+                        cancelModalBtn.addEventListener("click", closeModal);
+                        closeModalBtn.addEventListener("click", closeModal);
+
+                        // Close modal when clicking outside
+                        educationModal.addEventListener("click", function (e) {
+                            if (e.target === educationModal) {
+                                closeModal();
+                            }
+                        });
+
+                        // Keyboard accessibility - close on escape
+                        document.addEventListener("keydown", function (e) {
+                            if (e.key === "Escape" && !educationModal.classList.contains("hidden")) {
+                                closeModal();
+                            }
+                        });
+
+                        // Initialize list with existing data
+                        renderEducationList();
+                    });
+                    </script>
+
                     <!-- Skills -->
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2" for="skills">
-                            Skills
+                            Skills (Comma Separated Values)
                         </label>
                         <textarea name="skills" id="skills"
-                            class="shadow appearance-none border <?= isset($errors['skills']) ? 'border-red-500' : 'border-gray-300' ?> rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-32"
+                            class="shadow-sm appearance-none border <?= isset($errors['skills']) ? 'border-red-500' : 'border-gray-600' ?> rounded-sm w-full py-2 px-3 text-gray-700 leading-tight focus:outline-hidden focus:shadow-outline h-32"
                             placeholder="List your skills"><?= htmlspecialchars($profileData['skills'] ?? '') ?></textarea>
+                        
                         <?php if (isset($errors['skills'])): ?>
                             <p class="text-red-500 text-xs italic"><?= htmlspecialchars($errors['skills']) ?></p>
                         <?php endif; ?>
+
+                        <!-- Skill Tags Display -->
+                        <div id="skillTags" class="mt-2 flex flex-wrap gap-2"></div>
                     </div>
+
+                    <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        const skillsInput = document.getElementById("skills");
+                        const skillTags = document.getElementById("skillTags");
+
+                        function updateSkillsDisplay() {
+                            // Clear previous skill tags
+                            skillTags.innerHTML = "";
+
+                            // Get the skills, split by comma, and trim spaces
+                            const skills = skillsInput.value.split(",").map(skill => skill.trim()).filter(skill => skill !== "");
+
+                            // Create button-like elements for each skill
+                            skills.forEach(skill => {
+                                let skillElement = document.createElement("span");
+                                skillElement.textContent = skill;
+                                skillElement.className = "bg-red-500 text-white px-3 py-1 rounded-full text-sm shadow-md";
+                                skillTags.appendChild(skillElement);
+                            });
+                        }
+
+                        // Update skill tags when the textarea content changes
+                        skillsInput.addEventListener("input", updateSkillsDisplay);
+
+                        // Initialize display with prefilled values
+                        updateSkillsDisplay();
+                    });
+                    </script>
+
 
                     <!-- Resume Upload -->
                     <div>
                         <label class="block text-gray-700 text-sm font-bold mb-2">
-                            Upload Resume
+                            Upload Resume <?php if (!empty($profileData['resume'])): ?>
+                                <a href="<?= htmlspecialchars($profileData['resume']) ?>" target="_blank" class="text-blue-500">(View your Uploaded Resume)</a>
+                            <?php endif; ?>
                         </label>
                         <input type="file" name="resume" 
                             class="w-full text-sm text-gray-500 
@@ -372,7 +662,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             file:text-sm file:font-semibold
                             file:bg-gray-50 file:text-gray-700
                             hover:file:bg-gray-100 
-                            <?= isset($errors['resume']) ? 'border-red-500' : 'border-gray-300' ?>"
+                            <?= isset($errors['resume']) ? 'border-red-500' : 'border-gray-600' ?>"
                             accept=".pdf,.jpg,.jpeg,.png"/>
                         <p class="text-xs text-gray-500 mt-1">PDF, JPG, PNG (Max 5MB)</p>
                         <?php if (isset($errors['resume'])): ?>
@@ -401,7 +691,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     file:text-sm file:font-semibold
                                     file:bg-gray-50 file:text-gray-700
                                     hover:file:bg-gray-100
-                                    <?= isset($errors['photo']) ? 'border-red-500' : 'border-gray-300' ?>"
+                                    <?= isset($errors['photo']) ? 'border-red-500' : 'border-gray-600' ?>"
                                     onchange="document.getElementById('preview-image').src = window.URL.createObjectURL(this.files[0])"/>
                             </label>
                         </div>
@@ -415,7 +705,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <!-- Submit Button -->
                 <div class="flex items-center justify-start mt-6">
                     <button type="submit" 
-                        class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-6 rounded focus:outline-none focus:shadow-outline">
+                        class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-sm focus:outline-hidden focus:shadow-outline">
                         Submit Profile
                     </button>
                 </div>
@@ -423,6 +713,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </section>
     </div>
 </div>
+
+
 <?php require '../common/footer.php'; ?>
 
 

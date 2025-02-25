@@ -20,10 +20,12 @@ if ($conn->connect_error) {
 $sql = "
     SELECT 
         COUNT(*) AS total_count,
-        SUM(CASE WHEN astatus = 'Selected' THEN 1 ELSE 0 END) AS selected_count,
-        SUM(CASE WHEN astatus = 'Not Selected' THEN 1 ELSE 0 END) AS rejected_count
-    FROM applications
-    WHERE user_id = $id
+        SUM(CASE WHEN a.astatus = 'Selected' AND v.status='Active' THEN 1 ELSE 0 END) AS selected_count,
+        SUM(CASE WHEN a.astatus = 'Not Selected' AND v.status='Active' THEN 1 ELSE 0 END) AS rejected_count
+    FROM applications a
+    JOIN vacancies v
+    ON a.internship_id = v.id
+    WHERE a.user_id = $id
 ";
 $result = $conn->query($sql);
 if ($result->num_rows > 0) {
@@ -84,10 +86,10 @@ while ($row = $result->fetch_assoc()) {
         $intern = $result->fetch_assoc();
 
         if (!$intern || empty($intern["profileImage"]) || empty($intern["iname"]) || empty($intern["phone"]) || 
-            empty($intern["address"]) || empty($intern["education"]) || empty($intern["skills"]) || empty($intern["resume"]) || $intern['user_status'] == 'inactive') {
+            empty($intern["address"]) || empty($intern["education"]) || ($intern["education"]=="[]") || empty($intern["skills"]) || empty($intern["resume"]) || $intern['user_status'] == 'inactive') {
             // Show the message to complete the profile
             echo '
-            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-sm border-red-500">
+            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-xs border-red-500">
                 <svg viewBox="0 0 24 24" class="w-8 h-8 text-red-500 stroke-current" fill="none"
                     xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -102,7 +104,7 @@ while ($row = $result->fetch_assoc()) {
         } elseif($intern['user_status'] == 'pending') {
             // Show the message to complete the profile
             echo '
-            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-sm border-yellow-500">
+            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-xs border-yellow-500">
                 <svg viewBox="0 0 24 24" class="w-8 h-8 text-yellow-500 stroke-current" 
                     xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 8V12V8ZM12 16H12.01H12ZM21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
@@ -118,7 +120,7 @@ while ($row = $result->fetch_assoc()) {
         elseif($intern['user_status'] == 'suspended') {
             // Show the message to complete the profile
             echo '
-            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-sm border-red-500">
+            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-xs border-red-500">
                 <svg viewBox="0 0 24 24" class="w-8 h-8 text-red-500 stroke-current" 
                     xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 8V12V8ZM12 16H12.01H12ZM21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
@@ -133,7 +135,7 @@ while ($row = $result->fetch_assoc()) {
         }else {
             // Show the welcome message
             echo '
-            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-sm border-green-700">
+            <div class="flex bg-white items-center px-6 py-4 text-sm border-t-2 rounded-b shadow-xs border-green-700">
                 <svg height="30px" width="24px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
                     viewBox="0 0 344.963 344.963" xml:space="preserve">
                 <g>
@@ -165,10 +167,10 @@ while ($row = $result->fetch_assoc()) {
 
                     <a href="vacancies">
                         <div
-                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-blue-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-blue-700 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                             <div class="flex flex-col justify-center h-full">
                                 <h2 class="text-6xl text-white"><?php echo $total_count ?></h2>
-                                <span class="mt-2 text-white">Internships Applied</span>
+                                <span class="mt-2 text-white">Internships Applied Till</span>
                             </div>
                         </div>
                     </a>
@@ -177,7 +179,7 @@ while ($row = $result->fetch_assoc()) {
 
                     <a href="vacancies">
                         <div
-                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-green-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-green-700 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                             <div class="flex flex-col justify-center h-full">
                                 <h2 class="text-6xl text-white"><?php echo $selected_count ?></h2>
                                 <span class="mt-2 text-white">Selected Internships</span>
@@ -189,7 +191,7 @@ while ($row = $result->fetch_assoc()) {
 
                     <a href="vacancies">
                         <div
-                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-red-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                            class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-red-700 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                             <div class="flex flex-col justify-center h-full">
                                 <h2 class="text-6xl text-white"><?php echo $rejected_count ?></h2>
                                 <span class="mt-2 text-white">Internships Rejected</span>

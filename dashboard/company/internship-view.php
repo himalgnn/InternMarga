@@ -82,10 +82,16 @@ if (mysqli_num_rows($result) > 0){
                         </ul>
                     </div>
                     <div class="px-4 sm:px-[1.875rem] pb-5 sm:pb-6">
-                        <div class="flex space-x-3">
+                        <div class="flex space-x-3 text-center">
                             <?php if($data['user_status'] == 'active'): ?>
-                            <a disabled href="/internmarga/dashboard/company/edit-vacancy?id=<?php echo $internshipId?>" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+                            <a disabled href="/internmarga/dashboard/company/internship-application?id=<?php echo $internshipId?>" class="w-full py-2 px-4 bg-blue-800 text-white rounded-lg text-sm font-medium hover:bg-blue-900 transition duration-300 flex items-center justify-center">
+                                View Applications
+                            </a>
+                            <a disabled href="/internmarga/dashboard/company/edit-vacancy?id=<?php echo $internshipId?>" class="w-full py-2 px-4 bg-green-700 text-white rounded-lg text-sm font-medium hover:bg-green-800 transition duration-300 flex items-center justify-center">
                                 Edit Vacancy
+                            </a>
+                            <a disabled href="/internmarga/dashboard/company/delete-vacancy?id=<?php echo $internshipId?>" class="w-full py-2 px-4 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition duration-300 flex items-center justify-center">
+                                Delete Vacancy
                             </a>
                            <?php endif;?>
                         </div>

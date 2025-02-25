@@ -48,7 +48,7 @@ if ($result->num_rows > 0) {
 
                         <a href="monitor-interns">
                             <div
-                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-blue-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-blue-700 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                                 <div class="flex flex-col justify-center h-full">
                                     <h2 class="text-6xl text-white"><?php echo $intern_count ?></h2>
                                     <span class="mt-2 text-white">Interns</span>
@@ -60,7 +60,7 @@ if ($result->num_rows > 0) {
 
                         <a href="monitor-companies">
                             <div
-                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-green-700 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-green-700 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                                 <div class="flex flex-col justify-center h-full">
                                     <h2 class="text-6xl text-white"><?php echo $company_count ?></h2>
                                     <span class="mt-2 text-white">Companies </span>
@@ -72,7 +72,7 @@ if ($result->num_rows > 0) {
 
                         <a href="monitor-vacancies">
                             <div
-                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-yellow-600 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-yellow-600 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                                 <div class="flex flex-col justify-center h-full">
                                     <h2 class="text-6xl text-white"><?php echo $vacancy_count ?></h2>
                                     <span class="mt-2 text-white">Vacancies</span>
@@ -83,7 +83,7 @@ if ($result->num_rows > 0) {
                     <div class="w-full max-w-xs text-center">
                         <a href="internship-applications">
                             <div
-                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-purple-600 border-4 border-white-200 light:bg-gray-900 light:border-gray-600">
+                                class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-purple-600 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                                 <div class="flex flex-col justify-center h-full">
                                     <h2 class="text-6xl text-white"><?php echo $category_count ?></h2>
                                     <span class="mt-2 text-white">Categories</span>

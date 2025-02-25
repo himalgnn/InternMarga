@@ -122,7 +122,7 @@ if (isset($_GET["search_query"]) && !empty(trim($_GET["search_query"]))) {
                         <input 
                             name="search_query" 
                             type="text" 
-                            class="flex-grow py-2 px-10 h-11 text-gray-800 outline-none border rounded-l-full" 
+                            class="flex-grow py-2 px-10 h-11 text-gray-800 outline-hidden border rounded-l-full" 
                             placeholder="Search internships by title, company, location, or description..." 
                             autocomplete="off" 
                             style="border-top-left-radius: 9999px;border-bottom-left-radius: 9999px;padding-left: 20px" 
@@ -153,7 +153,7 @@ if (isset($_GET["search_query"]) && !empty(trim($_GET["search_query"]))) {
             <div class="px-10 pt-10">
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
                     <?php foreach ($data as $row): ?>
-                        <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300" style="border: 1px solid #e0e0e0;">
+                        <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow-sm duration-300" style="border: 1px solid #e0e0e0;">
                             <div class="p-4 sm:p-7.5 text-center">
                                 <div class="w-14 h-14 mx-auto mb-4">
                                     <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71 71">

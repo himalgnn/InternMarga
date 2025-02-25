@@ -27,33 +27,33 @@ if (isset($_SESSION['email'])) {
                 $internshipViewPage = "/internmarga/internship-view";
                 // Determine redirection based on user role
                 if ($row['role'] == 'intern') {
-                        $internshipid = $_GET['internship-view-id'];
-                        if(isset($internshipid) && !empty($internshipid)){
-                            header("Location: /internmarga/internship-view?id=" . $internshipid);
-                            exit();
-                        }else{
-                            header("Location: /internmarga/dashboard/intern");
-                            exit();
-                        }
+                    $internshipid = $_GET['internship-view-id'];
+                    if (isset($internshipid) && !empty($internshipid)) {
+                        header("Location: /internmarga/internship-view?id=" . $internshipid);
+                        exit();
+                    } else {
+                        header("Location: /internmarga/dashboard/intern");
+                        exit();
+                    }
                 } else if ($row['role'] == 'company') {
-                        $internshipid = $_GET['internship-view-id'];
-                        if(isset($internshipid) && !empty($internshipid)){
-                            header("Location: /internmarga/internship-view?id=" . $internshipid);
-                            exit();
-                        }else{
-                            header("Location: /internmarga/dashboard/company");
-                            exit();
-                        }
+                    $internshipid = $_GET['internship-view-id'];
+                    if (isset($internshipid) && !empty($internshipid)) {
+                        header("Location: /internmarga/internship-view?id=" . $internshipid);
+                        exit();
+                    } else {
+                        header("Location: /internmarga/dashboard/company");
+                        exit();
+                    }
                 } else if ($row['role'] == 'admin') {
-                        $internshipid = $_GET['internship-view-id'];
-                        if(isset($internshipid) && !empty($internshipid)){
-                            header("Location: /internmarga/internship-view?id=" . $internshipid);
-                            exit();
-                        }else{
-                            header("Location: /internmarga/dashboard/admin");
-                            exit();
-                        }
-                   
+                    $internshipid = $_GET['internship-view-id'];
+                    if (isset($internshipid) && !empty($internshipid)) {
+                        header("Location: /internmarga/internship-view?id=" . $internshipid);
+                        exit();
+                    } else {
+                        header("Location: /internmarga/dashboard/admin");
+                        exit();
+                    }
+
                 } else {
                     // For undefined roles, redirect to a 404 page and destroy the session
                     header("Location: /internmarga/404.php");
@@ -124,34 +124,26 @@ if (isset($_SESSION['email'])) {
                 <label for="loginPassword">Password:</label>
                 <!-- <input type="password" id="password" name="loginPassword"> -->
                 <div class="relative">
-                    <input id="password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-none  border-gray-200 rounded-lg " placeholder="Enter your password" type="password" name="password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
-                    <button onclick="javascript:togglePassword(1)" type="button" class="absolute right-1 top-2.5 flex h-7 w-10 items-center justify-center rounded-md border-gray-300 hover:border-gray-400 passwordToggle">
+                    <input id="password"
+                        class="block w-full border p-3 text-t-md text-brand-black focus:outline-hidden  border-gray-200 rounded-lg "
+                        placeholder="Enter your password" type="password" name="password"
+                        data-gtm-form-interact-field-id="1" data-rr-is-password="true">
+                    <button onclick="javascript:togglePassword(1)" type="button"
+                        class="absolute right-1 top-2.5 flex h-7 w-10 items-center justify-center rounded-md border-gray-300 hover:border-gray-400 passwordToggle">
                         <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon1">
                             <use xlink:href="#icon-passwordHide"></use>
                         </svg>
                     </button>
                 </div>
                 <span id="passwordError" class="error"></span>
-                <!-- <fieldset class="loginFieldset">
-                    <legend>Login as:</legend>
-                    <div class="loginTypeLabels">
-                        <label>
-                            <input type="radio" name="userType" value="intern"checked>
-                            Intern
-                        </label>
-                        <label>
-                            <input type="radio" name="userType" value="company">
-                            Company
-                        </label>
-                    </div>
-                </fieldset> -->
+
                 <span id="userTypeError" class="error"></span>
-                
+
                 <button type="submit" class="btn submitBtn">Login</button>
             </form>
             <span id="failedError"></span>
             <a href="forgot_password" class="text-gray-700">Forgot Password?</a>
-            <div class="noaccount mt-4">
+            <div class="noaccount mt-1">
                 <p>Don't have an account? Register as</p>
                 <p class="text-center">
                     <a href="/internmarga/auth/register/intern">Intern</a> &#47;
@@ -159,16 +151,10 @@ if (isset($_SESSION['email'])) {
                 </p>
             </div>
         </div>
-        <!-- <div class="login-right right-column">
-            <h2>Welcome Back!</h2>
-            <p>Access your company dashboard or intern dashboard</p>
-        </div> -->
+
     </div>
 
-
-
-
-    <?php require '../../common/footer.php' ?>
+    <?php require '../../common/footer_bottom.php' ?>
 </body>
 
 </html>

@@ -97,7 +97,7 @@ while ($row = $result->fetch_assoc()) {
 <div class="content-body" style="min-height: 75vh;">
 <div class="container-fluid">
         <?php if (isset($errors['success'])): ?>
-            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-sm relative mb-6" role="alert">
                 <strong class="font-bold">Success!</strong>
                 <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
                 <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 py-3'>
@@ -105,7 +105,7 @@ while ($row = $result->fetch_assoc()) {
                 </span>
             </div>
         <?php elseif (isset($errors['failure'])): ?>
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-6" role="alert">
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-sm relative mb-6" role="alert">
                 <strong class="font-bold">Error!</strong>
                 <span class="block sm:inline"><?php echo $errors['msg']; ?></span>
                 <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 py-3'>
@@ -156,7 +156,7 @@ while ($row = $result->fetch_assoc()) {
                             <td class="py-[.85rem] px-[15px] whitespace-nowrap flex justify-center align-middle border-t border-border">
                 
                                 <span class="inline-block font-semibold px-2.5 leading-[30px] rounded-lg min-w-[23px] min-h-[23px] 
-                                <?php echo $vacancy['application_status'] == 'Not Applied' ? 'bg-yellow-200 text-black' :($vacancy['application_status']=='Selected'?'bg-green-600 text-white':($vacancy['application_status']=='Pending'?'bg-yellow-200 text-black':'bg-red-500 text-white')); ?>">
+                                <?php echo $vacancy['application_status'] == 'Not Applied' ? 'bg-yellow-200 text-black' :($vacancy['application_status']=='Selected'?'bg-green-600 text-white':($vacancy['application_status']=='Pending'?'bg-yellow-200 text-black':($vacancy['application_status']==='Interview'?'bg-purple-700 text-white':'bg-red-500 text-white'))); ?>">
 
                                     <?php echo $vacancy['application_status']; ?>
                                 </span>

@@ -33,7 +33,7 @@ ini_set('display_errors', 1);
                 <label for="password" class="mt-6 mb-3">Password*</label>
                 <!-- <input type="password" id="password" name="password" placeholder="Enter your password"> -->
                 <div class="relative">
-                    <input id="password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-none  border-gray-200 rounded-lg " placeholder="Enter your password" type="password" name="password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
+                    <input id="password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-hidden  border-gray-200 rounded-lg " placeholder="Enter your password" type="password" name="password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
                     <button onclick="javascript:togglePassword(1)" type="button" class="absolute right-1 top-2.5 flex h-7 w-10 items-center justify-center rounded-md border-gray-300 hover:border-gray-400 passwordToggle">
                         <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon1">
                             <use xlink:href="#icon-passwordHide"></use>
@@ -43,7 +43,7 @@ ini_set('display_errors', 1);
                 <span id="passwordError" class="mt-2 error"></span>
                 <label for="confirm-password" class="mt-6 mb-3">Confirm Password*</label>
                 <div class="relative">
-                    <input id="confirm-password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-none  border-gray-200 rounded-lg " placeholder="Confirm your password" type="password" name="confirm-password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
+                    <input id="confirm-password" class="block w-full border p-3 text-t-md text-brand-black focus:outline-hidden  border-gray-200 rounded-lg " placeholder="Confirm your password" type="password" name="confirm-password" data-gtm-form-interact-field-id="1" data-rr-is-password="true">
                     <button onclick="javascript:togglePassword(2)" type="button" class="absolute right-1 top-2.5 flex h-7 w-10 items-center justify-center rounded-md border-gray-300 hover:border-gray-400 passwordToggle">
                         <svg class="icon h-5 w-5 text-gray-400" id="toggleIcon2">
                             <use xlink:href="#icon-passwordHide"></use>

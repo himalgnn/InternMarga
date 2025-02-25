@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         let companyModal = document.createElement('div');
                         companyModal.setAttribute('id', 'company-modal');
                         companyModal.classList.add(
-                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-col','md:flex-col','sm:flex-col','lg:flex-row','xl:flex-row','2xl:flex-row', 'bg-black', 'bg-opacity-50', 'transition-opacity', 'opacity-0'
+                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-col','md:flex-col','sm:flex-col','lg:flex-row','xl:flex-row','2xl:flex-row', 'bg-black', 'bg-black/50', 'transition-opacity', 'opacity-0'
                         );
                 
 
@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', function () {
                           <!-- component -->
 
         <div class="flex flex-col justify-center items-center h-[100vh]">
-        <button style="-webkit-text-stroke: 1px white;text-stroke: 1px white;" class="absolute z-10 top-0 md:top-0 lg:top-14 xl:top-14 2xl:top-14 right-0 text-5xl sm:text-8xl md:text-8xl lg:text-8xl xl:text-8xl 2xl:text-8xl lg:right-32 xl:right-32 2xl:right-32  text-black hover:text-gray-800" id="close-modal">
+        <button style="-webkit-text-stroke: 1px white;text-stroke: 1px white;" class="cursor-pointer absolute z-10 top-0 md:top-0 lg:top-14 xl:top-14 2xl:top-14 right-0 text-5xl sm:text-8xl md:text-8xl lg:text-8xl xl:text-8xl 2xl:text-8xl lg:right-32 xl:right-32 2xl:right-32  text-black hover:text-gray-800" id="close-modal">
                                     &times;
                                 </button>
             <div class="relative flex flex-col items-center rounded-[20px] w-[400px] mx-auto p-4 bg-gray-100 bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none">
@@ -589,7 +589,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         let internModal = document.createElement('div');
                         internModal.setAttribute('id', 'company-modal');
                         internModal.classList.add(
-                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-col','md:flex-col','sm:flex-col','lg:flex-row','xl:flex-row','2xl:flex-row', 'bg-black', 'bg-opacity-50', 'transition-opacity', 'opacity-0'
+                            'fixed', 'inset-0', 'z-50', 'flex', 'justify-center', 'items-center','flex-col','md:flex-col','sm:flex-col','lg:flex-row','xl:flex-row','2xl:flex-row', 'bg-black', 'bg-black/50', 'transition-opacity', 'opacity-0'
                         );
                 
 
@@ -600,7 +600,7 @@ document.addEventListener('DOMContentLoaded', function () {
                           <!-- component -->
 
         <div class="flex flex-col justify-center items-center h-[100vh]">
-        <button style="-webkit-text-stroke: 1px white;text-stroke: 1px white;" class="absolute z-10 top-0 md:top-0 lg:top-14 xl:top-14 2xl:top-14 right-0 text-5xl sm:text-8xl md:text-8xl lg:text-8xl xl:text-8xl 2xl:text-8xl lg:right-32 xl:right-32 2xl:right-32  text-black hover:text-gray-800" id="close-modal">
+        <button style="-webkit-text-stroke: 1px white;text-stroke: 1px white;" class="cursor-pointer absolute z-10 top-0 md:top-0 lg:top-14 xl:top-14 2xl:top-14 right-0 text-5xl sm:text-8xl md:text-8xl lg:text-8xl xl:text-8xl 2xl:text-8xl lg:right-32 xl:right-32 2xl:right-32  text-black hover:text-gray-800" id="close-modal">
                                     &times;
                                 </button>
             <div class="relative flex flex-col items-center rounded-[20px] w-[400px] mx-auto p-4 bg-gray-100 bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none">
@@ -634,13 +634,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         <div class="flex flex-col justify-center items-center h-[100vh]">
             <div class="relative flex flex-col items-center rounded-[20px] w-[500px] md:w-[700px] lg:w-[700px] xl:w-[700px] 2xl:w-[700px] max-w-[95%] mx-auto bg-white bg-clip-border shadow-3xl shadow-shadow-500 dark:!bg-navy-800 dark:!shadow-none p-3">
-                <div class="mt-2 mb-8 w-full">
-                    <h4 class="px-2 text-xl font-bold text-gray-700">
-                    Intern Details
-                    </h4>
-                    <p class="mt-2 px-2 text-base text-gray-600">
-                    ${data.intern.education ? data.intern.education : 'Not Set'}
-                    </p>
+                <div class=" mb-2 w-full">
+                    
+                    <div id="educationDetailsCard" class="bg-white rounded-lg p-4">
+                        <!-- Education details will be displayed here -->
+                    </div>
                 </div> 
                 <div class="grid grid-cols-2 gap-4 px-2 w-full">
                     <div class="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500 ">
@@ -665,8 +663,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                     <div class="flex flex-col items-start justify-center rounded-2xl bg-white bg-clip-border px-3 py-4 shadow-3xl shadow-shadow-500 ">
                     <p class="text-sm text-gray-600">Skills</p>
-                    <p class="text-base font-medium text-navy-700">
-                        ${data.intern.skills ? data.intern.skills : 'Not Set'}
+                    <p id="skillsContainer" class="mt-2 text-base font-medium text-navy-700 flex flex-wrap gap-2">
+                        <!-- Skills will be inserted dynamically here -->
                     </p>
                     </div>
 
@@ -689,8 +687,74 @@ document.addEventListener('DOMContentLoaded', function () {
             
         </div>   
                         `;
-                    
+
+                       
+                        
                         document.body.appendChild(internModal);
+
+                        displayEducationDetails(data.intern.education);
+                        displaySkills(data.intern.skills);
+
+                        function displayEducationDetails(educationData) {
+                            const educationDetailsCard = document.getElementById('educationDetailsCard');
+                            
+                            if (educationData && educationData !== 'Not Set') {
+                                try {
+                                    // Parse JSON string
+                                    const educationArray = JSON.parse(educationData);
+                                    // Format and display the education details
+                                    let formattedDetails = '<h3 class="text-lg font-semibold text-gray-800 mb-4">Education Details</h3>';
+                                    
+                                    educationArray.forEach((edu, index) => {
+                                        formattedDetails += `
+                                            <div class="bg-gray-50 p-4 rounded-lg mb-4 shadow-sm">
+                                                <div class="font-semibold text-gray-800">Education ${index + 1}:</div>
+                                                <div class="text-sm text-gray-600">
+                                                    <p><strong>Institute:</strong> ${edu.institute}</p>
+                                                    <p><strong>Degree:</strong> ${edu.degree}</p>
+                                                    <p><strong>Year:</strong> ${edu.year}</p>
+                                                </div>
+                                            </div>
+                                        `;
+                                    });
+                                    
+                                    educationDetailsCard.innerHTML = formattedDetails;
+                                } catch (error) {
+                                    educationDetailsCard.innerHTML = '<p class="text-red-500">Invalid data format</p>';
+                                }
+                            } else {
+                                educationDetailsCard.innerHTML = '<p class="text-gray-500">No Education Details Set</p>';
+                            }
+                        }
+                    
+                        
+                        function displaySkills(skillsString) {
+                            const skillsContainer = document.getElementById("skillsContainer");
+                        
+                            // Clear existing skills
+                            skillsContainer.innerHTML = "";
+                        
+                            if (!skillsString || skillsString.trim() === "") {
+                                skillsContainer.textContent = "Not Set";
+                                return;
+                            }
+                        
+                            // Split skills by comma, remove extra spaces, and filter out empty values
+                            const skills = skillsString
+                                .split(",")
+                                .map(skill => skill.trim().replace(/\s+/g, ' ')) // Ensure only single spaces between words
+                                .filter(skill => skill !== "");
+                        
+                            // Display each skill as a button-like element
+                            skills.forEach(skill => {
+                                let skillElement = document.createElement("span");
+                                skillElement.textContent = skill;
+                                skillElement.className = "bg-red-500 text-white px-3 py-1 rounded-full text-sm shadow-md";
+                                skillsContainer.appendChild(skillElement);
+                            });
+                        }
+                        
+                        
                     
                         // Show modal with animation
                         setTimeout(() => {
@@ -738,70 +802,268 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    applicationbuttons.forEach(button => {
-        button.addEventListener('click', function (e) {
-            e.preventDefault();
-
-            const internId = this.getAttribute('idata-id');
-            const applicationId = this.getAttribute('data-id');
-            const internshipId = this.getAttribute('internship-id');
-            const status = this.getAttribute('data-status');
-
-            // Perform AJAX request
-            fetch('/internmarga/api/update_application_status.php', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ id: applicationId, status: status, intern_id: internId, internship_id: internshipId }),
-            })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        // alert('Status updated successfully!');
-
-                        // Update the status in the DOM
-                        const statusElement = document.getElementById(`status-${applicationId}`);
-                        if (statusElement) {
-                            const colorClass =
-                                status === 'Pending'
-                                    ? 'bg-gray-500'
-                                    : status === 'Selected'
-                                    ? 'bg-green-500'
-                                    : 'bg-red-500';
-                            const newHTML = `
-                                <div class="h-2.5 w-2.5 rounded-full ${colorClass} me-2"></div>
-                                <span class="capitalize">${status}</span>
-                            `;
-                            statusElement.innerHTML = newHTML;
+        applicationbuttons.forEach(button => {
+            button.addEventListener("click", function (e) {
+                e.preventDefault();
+    
+                const internId = this.getAttribute("idata-id");
+                const applicationId = this.getAttribute("data-id");
+                const internshipId = this.getAttribute("internship-id");
+                const status = this.getAttribute("data-status");
+    
+                // Check if the clicked button is for approving
+                if (this.id.includes("approve-btn")) {
+                    // Get today's date in YYYY-MM-DD format
+                    const today = new Date().toISOString().split("T")[0];
+    
+                    // Create and show the modal
+                    const modal = document.createElement("div");
+                    modal.innerHTML = `
+                        <div class="fixed inset-0 flex items-center justify-center bg-gray-600/50 z-[9999]">
+                            <div class="bg-white p-6 rounded-lg shadow-lg">
+                                <h2 class="text-lg font-bold mb-4">Select Interview Date</h2>
+                                <input type="date" id="interview-date" class="border rounded p-2 w-full" min="${today}">
+                                <div class="flex justify-end mt-4">
+                                    <button id="cancel-btn" class="cursor-pointer hover:bg-gray-500 bg-gray-400 text-white px-4 py-2 rounded mr-2">Cancel</button>
+                                    <button id="submit-btn" class="cursor-pointer hover:bg-green-700 bg-green-600 text-white px-4 py-2 rounded">Submit</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+    
+                    // Handle modal actions
+                    document.getElementById("cancel-btn").addEventListener("click", function () {
+                        modal.remove();
+                    });
+    
+                    document.getElementById("submit-btn").addEventListener("click", function () {
+                        const interviewDate = document.getElementById("interview-date").value;
+                        if (!interviewDate) {
+                            alert("Please select an interview date.");
+                            return;
                         }
-
-                        // Show or hide "Approve" button dynamically
-                        const approveButton = document.getElementById(`approve-btn-${applicationId}`);
-                        if (approveButton) {
-                            if (status === 'Selected') {
-                                approveButton.style.display = 'none';
+    
+                        // Perform AJAX request
+                        fetch("/internmarga/api/update_application_status.php", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({
+                                id: applicationId,
+                                status: status,
+                                intern_id: internId,
+                                internship_id: internshipId,
+                                interview_date: interviewDate, // Sending interview date
+                            }),
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    alert("The selected intern is notified with the interview date!\nKindly respond to the intern if he/she contacts via call.");
+    
+                                    // Update status in DOM
+                                    updateStatus(applicationId, status, interviewDate);
+    
+                                    // Hide approve button dynamically
+                                    const approveButton = document.getElementById(`approve-btn-${applicationId}`);
+                                    if (approveButton) approveButton.style.display = "none";
+    
+                                    // Hide reject button dynamically
+                                    const rejectButton = document.getElementById(`reject-btn-${applicationId}`);
+                                    if (rejectButton) rejectButton.style.display = "none";
+    
+                                } else {
+                                    alert("Failed to update application status: " + data.error);
+                                }
+                                modal.remove(); // Close modal after submission
+                            })
+                            .catch(error => console.error("Error:", error));
+                    });
+                } else {
+                    // If it's a reject button, update status directly without modal
+                    fetch("/internmarga/api/update_application_status.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            id: applicationId,
+                            status: status,
+                            intern_id: internId,
+                            internship_id: internshipId,
+                        }),
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert("Status updated successfully!");
+    
+                                // Update the status in the DOM
+                                updateStatus(applicationId, status);
+    
+                                // Show or hide buttons dynamically
+                                const approveButton = document.getElementById(`approve-btn-${applicationId}`);
+                                const rejectButton = document.getElementById(`reject-btn-${applicationId}`);
+                                if (approveButton) {
+                                    if (status === "Interview") {
+                                        approveButton.style.display = "none";
+                                    } else {
+                                        approveButton.style.display = "inline-block";
+                                    }
+                                }
+    
+                               
+                                if (rejectButton) {
+                                    if (status === "Not Selected") {
+                                        rejectButton.style.display = "none";
+                                    } else {
+                                        rejectButton.style.display = "inline-block";
+                                    }
+                                }
                             } else {
-                                approveButton.style.display = 'inline-block';
+                                alert("Failed to update application status: " + data.error);
                             }
-                        }
-                        // Show or hide "Reject" button dynamically
-                        const rejectButton = document.getElementById(`reject-btn-${applicationId}`);
-                        if (rejectButton) {
-                            if (status === 'Not Selected') {
-                                rejectButton.style.display = 'none';
-                            } else {
-                                rejectButton.style.display = 'inline-block';
-                            }
-                        }
-                    } else {
-                        alert('Failed to update application status: ' + data.error);
-                    }
-                })
-                .catch(error => console.error('Error:', error));
+                        })
+                        .catch(error => console.error("Error:", error));
+                }
+            });
         });
-    });
+    //For internship details update status
+    const resultsButtons = document.querySelectorAll('.update-results-status');
+    if (!resultsButtons) {
+        return;
+    }
 
+        resultsButtons.forEach(button => {
+            button.addEventListener("click", function (e) {
+                e.preventDefault();
+    
+                const internId = this.getAttribute("idata-id");
+                const applicationId = this.getAttribute("data-id");
+                const internshipId = this.getAttribute("internship-id");
+                const status = this.getAttribute("data-status");
+                const selectedDate = new Date().toISOString().split('T')[0];
+                // Check if the clicked button is for approving
+                if (this.id.includes("approve-btn")) {
+                   
+                        // Perform AJAX request
+                        fetch("/internmarga/api/update_application_status.php", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({
+                                id: applicationId,
+                                status: status,
+                                intern_id: internId,
+                                internship_id: internshipId,
+                                interview_date: selectedDate, // Sending selected date but the same interview_date receiver works in the api for inserting the selected date into remarks column
+                            }),
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    alert("The intern is finally selected after the interview.");
+    
+                                    // Update status in DOM
+                                    updateStatus(applicationId, status, selectedDate);
+    
+                                    // Hide approve button dynamically
+                                    const approveButton = document.getElementById(`approve-btn-${applicationId}`);
+                                    if (approveButton) approveButton.style.display = "none";
+    
+                                    // Hide reject button dynamically
+                                    const rejectButton = document.getElementById(`reject-btn-${applicationId}`);
+                                    if (rejectButton) rejectButton.style.display = "none";
+    
+                                } else {
+                                    alert("Failed to update application status: " + data.error);
+                                }
+                            })
+                            .catch(error => console.error("Error:", error));
+                } else {
+                    // If it's a reject button, update status directly without modal
+                    fetch("/internmarga/api/update_application_status.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            id: applicationId,
+                            status: status,
+                            intern_id: internId,
+                            internship_id: internshipId,
+                        }),
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                alert("Application rejected successfully!");
+    
+                                // Update the status in the DOM
+                                updateStatus(applicationId, status);
+    
+                                // Show or hide buttons dynamically
+                                const approveButton = document.getElementById(`approve-btn-${applicationId}`);
+                                const rejectButton = document.getElementById(`reject-btn-${applicationId}`);
+                                if (approveButton) {
+                                    if (status === "Interview") {
+                                        approveButton.style.display = "none";
+                                    } else {
+                                        approveButton.style.display = "inline-block";
+                                    }
+                                }
+    
+                               
+                                if (rejectButton) {
+                                    if (status === "Not Selected") {
+                                        rejectButton.style.display = "none";
+                                    } else {
+                                        rejectButton.style.display = "inline-block";
+                                    }
+                                }
+                            } else {
+                                alert("Failed to update application status: " + data.error);
+                            }
+                        })
+                        .catch(error => console.error("Error:", error));
+                }
+            });
+        });
+    
+        // Function to update status in DOM
+        function updateStatus(applicationId, status, interview_date=null) {
+            const statusElement = document.getElementById(`status-${applicationId}`);
+            if (statusElement) {
+                const colorClass =
+                    status === "Pending"
+                        ? "bg-gray-500"
+                        : status === "Interview"
+                            ? "bg-purple-700"
+                            : status === "Selected"
+                            ? "bg-green-500"
+                            :"bg-red-500";
+                if(status === 'Interview'){
+                    statusElement.innerHTML = `
+                    <div class="h-2.5 w-2.5 rounded-full ${colorClass} me-2"></div>
+                    <span class="capitalize">Interview (${interview_date})</span>
+                    `;
+                }else if(status === 'Selected'){
+                    statusElement.innerHTML = `
+                    <div class="h-2.5 w-2.5 rounded-full ${colorClass} me-2"></div>
+                    <span class="capitalize">Selected (${interview_date})</span>
+                    `;
+                }else{
+                statusElement.innerHTML = `
+                        <div class="h-2.5 w-2.5 rounded-full ${colorClass} me-2"></div>
+                        <span class="capitalize">${status}</span>
+                    `;
+                }
+            }
+        }
+    
 });     
 
 

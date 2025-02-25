@@ -45,7 +45,7 @@ echo "<script>console.log('Vacancies : ',$str)</script>";
 							<div>
                                 <table class="w-full mb-6 bg-card text-sm text-gray rounded-lg ItemsCheckboxSec dataTable no-footer" id="example5" aria-describedby="example5_info">
 								<thead>
-                                <tr class="bg-gray-50">
+                                <tr class="bg-gray-50 border-b border-gray-400">
                                     <th class="py-4 ltr:pl-[15px] rtl:pr-[15px] text-dark border-none font-medium whitespace-nowrap text-center" rowspan="1" colspan="1" style="width: 45.7125px;">No</th>
                                     <th class="py-4 ltr:pl-[15px] rtl:pr-[15px] text-dark text-center border-none font-medium whitespace-nowrap" rowspan="1" colspan="1" style="width: 210.712px;">Position</th>
                                     <th class="py-4 ltr:pl-[15px] rtl:pr-[15px] text-dark border-none font-medium whitespace-nowrap text-center" rowspan="1" colspan="1" style="width: 69.175px;">Posted By</th>
@@ -53,7 +53,7 @@ echo "<script>console.log('Vacancies : ',$str)</script>";
                                     
                                     <th class="py-4 ltr:pl-[15px] rtl:pr-[15px] text-dark border-none font-medium whitespace-nowrap text-center" rowspan="1" colspan="1" style="width: 94.425px;">Close Date</th>
                                     <th class="py-4 ltr:pl-[15px] rtl:pr-[15px] text-dark border-none font-medium whitespace-nowrap text-center" rowspan="1" colspan="1" style="width: 76.0375px;">Status</th>
-                                    <th class="py-4 ltr:pl-[15px] rtl:pr-[15px] text-dark border-none font-medium whitespace-nowrap text-center ltr:text-right rtl:text-left" rowspan="1" colspan="1" style="width: 193.363px;">Actions</th>
+                                    <th class="py-4 ltr:pl-[15px] rtl:pr-[15px] text-dark border-none font-medium whitespace-nowrap text-center" rowspan="1" colspan="1" style="width: 193.363px;">Actions</th>
                                 </tr>
 
 								</thead>
@@ -61,33 +61,33 @@ echo "<script>console.log('Vacancies : ',$str)</script>";
 									
 								<?php 
                                 foreach ($vacancies as $index => $vacancy) { ?>
-								<tr class="hover:bg-gray-50">
-										<td class="py-[.85rem] px-[30px] whitespace-nowrap text-center border-t border-border"><?php echo $index + 1; ?></td>
-										<td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border"><?php echo $vacancy['title'] ?></td>
-										<td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border"><?php echo $vacancy['company_name'] ?></td>
+								<tr class="hover:bg-gray-50 border-b border-gray-300 border-border text-center">
+										<td class="py-[.85rem] px-[30px] whitespace-nowrap "><?php echo $index + 1; ?></td>
+										<td class="py-[.85rem] px-[15px] whitespace-nowrap "><?php echo $vacancy['title'] ?></td>
+										<td class="py-[.85rem] px-[15px] whitespace-nowrap "><?php echo $vacancy['company_name'] ?></td>
 										<!-- <td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border">Full-Time</td> -->
-										<td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border">
+										<td class="py-[.85rem] px-[15px] whitespace-nowrap ">
                                         <?php
                                                 $date=date_create($vacancy['posted_date']);
                                                 echo date_format($date,"Y/m/d"); 
                                             ?>
                                         </td>
-										<td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border">
+										<td class="py-[.85rem] px-[15px] whitespace-nowrap ">
                                             <?php
                                                 $date=date_create($vacancy['closing_date']);
                                                 echo date_format($date,"Y/m/d"); 
                                             ?>
                                         </td>
 										
-										<td class="py-[.85rem] px-[15px] whitespace-nowrap text-center border-t border-border"><span class="inline-block font-semibold px-2.5 leading-[30px] rounded-lg min-w-[23px] min-h-[23px] bg-success-light text-success"><?php echo $vacancy['status'];?></span></td>
-										<td class="py-[.85rem] px-[30px] whitespace-nowrap text-center border-t border-border sorting_1">
+										<td class="py-[.85rem] px-[15px] whitespace-nowrap "><span class="inline-block font-semibold px-2.5 leading-[30px] rounded-lg min-w-[23px] min-h-[23px] bg-success-light text-success"><?php echo $vacancy['status'];?></span></td>
+										<td class="py-[.85rem] px-[30px] whitespace-nowrap  sorting_1">
 											<div class="action-buttons flex justify-center">
-												<a title="View Vacancy" href="vacancy-view?id=<?php echo $vacancy['id']?>" class="mx-1 size-[40px] leading-[40px] rounded-full duration-500 text-center bg-green-100 hover:bg-success btn btn-success light ltr:mr-2 rtl:ml-2">
+												<a title="View Vacancy" href="vacancy-view?id=<?php echo $vacancy['id']?>" class="mx-1 size-[40px] leading-[40px] rounded-full mt-1 duration-500 text-center bg-green-100 hover:bg-success btn btn-success light ltr:mr-2 rtl:ml-2">
 													<svg xmlns="http://www.w3.org/2000/svg" class="svg-main-icon" width="24px" height="24px" viewBox="0 0 32 32" x="0px" y="0px"><g data-name="Layer 21"><path d="M29,14.47A15,15,0,0,0,3,14.47a3.07,3.07,0,0,0,0,3.06,15,15,0,0,0,26,0A3.07,3.07,0,0,0,29,14.47ZM16,21a5,5,0,1,1,5-5A5,5,0,0,1,16,21Z" fill="#000000" fill-rule="nonzero"></path><circle cx="16" cy="16" r="3" fill="#000000" fill-rule="nonzero"></circle></g></svg>
 												</a>
 												
 
-												<a title="Change Vacancy Status to Inactive" href="suspend-vacancy?id=<?php echo $vacancy['id']?>" class="mx-1 size-[40px] leading-[40px] rounded-full duration-500 text-center bg-red-100  hover:bg-danger btn btn-danger light">
+												<a title="Change Vacancy Status to Inactive" href="suspend-vacancy?id=<?php echo $vacancy['id']?>" class="mx-1 size-[40px] leading-[40px] rounded-full mt-1 duration-500 text-center bg-red-100  hover:bg-danger btn btn-danger light">
 													<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1" class="svg-main-icon">
 														<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
 															<rect x="0" y="0" width="24" height="24"></rect>

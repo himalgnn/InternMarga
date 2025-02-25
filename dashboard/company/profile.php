@@ -187,7 +187,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <!-- component -->
         <section class="max-w-4xl p-5 mx-auto">
             <?php if (isset($errors['success'])): ?>
-                 <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6' role='alert'>
+                 <div class='bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-sm relative mb-6' role='alert'>
                      <strong class='font-bold'>Profile Updated Successfully!</strong>
                      <span class='block sm:inline'>You can post internships once verified by admin</span>
                      <span onclick='return this.parentNode.remove();' class='absolute top-0 bottom-0 right-0 py-3'>
@@ -201,7 +201,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div>
                         <label class="text-black" for="username">Company Name</label>
                         <input name="companyname" id="companyname" type="text"
-                            class="outline-none block w-full px-4 py-2 mt-2 text-g border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
+                            class="outline-hidden block w-full px-4 py-2 mt-2 text-g border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
                             value="<?php echo $companyname ? $companyname : '' ?>">
                         <?php if (isset($errors['companyname'])): ?>
                             <p class="text-red-500 text-sm mt-1"><?= $errors['companyname'] ?></p>
@@ -211,7 +211,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div>
                         <label class="text-black" for="emailAddress">Email Address</label>
                         <input name="email" id="emailAddress" type="email"
-                            class="outline-none block w-full px-4 py-2 mt-2 text-gray-700 border disabled bg-gray-200 border-gray-300 rounded-md dark:border-gray-600"
+                            class="outline-hidden block w-full px-4 py-2 mt-2 text-gray-700 border disabled bg-gray-200 border-gray-300 rounded-md dark:border-gray-600"
                             disabled value="<?php echo $email ? $email : '' ?>">
 
                     </div>
@@ -219,7 +219,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div>
                         <label class="text-black" for="phone">Phone Number</label>
                         <input name="phone" id="phone" type="tel"
-                            class="outline-none block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600 "
+                            class="outline-hidden block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600 "
                             value="<?php echo $phone ? $phone : '' ?>">
                         <?php if (isset($errors['phone'])): ?>
                             <p class="text-red-500 text-sm mt-1"><?= $errors['phone'] ?></p>
@@ -229,7 +229,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div>
                         <label class="text-black" for="address">Address</label>
                         <input name="address" id="address" type="text"
-                            class="outline-none block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
+                            class="outline-hidden block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
                             value="<?php echo $address ? $address : '' ?>">
                         <?php if (isset($errors['address'])): ?>
                             <p class="text-red-500 text-sm mt-1"><?= $errors['address'] ?></p>
@@ -239,7 +239,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div>
                         <label class="text-black" for="website">Company Website</label>
                         <input name="website" id="website" type="text"
-                            class="outline-none block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
+                            class="outline-hidden block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
                             value="<?php echo $website ? $website : '' ?>">
                         <?php if (isset($errors['website'])): ?>
                             <p class="text-red-500 text-sm mt-1"><?= $errors['website'] ?></p>
@@ -250,7 +250,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div>
                         <label class="text-black" for="crn">CRN (Company Registration Number)</label>
                         <input name="crn" id="crn" type="number"
-                            class="outline-none block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:border-gray-600"
+                            class="outline-hidden block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:border-gray-600"
                             value="<?php echo $crn ? $crn : '' ?>">
                         <?php if (isset($errors['crn'])): ?>
                             <p class="text-red-500 text-sm mt-1"><?= $errors['crn'] ?></p>
@@ -259,7 +259,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div>
                         <label class="text-black" for="passwordConfirmation">Company Description</label>
                         <textarea name="description" id="textarea" type="textarea"
-                            class="outline-none h-[130px] block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
+                            class="outline-hidden h-[130px] block w-full px-4 py-2 mt-2 text-gray-700 border border-gray-300 rounded-md dark:text-black-300 dark:border-gray-600"
                             value="<?php echo $description ? $description : '' ?>"><?php echo $description ? $description : '' ?></textarea>
                         <?php if (isset($errors['description'])): ?>
                             <p class="text-red-500 text-sm mt-1"><?= $errors['description'] ?></p>
@@ -278,7 +278,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                                 <div class="flex text-sm text-gray-600 justify-center">
                                     <label for="file-upload"
-                                        class="relative cursor-pointer rounded-md font-medium text-red-600 hover:text-red-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-red-500">
+                                        class="relative cursor-pointer rounded-md font-medium text-red-600 hover:text-red-500 focus-within:outline-hidden focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-red-500">
                                         <span>Upload a file</span>
                                         <input id="file-upload" name="logo" type="file" class="sr-only"
                                             enctype="multipart/form-data">
@@ -299,7 +299,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
                 <div class="flex justify-end mt-6">
                     <button
-                        class="px-6 py-2 leading-5 text-white transition-colors duration-200 transform bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:bg-gray-600">Send
+                        class="px-6 py-2 leading-5 text-white transition-colors duration-200 transform bg-red-600 rounded-md hover:bg-red-700 focus:outline-hidden focus:bg-gray-600">Send
                         for Verification</button>
                 </div>
             </form>
