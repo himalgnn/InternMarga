@@ -8,6 +8,7 @@ if (!defined('ACCESS_ALLOWED')) {
 include '../../common/conn.php';
 if (isset($_SESSION['role'])) {
 	$id = $_SESSION['id'];
+	$logo = "";
 
 	if(isset($_SESSION['role']) && $_SESSION['role'] == 'intern'){
 		$sql = "SELECT profileImage FROM intern_details WHERE intern_id='$id'";

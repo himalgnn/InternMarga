@@ -15,6 +15,7 @@ include '../../common/conn.php';
                 <div class="header-info2 flex items-center p-2 bg-[#f5f5f5] m-2 mt-5">
                 <?php if (isset($_SESSION['role'])) {
                     $id = $_SESSION['id'];
+                    $logo = "";
                     // echo "<script>console.log('Session id : $id')</script>";
                     if(isset($_SESSION['role']) && $_SESSION['role'] == 'intern'){
                         $sql = "SELECT profileImage FROM intern_details WHERE intern_id='$id'";

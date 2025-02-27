@@ -81,7 +81,7 @@ if ($result->num_rows > 0) {
                         </a>
                     </div>
                     <div class="w-full max-w-xs text-center">
-                        <a href="internship-applications">
+                        <a href="categories">
                             <div
                                 class="object-cover object-center w-full h-48 mx-auto rounded-3xl bg-purple-600 border-4 border-gray-300 light:bg-gray-900 light:border-gray-600">
                                 <div class="flex flex-col justify-center h-full">
